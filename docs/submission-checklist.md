@@ -1,8 +1,10 @@
 # Submission checklist
 
 > **Venue chosen 2026-12-17: the *Journal of Computer-Aided Molecular Design***
-> (Springer Nature, hybrid, Original Paper, Editorial Manager via the journal's
-> Submit manuscript link). Desk rejected by *Journal of Cheminformatics* on
+> (Springer Nature, hybrid, Original Paper). Submit through the **Submit manuscript**
+> link on <https://link.springer.com/journal/10822>; which platform it opens was not
+> verified from here, so follow that link rather than a remembered URL. Desk rejected
+> by *Journal of Cheminformatics* on
 > 2026-12-16 without peer review and reframed the same day; see
 > `docs/submission-record.md` for the grounds and the response, and decision-log
 > entry 31 for the venue reasoning and the ranked alternatives.

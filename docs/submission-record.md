@@ -50,3 +50,32 @@ statement, which J Cheminform requires (max three sentences); declarations were
 restructured into BMC's order; Figure 4 moved into the main text; the second
 author was removed throughout; ten uncited references were anchored; Figures 2
 and 4 were below 300 dpi. The gate grew from 55 assertions to 90.
+
+---
+
+## 2026-12-16 — Desk rejected by *Journal of Cheminformatics*
+
+Returned without peer review by Karina Martinez, Editor, on submission ID
+`36b6f176-1ee6-4af3-80c5-6dae6106e100`. No reviewer reports; no reviewer
+obligations carry to the next venue. The APC waiver question is moot.
+
+The letter credits the question, the confounding analysis and the AD-definition
+comparison, then gives two substantive grounds plus a priority statement:
+
+1. **Contextualisation.** "Several aspects of the underlying research question have
+   been extensively explored in the cheminformatics literature"; asks for a more
+   comprehensive review of the methodological literature on defining, assessing and
+   comparing applicability domains.
+2. **Breadth.** Asks for "a broader range of predictive models and chemical spaces"
+   and a more rigorous critical discussion of findings and limitations.
+3. High submission volume and editorial priority.
+
+Ground 2 is in direct tension with §3.2 and §3.7, which establish that BACE1 cannot
+be audited with public data (89 labelled compounds within Tanimoto 0.35) and that no
+off-the-shelf BBB tool can be evaluated without training-set contamination. The
+breadth the editor asks for is partly foreclosed by the paper's own results — which
+means the framing failed to carry them, not that the results are missing.
+
+**Not reopening the confirmatory analysis.** `scripts/confirmatory.py` stays
+hash-gated and `docs/preregistration.md` stays frozen. Any added model or target
+space is either a labelled exploratory extension or a separate registration.

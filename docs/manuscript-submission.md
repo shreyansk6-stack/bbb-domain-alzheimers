@@ -515,9 +515,8 @@ that this obstructs comparison across models, is argued by Hanser et al. (2016);
 different descriptor-based approaches exclude different numbers of test compounds was
 shown by Sahigara et al. (2012). Neither reports how far the selected compound sets
 themselves diverge. On this deployment-relevant set they barely intersect. Jaccard
-overlap with the primary definition is
-**0.13–0.14**: scaffold membership recovers 26.4% of the primary proximal set,
-descriptor distance 23.2%. Three methods that each claim to identify "compounds
+overlap with the primary definition is **0.13–0.14**: scaffold membership recovers
+26.4% of the primary proximal set, descriptor distance 23.2%. Three methods that each claim to identify "compounds
 inside the applicability domain" select largely disjoint molecules. Two papers using
 different standard AD methods on the same model and dataset would be describing
 different chemistry.

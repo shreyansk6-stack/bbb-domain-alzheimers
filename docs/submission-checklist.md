@@ -1,6 +1,11 @@
 # Submission checklist
 
-> **Venue chosen 2026-12-17: the *Journal of Computer-Aided Molecular Design***
+> **SUBMITTED 2026-12-17 to the *Journal of Computer-Aided Molecular Design***,
+> ID `92840f64-eaf9-4449-8fb5-c1f07f784f3c`, in Technical Check. The steps below are
+> the record of what was done, kept for the next venue if there is one. See
+> `docs/submission-record.md` for the submission entry and the open ORCID item.
+>
+> Venue chosen 2026-12-17: the *Journal of Computer-Aided Molecular Design*
 > (Springer Nature, hybrid, Original Paper). Submit through the **Submit manuscript**
 > link on <https://link.springer.com/journal/10822>; which platform it opens was not
 > verified from here, so follow that link rather than a remembered URL. Desk rejected

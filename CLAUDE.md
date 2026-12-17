@@ -4,18 +4,22 @@ Pre-registered methods audit: applicability domain of BBB predictors in Alzheime
 target chemical space. **Single-author paper** (S.K.); the prospective second
 author withdrew on 2026-11-25 having made no contribution.
 
-**Status: desk rejected by *Journal of Cheminformatics* on 2026-12-16**, without peer
-review, **reframed the same day**, and **retargeted on 2026-12-17 to the *Journal of
-Computer-Aided Molecular Design*** (Springer Nature, hybrid, Original Paper), which is
-where it now goes. No analysis was reopened at either step. The package is formatted to
-that journal's rules and ready to upload; see `docs/submission-checklist.md` for the
-order of operations, `docs/submission-record.md` for the rejection and the response,
-and decision-log entry 31 for why this venue and what the alternatives were. The APC
-question is moot on the subscription track.
+**Status: submitted to the *Journal of Computer-Aided Molecular Design* on
+2026-12-17** (Springer Nature, hybrid, article type Research), in Technical Check.
+Submission ID `92840f64-eaf9-4449-8fb5-c1f07f784f3c`. Desk rejected by *Journal of
+Cheminformatics* on 2026-12-16 without peer review, reframed the same day and
+retargeted the next. No analysis was reopened at any step. A Research Square preprint
+was opted into at submission. See `docs/submission-record.md` for the full submission
+entry and the open ORCID item, and decision-log entry 31 for the venue reasoning.
 
-`docs/decisions.md` reopened with the rejection and stands at **31 entries**; the count
-is parsed from the file and asserted against the manuscript and the SI, so it cannot
-drift.
+**Nothing in the uploaded set changes while the paper is under consideration.**
+`docs/decisions.md` is frozen at 31 entries, the state uploaded as Online Resource 3;
+the manuscript and SI both state that count and the gate asserts it. Post-submission
+events go in `docs/submission-record.md`. The log reopens only when a decision comes
+back, and the count is then updated in all three places together.
+
+`docs/decisions.md` stands at **31 entries**; the count is parsed from the file and
+asserted against the manuscript and the SI, so it cannot drift.
 
 Start by reading `docs/submission-checklist.md` — it holds current state, what is
 ready, what is waiting, and the order of operations at submission. Do not duplicate

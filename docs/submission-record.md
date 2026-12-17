@@ -1,10 +1,15 @@
 # Submission record
 
-`docs/decisions.md` is **frozen at 27 entries** — the state in which it was
-uploaded as Additional file 3 on 2026-11-25. The manuscript and the SI both
-state that count and the consistency gate asserts it, so post-submission events
-are recorded here instead. If the paper comes back for revision, the log reopens
-and the count is updated in all three places together.
+`docs/decisions.md` is **frozen again at 31 entries**, the state in which it was
+uploaded as Online Resource 3 to the *Journal of Computer-Aided Molecular Design* on
+2026-12-17. The manuscript and the SI both state that count and the consistency gate
+asserts it, so post-submission events are recorded here instead. It reopened once, on
+2026-12-16, because the paper had been rejected and was being reframed; it reopens
+again only when a decision comes back, and the count is then updated in all three
+places together.
+
+(Before 2026-12-17 this note read 27 entries, the state uploaded to *Journal of
+Cheminformatics* on 2026-11-25.)
 
 ---
 
@@ -122,3 +127,69 @@ recorded number is unchanged.
 
 **Open item: submission itself**, which is the author's action. The order of operations
 is in `docs/submission-checklist.md`.
+
+
+---
+
+## 2026-12-17 — Submitted to the Journal of Computer-Aided Molecular Design
+
+**Submitted** 17 December 2026, Springer Nature, hybrid. Status at submission:
+Technical Check. Queries go to the corresponding author's institutional address.
+
+| | |
+| --- | --- |
+| Submission ID | `92840f64-eaf9-4449-8fb5-c1f07f784f3c`, version v.1.0 |
+| Manuscript number | none assigned; the tracker shows the submission ID only |
+| Tracking page | <https://submission.springernature.com/submission-details/92840f64-eaf9-4449-8fb5-c1f07f784f3c> |
+| Editorial office | a named Springer Nature coordinator; the address is in the submission system and is deliberately not recorded in this public repository |
+| Article type | Research (the platform does not offer the older Original Paper label) |
+| Peer review | single anonymous |
+| Collection | none |
+| Author | sole and corresponding |
+
+**Files, in upload order**: `manuscript.docx`, `ESM_1.pdf`, `ESM_2.csv`, `ESM_3.pdf`,
+plus `cover-letter.docx`. The order matters because the manuscript cites the
+supplementary files as Online Resources 1 to 3 and the platform numbers them as
+uploaded.
+
+**Declarations as entered**: no competing interests, no funding, no third-party
+material, not published or under consideration elsewhere, acknowledgements blank.
+
+**Two statements were entered in full rather than in the short form first drafted.**
+The platform publishes what the interface captures, not what the manuscript file says,
+so the Data availability and Author contributions statements were pasted from
+`docs/manuscript-submission.md`. They differ from the manuscript only in formatting
+forced by a plain-text field: "Section 4.4" for "4.4" with a section sign, and no
+backticks or markdown links. Both substantive clauses that the short form had dropped
+are therefore in the published record: that `data/` is not redistributed because
+ChEMBL is CC BY-SA, which also carries the attribution for the ChEMBL-derived parent
+structures in `ESM_2.csv`; and that the transformation catalogue was assessed by the
+author from the literature rather than by a practising medicinal chemist.
+
+**Opted in to the Research Square preprint** (In Review), CC BY 4.0, permanent. No DOI
+assigned yet. The reasoning: the manuscript, the registration, the code and the
+decision log are already public under the author's name, so a preprint adds a
+permanent public copy and a DOI for the paper itself rather than new exposure, and it
+is the option consistent with a paper arguing that the field should show its working.
+The one accepted cost is that ACS preprint policy is journal-dependent, which could
+complicate a later submission to *Journal of Chemical Information and Modeling*, the
+fourth and last venue on the candidate list.
+
+**No charge was accepted.** The platform did not ask for a subscription or open access
+choice at submission; on a hybrid title that choice arises after acceptance.
+`docs/apc-waiver-request.md` stays superseded.
+
+**What the form did not capture**, and where each lives instead:
+
+- Keywords and ORCID: on the manuscript title block.
+- Ethics statement and the Use of generative AI declaration: in the manuscript's
+  Statements and Declarations.
+- The three Online Resource captions: in the manuscript's Supplementary Information
+  section, and in the title block of each ESM file.
+- The funding statement's wording: the form took only "No". The full sentence is in
+  the manuscript.
+
+**Open item: the ORCID is not linked to the Springer Nature account**, and the
+submission form had no ORCID field, so it currently reaches the article only through
+the manuscript title block. Linking it needs an ORCID sign-in and is the author's
+action, on the account's Linked accounts page. Worth doing before acceptance.

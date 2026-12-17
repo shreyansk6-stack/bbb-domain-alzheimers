@@ -1,10 +1,16 @@
 # APC waiver request
 
+> **SUPERSEDED 2026-12-16, and kept deliberately.** Written for *Journal of
+> Cheminformatics*, a fully open-access BMC title, which desk rejected the paper on
+> 2026-12-16. It is **not needed for a hybrid journal**, where the subscription track
+> carries no charge; the current cover letter targets one and requests no waiver.
+> Reinstate this file only if the chosen venue is fully open access, and re-date it.
+>
 > Standalone version, for the dedicated waiver field in the submission system.
 > The cover letter carries a shorter version of the same request; submit both.
 >
-> **Timing is the thing that matters.** BMC will not consider a waiver request
-> made during review or after acceptance. It must go in at submission.
+> **Timing is the thing that matters.** A fully-OA BMC title will not consider a
+> waiver request made during review or after acceptance. It must go in at submission.
 
 ---
 

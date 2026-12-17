@@ -1,6 +1,9 @@
-# Cover letter — *Journal of Cheminformatics*
+# Cover letter — *Journal of Computer-Aided Molecular Design*
 
-> Ready to paste into the submission system.
+> Ready to paste into the submission system. **Venue provisional**: see
+> `docs/submission-checklist.md` for the candidate list and the reasoning. If the
+> venue changes, the title above, the scope paragraph and the funding paragraph are
+> the three places that need editing.
 
 ---
 
@@ -14,16 +17,28 @@ A standard Alzheimer's virtual-screening pipeline ranks compounds for predicted
 target activity and then filters the hits through a published blood–brain barrier
 model. The first stage receives intense methodological scrutiny; the second is
 treated as a commodity. I asked whether that BBB filter is being applied inside its
-own applicability domain, and found the question had not been asked: a systematic
-Europe PMC search (five queries, 35 candidate records, all abstracts read, recorded
-in full in the repository) returned no study measuring BBB-model domain coverage
-against target inhibitor chemistry.
+own applicability domain.
+
+The applicability domain is of course not an unexamined concept, and the manuscript
+is positioned against that literature rather than against its absence. What has not
+been done is the specific validation that Mora et al. called for in this journal in
+2024: that "any selected AD method should be rigorously validated to demonstrate its
+suitability for the model space over which it is applied"
+([10.1007/s10822-024-00550-8](https://doi.org/10.1007/s10822-024-00550-8)). For the
+BBB filters used in Alzheimer's screening, it has not been. Published coverage figures
+are computed on held-out splits of the training distribution, not on the
+target-directed chemistry the filter is pointed at. This manuscript supplies that
+measurement.
 
 **I should state plainly that my pre-registered primary endpoint is inconclusive.**
 Prediction degradation on target-proximal chemistry was ΔAUC +0.028, 95% CI
 [−0.016, +0.075], against a registered support threshold of 0.06 and a minimum
 detectable effect of 0.061. I report it as "no degradation larger than
-approximately 0.06 AUC," never as no degradation.
+approximately 0.06 AUC," never as no degradation. It is worth noting where that bound
+sits: Klingspohn et al. report that the benefit of imposing a classification
+applicability domain is largest at AUC ROC 0.7 to 0.9, and all three of my arms fall
+inside that band, so the effect was bounded in the regime where domain restriction
+should matter most.
 
 I submit the paper because the surrounding analyses are, I think, the more
 consequential result, and because each is a finding about *method* rather than about
@@ -38,11 +53,17 @@ effect size:
 - **Roughly half of a naively measured domain effect is physicochemical
   confounding.** An unmatched random control gives +0.055; a propensity-matched
   control on MW, cLogP and TPSA gives +0.028. Studies using unmatched controls will
-  overstate domain effects.
-- **Two standard domain definitions are the same statistic.** Mahalanobis distance
-  and leverage select *identical* compound sets (Jaccard 1.000) once descriptors are
-  centred on the target mean, while scaffold membership is very nearly disjoint from
-  both (0.010). Reporting them as independent corroboration is an error.
+  overstate domain effects. I believe this is the most transferable result in the
+  paper: it implies that any domain audit without property-matched controls
+  overstates by roughly a factor of two.
+- **Competing domain definitions select barely overlapping compound sets.** That they
+  rest on incompatible conceptions of a domain has been argued before, notably by
+  Hanser et al. (2016); what has not been reported is how far the selected sets
+  actually diverge. Here they overlap the primary definition at Jaccard 0.13–0.14 and
+  one another at as little as 0.010. A related practical point: leverage and
+  Mahalanobis distance are routinely offered as independent domain checks when, for a
+  model with an intercept, they are a single statistic and rank compounds identically.
+  A study reporting both has checked its coverage once, not twice.
 - **For BACE1 the question cannot be asked at all**, and **no off-the-shelf BBB tool
   can be independently evaluated**, because the available tools are trained on the
   only available public ground truth. These are limits on what public data can
@@ -54,30 +75,30 @@ pipeline SHA-256 gated so the confirmatory script could run exactly once, and
 label-permutation validation standing in for blinding. All code, the registration
 with its amendments, a dated decision log and every result file are public.
 
-One section may interest you beyond the cheminformatics. **Pre-registration
-constrained my analytic flexibility as intended, but did not prevent me from
-registering a design protocol that was internally inconsistent.** Execution revealed
-three defects invisible at registration: a ranking rule that selected *against* the
-novelty it was meant to ensure, a novelty filter not executable as written, and a
-structural filter that forbade 40% of its own transformation catalogue — including
-the single most valuable transformation in it. I report all three, with their
-downstream costs quantified, rather than silently repairing them. I am not aware
-of this failure mode being documented in cheminformatics, and I think registered
-computational protocols need a dry-run requirement that registered clinical
+One section may interest you beyond the immediate question.
+**Pre-registration constrained my analytic flexibility as intended, but did not
+prevent me from registering a design protocol that was internally inconsistent.**
+Execution revealed three defects invisible at registration: a ranking rule that
+selected *against* the novelty it was meant to ensure, a novelty filter not executable
+as written, and a structural filter that forbade 40% of its own transformation
+catalogue, including the single most valuable transformation in it. I report all
+three, with their downstream costs quantified, rather than silently repairing them. I
+am not aware of this failure mode being documented in cheminformatics, and I think
+registered computational protocols need a dry-run requirement that registered clinical
 protocols effectively get for free.
 
-The work fits the journal's stated interest in detailed evaluations of computational
-tools and benchmarking frameworks. It is original, is not under consideration
-elsewhere. It is a single-author paper. I declare no competing
+The work fits the journal's interest in the methodology and critical evaluation of
+computational molecular design, and follows directly on applicability-domain
+methodology the journal has recently published. It is original and is not under
+consideration elsewhere. It is a single-author paper. I declare no competing
 interests.
 
-**Funding and APC.** This research received no specific grant from any funding
-agency in the public, commercial or not-for-profit sectors; no compound reported was
-synthesised or assayed, and all costs were computational. The work was conducted by an
-undergraduate author without grant support or an institutional open-access fund
-covering fully open-access BMC titles. **I therefore request an article processing
-charge waiver on grounds of financial need, and make this request at submission as
-your policy requires.**
+**Funding.** This research received no specific grant from any funding agency in the
+public, commercial or not-for-profit sectors; no compound reported was synthesised or
+assayed, and all costs were computational. The work was carried out by an
+undergraduate author without grant support. I am content for the article to appear
+under the journal's subscription model, and will pursue open access only if it is
+covered by my institution's Springer Nature agreement at no cost to me.
 
 Thank you for your consideration.
 
@@ -95,13 +116,17 @@ ORCID: [0009-0009-8654-110X](https://orcid.org/0009-0009-8654-110X)
 
 **Deliberately none.** Springer Nature's editor-facing guidance strongly advises
 against using unsolicited reviewer suggestions from authors, and directs editors to
-invite them only when their own routes fail; BMC journals prefer to use at most one
-author-suggested reviewer. *Journal of Cheminformatics* is a specialist venue whose
-editors know this area, and the only people with close topical expertise are the
-authors of the three coverage papers this manuscript criticises — the suggestion
-most likely to be read as self-serving or to draw a defensive review.
+invite them only when their own routes fail. This is a specialist venue whose editors
+know this area, and the only people with close topical expertise are the authors of
+the three coverage papers this manuscript criticises — the suggestion most likely to
+be read as self-serving or to draw a defensive review.
 
 If the submission form makes the field mandatory, reasonable starting points are
-authors of recent applicability-domain or model-validation work in this journal or
-*JCIM*. Verify the current affiliation and institutional email from the publisher's
-page of their most recent paper before entering anything.
+authors of recent applicability-domain or model-validation work in this journal,
+*Journal of Chemical Information and Modeling* or *Molecular Informatics*. The
+methodology search record (`docs/literature-search-ad-methodology.md`) lists sixteen
+such groups with verified DOIs. Do not suggest Mora et al., whose paper the cover
+letter leans on, or Klingspohn et al. and Hanser et al., whose findings the manuscript
+builds on directly; a reviewer whose work the paper depends on is as awkward as one
+whose work it criticises. Verify the current affiliation and institutional email from
+the publisher's page of their most recent paper before entering anything.

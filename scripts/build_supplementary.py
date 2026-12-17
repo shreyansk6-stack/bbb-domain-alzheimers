@@ -316,8 +316,31 @@ w("---")
 w()
 w("## S5. Literature search record")
 w()
+w("### S5.1 Novelty search: BBB prediction and applicability domain")
+w()
 lit = read("docs/literature-search.md")
-w(demote(re.sub(r"^# .*\n", "", lit, count=1).strip(), 1))
+w(demote(re.sub(r"^# .*\n", "", lit, count=1).strip(), 2))
+w()
+w("### S5.2 Methodology search: definition, assessment and comparison of "
+  "applicability domains")
+w()
+adsearch = json.load(open("results/ad_methodology_search.json"))
+w(f"Searched **{adsearch['searched']}**. {adsearch['purpose']} "
+  f"{adsearch['method']}")
+w()
+w(f"{adsearch['n_records']} records were resolved and read. They are the "
+  "methodological basis of §1.2, and of the positioning of §3.5 and §4.1 "
+  "against prior work.")
+w()
+w("| # | reference | venue | DOI |")
+w("| --- | --- | --- | --- |")
+for i, r in enumerate(adsearch["records"], 1):
+    loc = f"{r['year']};{r['volume']}" if r.get("volume") else str(r["year"])
+    if r.get("page"):
+        loc += f":{r['page']}"
+    auth = r["authors"].rstrip(".")
+    w(f"| {i} | {auth}. {r['title']}. | *{r['journal']}*, {loc} | "
+      f"{r['doi']} |")
 w()
 w("---")
 

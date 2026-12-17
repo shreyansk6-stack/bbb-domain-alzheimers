@@ -37,7 +37,12 @@ JOBS = [
 LETTERS = [
     ("docs/cover-letter.md", "cover-letter.docx",
      "## Note on suggested reviewers"),
-    ("docs/apc-waiver-request.md", "APC-waiver-request.docx", None),
+    # ("docs/apc-waiver-request.md", "APC-waiver-request.docx", None),
+    # Superseded 2026-12-16: written for a fully-OA BMC title that desk rejected the
+    # paper, and the current target is hybrid, where no charge applies. Left out
+    # deliberately, because clean_letter() strips leading blockquotes and would
+    # therefore strip the "SUPERSEDED" banner, producing a file that reads as a live
+    # waiver request. Re-enable only for a fully-OA venue.
 ]
 
 

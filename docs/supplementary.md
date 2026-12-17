@@ -397,7 +397,7 @@ is unaffected.
 
 ### S2.1 Decision log
 
-27 dated entries record every judgement call made during the study, including those that went against us. The full log is `docs/decisions.md` (Additional file 3); the index follows.
+30 dated entries record every judgement call made during the study, including those that went against us. The full log is `docs/decisions.md` (Additional file 3); the index follows.
 
 | date | decision |
 | --- | --- |
@@ -428,6 +428,9 @@ is unaffected.
 | 2026-11-24 | Submission package finalised |
 | 2026-11-24 | Full read-through: one real error, and missing context added |
 | 2026-11-25 | Sole authorship, and a final read-through |
+| 2026-12-16 | Desk rejected by Journal of Cheminformatics; the log reopens |
+| 2026-12-16 | The applicability-domain methodology literature, and what omitting it cost |
+| 2026-12-16 | Reframed, with no analysis reopened |
 
 ---
 
@@ -530,6 +533,8 @@ sample available for measuring prediction error, and it sets the power.
 
 ## S5. Literature search record
 
+### S5.1 Novelty search: BBB prediction and applicability domain
+
 Purpose: close the "possible scoop" risk recorded in `docs/decisions.md` before any
 pre-registration is written. This file is the reproducible record of that search and
 is intended to be reusable as the basis of a methods paragraph.
@@ -539,7 +544,7 @@ REST API by DOI or exact title; none are reported from a search-engine snippet a
 One web-search result cited a PMC ID (`PMC13757966`) that does not resolve — the
 paper is real but has no PMC record. Treat snippet-level identifiers as unverified.
 
-### Queries run
+#### Queries run
 
 Europe PMC REST API (`/webservices/rest/search`, `resultType=core`), which indexes
 PubMed, PMC and preprint servers. Hit counts as of the search date.
@@ -562,13 +567,13 @@ BBB reliability; BBB predictors applied to BACE1/AChE; B3DB coverage vs target
 series; AD + BBB filter + prediction error). It surfaced no additional candidates
 beyond the above.
 
-### Verdict: the specific question is unclaimed
+#### Verdict: the specific question is unclaimed
 
 No published work measures whether BBB predictors are valid for the chemistry they
 are actually applied to in target-directed screening. Queries 1 and 3 returning
 zero is the strongest single signal.
 
-### The sharper finding
+#### The sharper finding
 
 Every applicability-domain analysis found in this literature is run on the model's
 **own held-out test set**, and each therefore reports reassuringly high coverage:
@@ -588,7 +593,7 @@ that is established (see below) — but that the field reports domain coverage o
 population no screening pipeline ever encounters, while the population it does
 encounter sits outside the domain.
 
-### Key citations and how each is used
+#### Key citations and how each is used
 
 **Supporting the premise — the error penalty is real.**
 `10.3390/pharmaceutics18060670` (Pharmaceutics 2026, B3DB logBB gradient boosting,
@@ -627,20 +632,47 @@ PubChem compounds with a B3DB-trained random forest and attributes mid-range
 probabilities to B3DB's limited chemical coverage. A real-world pipeline naming our
 problem as a caveat, without quantifying it. Not open access.
 
-### Residual risk
+#### Residual risk
 
 Low but non-zero. Europe PMC does not fully index ChemRxiv, bioRxiv chemistry or
 the ACS/Wiley/RSC back catalogue at abstract level, and a scoop could sit in a
 methods section of a paper whose abstract advertises something else — not
 reachable by abstract search. Re-run queries 1 and 3 before submission.
 
-### Actions for the pre-registration
+#### Actions for the pre-registration
 
 1. Deduplicate B3DB on InChIKey skeleton; report the discordant-label count.
 2. Frame the headline against the ~94% self-reported coverage figures above.
 3. Pre-commit to measuring error directly in AChE space, with the
    `10.1016/j.compbiolchem.2026.109356` null result cited as the reason.
 4. State that the overlap numbers in `README.md` are exploratory, pre-dating this.
+
+### S5.2 Methodology search: definition, assessment and comparison of applicability domains
+
+Searched **2026-12-16**. Methodological literature on the definition, assessment and comparison of applicability domains. Europe PMC returned HTTP 503 throughout, so candidate titles were resolved against the Crossref REST API and accepted only on an exact normalised title match; abstracts were then retrieved from NCBI E-utilities by DOI and read. No record is reported from a search-engine snippet. Crossref was preferred independently of the outage because Europe PMC does not index the ACS, Wiley and RSC back catalogue at abstract level, which is where much of this literature appears.
+
+18 records were resolved and read. They are the methodological basis of §1.2, and of the positioning of §3.5 and §4.1 against prior work.
+
+| # | reference | venue | DOI |
+| --- | --- | --- | --- |
+| 1 | Tropsha A. Best Practices for QSAR Model Development, Validation, and Exploitation. | *Molecular Informatics*, 2010;29:476-488 | 10.1002/minf.201000061 |
+| 2 | Netzeva TI, Worth AP, Aldenberg T, et al. Current Status of Methods for Defining the Applicability Domain of (Quantitative) Structure-Activity Relationships. | *Alternatives to Laboratory Animals*, 2005;33:155-173 | 10.1177/026119290503300209 |
+| 3 | Sahigara F, Mansouri K, Ballabio D, et al. Comparison of Different Approaches to Define the Applicability Domain of QSAR Models. | *Molecules*, 2012;17:4791-4810 | 10.3390/molecules17054791 |
+| 4 | Jaworska J, Nikolova-Jeliazkova N, Aldenberg T. QSAR Applicability Domain Estimation by Projection of the Training Set in Descriptor Space: A Review. | *Alternatives to Laboratory Animals*, 2005;33:445-459 | 10.1177/026119290503300508 |
+| 5 | Sheridan RP, Feuston BP, Maiorov VN, et al. Similarity to Molecules in the Training Set Is a Good Discriminator for Prediction Accuracy in QSAR. | *Journal of Chemical Information and Computer Sciences*, 2004;44:1912-1928 | 10.1021/ci049782w |
+| 6 | Norinder U, Carlsson L, Boyer S, et al. Introducing Conformal Prediction in Predictive Modeling. A Transparent and Flexible Alternative to Applicability Domain Determination. | *Journal of Chemical Information and Modeling*, 2014;54:1596-1603 | 10.1021/ci5001168 |
+| 7 | Mathea M, Klingspohn W, Baumann K. Chemoinformatic Classification Methods and their Applicability Domain. | *Molecular Informatics*, 2016;35:160-180 | 10.1002/minf.201501019 |
+| 8 | Gadaleta D, Mangiatordi GF, Catto M, et al. Applicability Domain for QSAR Models. | *International Journal of Quantitative Structure-Property Relationships*, 2016;1:45-63 | 10.4018/ijqspr.2016010102 |
+| 9 | Hanser T, Barber C, Marchaland JF, et al. Applicability domain: towards a more formal definition. | *SAR and QSAR in Environmental Research*, 2016;27:865-881 | 10.1080/1062936x.2016.1250229 |
+| 10 | Sheridan RP. Three Useful Dimensions for Domain Applicability in QSAR Models Using Random Forest. | *Journal of Chemical Information and Modeling*, 2012;52:814-823 | 10.1021/ci300004n |
+| 11 | Sahigara F, Ballabio D, Todeschini R, et al. Defining a novel k-nearest neighbours approach to assess the applicability domain of a QSAR model for reliable predictions. | *Journal of Cheminformatics*, 2013;5 | 10.1186/1758-2946-5-27 |
+| 12 | Klingspohn W, Mathea M, ter Laak A, et al. Efficiency of different measures for defining the applicability domain of classification models. | *Journal of Cheminformatics*, 2017;9 | 10.1186/s13321-017-0230-2 |
+| 13 | Rakhimbekova A, Madzhidov TI, Nugmanov RI, et al. Comprehensive Analysis of Applicability Domains of QSPR Models for Chemical Reactions. | *International Journal of Molecular Sciences*, 2020;21:5542 | 10.3390/ijms21155542 |
+| 14 | Toplak M, Močnik R, Polajnar M, et al. Assessment of Machine Learning Reliability Methods for Quantifying the Applicability Domain of QSAR Regression Models. | *Journal of Chemical Information and Modeling*, 2014;54:431-441 | 10.1021/ci4006595 |
+| 15 | Aniceto N, Freitas AA, Bender A, et al. A novel applicability domain technique for mapping predictive reliability across the chemical space of a QSAR: reliability-density neighbourhood. | *Journal of Cheminformatics*, 2016;8 | 10.1186/s13321-016-0182-y |
+| 16 | Mora JR, Marquez EA, Pérez-Pérez N, et al. Rethinking the applicability domain analysis in QSAR models. | *Journal of Computer-Aided Molecular Design*, 2024;38 | 10.1007/s10822-024-00550-8 |
+| 17 | Hoaglin DC, Welsch RE. The Hat Matrix in Regression and ANOVA. | *The American Statistician*, 1978;32:17-22 | 10.1080/00031305.1978.10479237 |
+| 18 | Rousseeuw PJ, van Zomeren BC. Unmasking Multivariate Outliers and Leverage Points. | *Journal of the American Statistical Association*, 1990;85:633-639 | 10.1080/01621459.1990.10474920 |
 
 ---
 

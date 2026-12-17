@@ -1,8 +1,9 @@
-# Submission checklist — *Journal of Cheminformatics*
+# Submission checklist
 
-> **SUBMITTED 2026-11-25.** In Technical Check. See `docs/submission-record.md`
-> for what was uploaded and the outstanding APC waiver deadline (2026-12-09).
-> `docs/decisions.md` is frozen at 27 entries until revision.
+> **DESK REJECTED 2026-12-16** by *Journal of Cheminformatics*, without peer review.
+> Reframed the same day; no analysis reopened. **The next venue is not yet chosen.**
+> See `docs/submission-record.md` for the grounds and the response.
+> `docs/decisions.md` reopened and stands at 30 entries.
 
 Run `./env/bin/python -I scripts/check_consistency.py` before submitting. It
 verifies every headline number in the manuscript, SI and cover letter against the
@@ -19,7 +20,7 @@ recorded result files and fails loudly on leftover placeholders.
 | ✅ | Figure 4 (structures, → SI), 300 dpi via `scripts/make_fig4.py` | `results/design_proposals.png` |
 | ✅ | Additional file 1 — Supplementary Information S1–S6 | `docs/supplementary.md` |
 | ✅ | Additional file 2 — all 793 structures | `results/design_proposals.csv` |
-| ✅ | Additional file 3 — decision log, 27 entries | `docs/decisions.md` |
+| ✅ | Additional file 3 — decision log, 30 entries | `docs/decisions.md` |
 | ✅ | Cover letter | `docs/cover-letter.md` |
 | ✅ | APC waiver request | `docs/apc-waiver-request.md` |
 | ✅ | Suggested reviewers — deliberately none; reasoning in the cover letter | — |
@@ -33,12 +34,37 @@ recorded result files and fails loudly on leftover placeholders.
 
 ## Waiting on
 
-Nothing. **The paper is single-author as of 2026-11-25** — the prospective second
+**One decision: the venue.** See the table below. Everything else is ready and the
+package rebuilds from source in a single command.
+
+**The paper is single-author as of 2026-11-25** — the prospective second
 author made no contribution and asked not to be included, and was removed from the
 OSF contributor list. The contributions statement, declarations, cover letter and
 waiver request were all rewritten to match. The §4.4 limitation on
 medicinal-chemistry review stands and is now the only honest reading: the catalogue
 assessment is literature-grounded reasoning by the author, not bench judgement.
+
+## Venue: not yet chosen
+
+The paper is ready; **this is the one decision outstanding and it is yours.** Ranked,
+with the reasoning:
+
+| | Venue | Publisher / model | Why |
+| --- | --- | --- | --- |
+| 1 | ***Journal of Computer-Aided Molecular Design*** | Springer Nature, **hybrid** | Published Mora et al. (2024), the paper that calls for exactly the validation this manuscript performs, so scope fit and editorial receptivity are demonstrated rather than assumed. Hybrid means the subscription track carries **no APC at all**, and Davidson's Springer Read & Publish via the Carolina Consortium covers hybrid titles, so open access may be free. Same Snapp system already used. |
+| 2 | *Journal of Chemical Information and Modeling* | ACS, hybrid | Highest-impact realistic home and the venue for Sheridan (2004, 2012), Norinder (2014) and Toplak (2014). No APC unless open access is chosen. Desk-reject risk on the same novelty question remains the concern. |
+| 3 | *Molecular Informatics* | Wiley, hybrid | Published Mathea et al. (2016) and Tropsha (2010), both central to the reframe. Receptive to critical methodology. Lower impact than the two above. |
+| 4 | *ADMET & DMPK* | fully OA, low charge | The floor. On-topic for BBB prediction, but low impact and a fully-OA charge that would need the waiver route again. |
+
+**Before submitting, verify on the publisher's own page** (not a third-party index,
+several of which conflict): current scope statement, whether the subscription track is
+still offered, and the APC if open access is chosen. The JCAMD open-access APC was
+listed by Springer at £2890 / $4390 / €3290 at the time of writing, which is the figure
+to avoid by using the subscription track or the consortium agreement.
+
+If the venue changes, three things need editing and nothing else: the title line of
+`docs/cover-letter.md`, its scope paragraph, and its funding paragraph. Reinstate
+`docs/apc-waiver-request.md` only for a fully-OA venue.
 
 ## Do at submission, in this order
 

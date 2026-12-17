@@ -1446,3 +1446,121 @@ the canvas and the saved dpi differ. It is now 1208x2760 at a true 300 dpi,
 
 No analysis was re-run and no result file was recomputed; `confirmatory.py`
 remains hash-gated and closed, and `design_proposals.csv` is byte-identical.
+
+## 2026-12-16 — Desk rejected by Journal of Cheminformatics; the log reopens
+
+Karina Martinez, Editor, returned submission `36b6f176-1ee6-4af3-80c5-6dae6106e100`
+without peer review. No reviewer reports exist, so nothing carries to the next venue
+and the paper is free to go out immediately. The APC waiver question is moot and the
+2026-12-09 waiver deadline is void.
+
+The letter credits the question, the confounding analysis and the domain-definition
+comparison, then gives two substantive grounds and a priority statement: that several
+aspects of the question "have been extensively explored in the cheminformatics
+literature" and want fuller contextualisation against the methodological literature on
+defining, assessing and comparing applicability domains; that a broader range of
+predictive models and chemical spaces would strengthen generalisability; and that
+submission volume forces prioritisation.
+
+**The second ground is partly foreclosed by our own results.** §3.2 establishes that
+BACE1 cannot be audited with public data at 89 labelled compounds within Tanimoto 0.35,
+and §3.7 that no off-the-shelf BBB tool can be evaluated without training-set
+contamination. More models and more target spaces are not available to us; that
+unavailability is the finding. The framing failed to carry that, which is a writing
+problem rather than a missing analysis.
+
+**The log reopens**, per the rule recorded in `docs/submission-record.md`: it was
+frozen at 27 entries because the manuscript, the SI and the gate all asserted that
+count, and those three now move together. The count is parsed from this file, so the
+SI and the gate follow automatically; only the manuscript's prose figure needed
+editing.
+
+## 2026-12-16 — The applicability-domain methodology literature, and what omitting it cost
+
+The first ground of the rejection is correct, and the cause is identifiable.
+`docs/literature-search.md` (2026-11-16) was built to show that the *intersection* of
+BBB prediction and applicability domain was unclaimed. All five of its queries required
+"blood-brain barrier" and "applicability domain" together. It proved what it set out to
+prove, and that verdict still stands, but it never searched the AD methodology
+literature on its own terms. **The manuscript as submitted cited one AD methodology
+source, OECD 2007.**
+
+Searched again on 2026-12-16 and recorded in `docs/literature-search-ad-methodology.md`.
+Europe PMC returned HTTP 503 throughout, so resolution ran against Crossref and
+abstracts against NCBI E-utilities; Crossref is the better index here anyway, because
+the residual risk already logged for the November search is that Europe PMC does not
+cover the ACS, Wiley and RSC back catalogue at abstract level, which is where this
+literature sits. Sixteen records were resolved by exact title match and read. Three
+consequences, in increasing order of severity.
+
+**The field's vocabulary was missing.** Mathea et al. (2016) and Klingspohn et al.
+(2017) divide domain measures into novelty detection, which uses the descriptor space
+alone, and confidence estimation, which uses the trained model's own output. All four
+of our definitions are novelty detection and we assessed no confidence-estimation
+measure. Added as §1.2 and as a §4.4 limitation.
+
+**§3.5's headline sub-claim was a textbook identity presented as a finding.** "Two of
+the three are one" reported that leverage and Mahalanobis distance select identical
+sets, with the equivalence derived in the text as though newly observed. For a model
+with an intercept, h = 1/n + D²/(n − 1) (Hoaglin & Welsch 1978; Rousseeuw & van Zomeren
+1990), so the two rank identically and exact agreement was the only admissible outcome.
+Anything else would have been a bug. **Rewritten**: the identity is now stated and
+cited, the comparison is reported as a positive control on the domain-definition code,
+and the claim retained is about practice, that leverage and Mahalanobis are routinely
+offered as independent domain checks when they are one check, so counting them
+separately inflates apparent concordance among domain methods. The gate now asserts
+that C and D select the same proximal set, which is the check that would catch the bug
+the identity rules out.
+
+**The "definitions disagree" claim has a direct qualitative precedent.** Hanser et al.
+(2016) argues that available techniques rest on materially different definitions, that
+this confuses end users, and that it makes cross-model comparison almost impossible;
+Sahigara et al. (2012) had already shown that different descriptor-based approaches
+exclude different numbers of test compounds. Neither reports how far the selected
+compound sets diverge, so the Jaccard quantification survives as the contribution.
+§3.5 and §4.1 now credit Hanser for the claim and keep only the measurement.
+
+**One finding in the new literature strengthens the paper rather than weakening it.**
+Klingspohn et al. (2017) benchmarked domain measures for binary classifiers across six
+classifiers and ten datasets on AUC ROC, and reports that the benefit of imposing a
+domain is largest at AUC ROC 0.7 to 0.9. All three of our arms sit in that band at
+0.8352, 0.8636 and 0.8905, so the bounded primary effect was measured in the regime
+where domain restriction should matter most. That converts the inconclusive endpoint
+from a shortfall into evidence about where the reliability signal lies, and it points
+the same way as that paper's main result, which is that novelty detection separates
+reliable from unreliable predictions less well than class-probability estimates. Added
+to §3.3 and §4.1, with a gate assertion that every arm stays inside the band.
+
+Mora et al. (2024) calls for guidelines under which any selected domain method is
+"rigorously validated to demonstrate its suitability for the model space over which it
+is applied". That is this paper's thesis, published by someone else in 2024, and citing
+it establishes that the question is live. Added to §1.2.
+
+## 2026-12-16 — Reframed, with no analysis reopened
+
+**Nothing was recomputed.** `scripts/confirmatory.py` remains hash-gated and closed,
+`docs/preregistration.md` remains frozen, every recorded value stands, and
+`results/design_proposals.csv` is untouched. The revision is prose, citations and gate
+assertions only.
+
+**We are not expanding the model set or the target spaces.** It is the rejection's
+second ask, and meeting it would mean either breaking the registration or appending an
+exploratory extension that does not answer the question. The registration discipline is
+the paper's main asset at the right venue, and the breadth requested is substantially
+foreclosed by §3.2 and §3.7. The limitation stands as written and the rebuttal is the
+results themselves.
+
+**The abstract now leads with the confounding decomposition** rather than with the
+inconclusive primary endpoint. The previous order asked an editor under triage pressure
+to read past a null to reach the contribution, and one did not. The null is now carried
+as a bound inside the paragraph that reports the positive, quantitative result, and the
+two impossibility results follow. Rewritten to 346 words against the 350 limit, with the
+Scientific contribution statement corrected: it no longer claims the leverage and
+Mahalanobis equivalence as a contribution, and it claims the definitional disagreement
+as quantification rather than as discovery.
+
+**Eighteen references were added**, numbered 24 to 41: sixteen from the methodology
+search plus Hoaglin & Welsch (1978) and Rousseeuw & van Zomeren (1990) for the leverage
+identity. Every one is cited in the body, which the gate asserts. The introduction is
+now subsectioned 1.1 to 1.4 so that the contextualisation is visible to an editor rather
+than buried, and the gate stands at 113 assertions, up from 90.

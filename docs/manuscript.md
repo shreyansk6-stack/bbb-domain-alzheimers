@@ -41,29 +41,29 @@ on compounds structurally proximal to AChE chemistry, against controls matched o
 size, class balance and physicochemical properties. The primary endpoint was ΔROC-AUC
 with a pre-specified support threshold of 0.06.
 
-The result is **inconclusive**: ΔAUC +0.028, 95% CI [−0.016, +0.075], against a
-minimum detectable effect of 0.061 — no degradation larger than about 0.06 AUC, not
-evidence of none.
+**About half the apparent domain effect is physicochemical confounding**: an
+unmatched control gives ΔAUC +0.055, interval excluding zero, and
+property-matching halves it to +0.028, 95% CI [−0.016, +0.075]. Against a minimum
+detectable effect of 0.061 the primary endpoint is inconclusive: degradation
+is bounded below about 0.06 AUC, not excluded.
 
-Four findings matter more. **About half the apparent domain effect is
-physicochemical confounding**: an unmatched control gives +0.055 with an interval
-excluding zero, and property-matching halves it. **BACE1 cannot be audited at all** —
-only 89 labelled compounds fall within Tanimoto 0.35 of it — so published BBB filters
-on BACE1 hits cannot be validated with public data. **Standard AD definitions select
-largely disjoint compounds**, overlapping the primary definition at Jaccard
-0.13–0.14 and each other at as little as 0.010, and two of the three are the same
-statistic. **No off-the-shelf BBB tool can be evaluated without contamination**: the
-available tools are trained on the only public ground truth.
+Three results constrain the question. **BACE1 cannot be audited at all** —
+only 89 labelled compounds fall within Tanimoto 0.35 — so published BBB filters
+on BACE1 hits cannot be validated with public data. **No off-the-shelf BBB tool can be
+evaluated without contamination**, all being trained on the only public ground truth.
+**Standard AD definitions**, already known to rest on incompatible concepts, **select
+largely disjoint compounds**, overlapping the primary definition at Jaccard 0.13–0.14
+and each other at as little as 0.010.
 
-A domain-constrained design exercise produced 793 novel structures; execution also
+A domain-constrained design exercise produced 793 novel structures; execution
 revealed three inconsistencies in our own registered design.
 
 **Scientific contribution:** This is the first measurement of a BBB model's
 applicability-domain coverage against the target chemistry such models are deployed
-on, rather than against their own held-out splits. It establishes that half of a
-naively measured domain effect is physicochemical confounding, that two standard AD
-definitions are one statistic, and that neither BACE1 filters nor off-the-shelf BBB
-tools can be validated with existing public data.
+on, rather than against their own held-out splits. It shows that half of a naively
+measured domain effect is physicochemical confounding, and quantifies as set overlap a
+definitional disagreement previously argued only in principle. Neither BBB filters on
+BACE1 hits nor off-the-shelf BBB tools can be validated with existing public data.
 
 **Keywords:** Applicability domain · Blood–brain barrier · Model validation ·
 Pre-registration · Virtual screening · Alzheimer's disease · Acetylcholinesterase ·
@@ -72,6 +72,8 @@ Chemical space
 ---
 
 ## 1. Introduction
+
+### 1.1 Brain-penetration filters in Alzheimer's screening pipelines
 
 Alzheimer's disease has no disease-modifying small-molecule therapy, and the
 computational pipelines that search for one share a common two-stage shape.
@@ -116,6 +118,77 @@ prediction made outside it is an extrapolation whose error is unbounded by anyth
 the model has seen. The concept is well established, with regulatory standing in the
 OECD validation principles for (Q)SAR models (OECD 2007).
 
+### 1.2 What the applicability-domain literature already establishes
+
+The applicability domain is not an unexamined convenience of the field. It has been
+an active methodological research area for two decades, and the audit reported here
+is positioned against that literature rather than against its absence.
+
+The problem was formalised by ECVAM Workshop 52 (Netzeva et al. 2005) and by
+Jaworska et al. (2005), which surveyed descriptor-space projection methods for
+estimating the domain; it acquired regulatory standing as the third OECD validation
+principle (OECD 2007), and is treated as a required component of model development in
+the field's best-practice statements (Tropsha 2010) and practitioner reviews
+(Gadaleta et al. 2016). Methods have continued to proliferate since, including
+kNN-based domain rules (Sahigara et al. 2013) and reliability mapping across
+chemical space (Aniceto et al. 2016).
+
+Two distinctions in that literature matter for what follows. The first is
+taxonomic. Mathea et al. (2016) and Klingspohn et al. (2017) separate domain measures
+into **novelty detection**, which uses only the descriptor space and asks whether a
+compound is unusual relative to the training objects, and **confidence estimation**,
+which uses the trained model's own output to estimate the probability that a given
+prediction is wrong. All four domain definitions assessed in this study
+(§2.2, §3.5) are novelty detection. We assess no confidence-estimation measure, a
+limitation returned to in §4.4.
+
+The second is that domain definitions have already been compared with one another, and
+found to behave differently. Sahigara et al. (2012) implemented several
+descriptor-based approaches on shared datasets and reported that they differ in how
+many test compounds each excludes, with threshold choice driving much of the
+difference; Rakhimbekova et al. (2020) benchmarked domain definitions systematically
+for reaction-property models. Most directly relevant here, Klingspohn et al. (2017)
+benchmarked domain measures for **binary classification** models across six
+classifiers and ten datasets using AUC ROC as the criterion, and reached two
+conclusions this study must be read against: class probability estimates consistently
+outperformed novelty detection at separating reliable from unreliable predictions,
+and the benefit of imposing a domain at all was largest for problems of intermediate
+difficulty, in the range AUC ROC 0.7 to 0.9. A parallel line of work reaches
+compatible conclusions for regression, where machine-learning reliability scores can
+outperform similarity to the training set (Toplak et al. 2014), and where conformal
+prediction supplies a domain-like guarantee with an interpretable error rate instead
+of a similarity threshold (Norinder et al. 2014).
+
+The single-parameter form of domain membership used here has a specific pedigree and
+a known weakness. Sheridan et al. (2004) established that similarity to the nearest
+training compound is a useful discriminator of prediction accuracy; Sheridan (2012)
+then showed that similarity used alone is substantially weaker than three parameters
+used jointly. A domain defined on nearest-neighbour similarity, as ours is, is by this
+literature's own account the weak version of the available instrument.
+
+Finally, the fragmentation of the concept is itself an established finding rather than
+an observation of ours. Hanser et al. (2016) argues that the available techniques rest
+on materially different definitions of what a domain is, that this "confuses the end
+users", and that it makes comparison of the domain across models "almost impossible",
+and proposes a three-level framework separating confidence at the model, prediction
+and decision levels. More recently, Mora et al. (2024) applied error-analysis
+workflows to five published QSAR models and found that predictions wrongly tagged as
+reliable concentrate in the subspaces with the highest error rates, concluding that
+"the actual reliability measures of model predictions are often unreliable" and
+calling for guidelines under which any selected domain method is "rigorously validated
+to demonstrate its suitability for the model space over which it is applied".
+
+That last requirement is the one this paper takes up. It has not been met for the
+blood-brain barrier filters used in Alzheimer's screening: the domain methods those
+pipelines rely on have not been validated over the target-directed chemistry they are
+applied to. What this study adds to the literature above is therefore not the
+observation that domain definitions differ, which is Hanser's, nor that domain
+membership can come apart from reliability, which is Mora's and Klingspohn's, but a
+measurement of both against deployment chemistry rather than against a held-out split,
+together with a decomposition separating domain effects from physicochemical ones.
+
+### 1.3 How domain coverage is reported in practice
+
 In practice, however, AD coverage is almost always computed on the model's own
 held-out test set — and a held-out split is drawn from the training distribution, so
 high coverage follows by construction rather than by evidence. Three 2026 reports
@@ -140,6 +213,8 @@ records, all abstracts read, four near neighbours read in full; recorded in
 BBB-model domain coverage against target inhibitor chemistry, and none measures BBB
 prediction error as a function of distance from it.
 
+### 1.4 This study
+
 This paper reports a pre-registered audit of that question. We ask three things: how
 much Alzheimer's target chemistry falls outside a BBB model's applicability domain;
 whether prediction error measurably increases on the chemistry that lies inside it
@@ -152,8 +227,9 @@ lies in what the surrounding analyses establish: that roughly half of a naively
 measured domain effect is physicochemical confounding; that for BACE1 the question
 cannot be asked at all for want of ground truth; that no off-the-shelf BBB tool can
 be independently evaluated, because the available tools are trained on the only
-available public ground truth; and that the standard applicability-domain methods
-disagree with one another about which compounds they include.
+available public ground truth; and that the standard applicability-domain methods,
+already known to rest on incompatible definitions (Hanser et al. 2016), select
+compound sets that barely overlap when measured.
 
 ---
 
@@ -377,6 +453,20 @@ estimate of 0.028, this study cannot resolve an effect of the size it observes.
 This must be read as **"no degradation larger than approximately 0.06 AUC"**. It is
 not evidence of no degradation.
 
+**Against the classification-domain literature, the bound is informative.**
+Klingspohn et al. (2017) report that the benefit of imposing an applicability domain
+on a binary classifier is largest for problems of intermediate difficulty, in the
+range AUC ROC 0.7 to 0.9. All three arms here sit inside that band (0.8352, 0.8636,
+0.8905), so this is the regime in which domain restriction is expected to matter most,
+and the degradation measured is nonetheless bounded below approximately 0.06 AUC. The
+two quantities are not the same: that benchmark asks whether restricting predictions
+to the domain improves reliability discrimination, whereas this study asks whether
+discrimination degrades on a target-proximal subpopulation against matched controls.
+They are close enough that a bounded effect here is evidence about where the
+reliability signal lies, and it points the same way as that benchmark's main result,
+which is that novelty-detection measures of the kind used here separate reliable from
+unreliable predictions less well than a classifier's own class-probability estimates.
+
 ### 3.4 Half the apparent effect is physicochemical confounding
 
 The two control arms disagree, and the registration specified in advance that arm C
@@ -419,9 +509,9 @@ and polarity.
 | D leverage | 492 | +0.0306 | [−0.0140, +0.0746] | fails |
 
 **Figure 3** gives the pairwise overlaps. No two definitions agree above a Jaccard of
-0.15 except C and D, which agree exactly (1.000) because they are the same statistic;
-scaffold membership and the descriptor-distance definitions are very nearly disjoint
-(0.010).
+0.15 except C and D, which agree exactly (1.000) for the algebraic reason set out
+below; scaffold membership and the descriptor-distance definitions are very nearly
+disjoint (0.010).
 
 Definitions C and D take the 492 closest compounds, holding holdout size — and
 therefore the minimum detectable effect — constant, so differences reflect *which*
@@ -430,17 +520,36 @@ compounds are selected rather than how many.
 **The conclusion is robust.** Every interval covers zero; no alternative definition
 converts the verdict into an effect.
 
-**The definitions are not.** Jaccard overlap with the primary definition is
+**The definitions are not, and the disagreement is now quantified.** That competing
+domain definitions rest on materially different conceptions of what a domain is, and
+that this obstructs comparison across models, is argued by Hanser et al. (2016); that
+different descriptor-based approaches exclude different numbers of test compounds was
+shown by Sahigara et al. (2012). Neither reports how far the selected compound sets
+themselves diverge. On this deployment-relevant set they barely intersect. Jaccard
+overlap with the primary definition is
 **0.13–0.14**: scaffold membership recovers 26.4% of the primary proximal set,
 descriptor distance 23.2%. Three methods that each claim to identify "compounds
 inside the applicability domain" select largely disjoint molecules. Two papers using
 different standard AD methods on the same model and dataset would be describing
 different chemistry.
 
-**Two of the three are one.** Definitions C and D select identical sets — 492 of
-492, correlation 1.000 — which follows once descriptors are centred on the target
-mean, since leverage and squared Mahalanobis distance then differ only by scaling
-and rank identically. We report two alternative definitions, not three.
+**Two of the three are one, and necessarily so.** Definitions C and D select
+identical sets: 492 of 492, correlation 1.000. This is not a property of our data but
+a standard identity reproducing itself. For a model with an intercept, the leverage of
+an observation and its squared Mahalanobis distance from the covariate centroid are
+related by h = 1/n + D²/(n − 1) (Hoaglin & Welsch 1978; Rousseeuw & van Zomeren 1990),
+so the two rank compounds identically and any threshold on one is a threshold on the
+other. Exact agreement was the only admissible outcome, and anything else would have
+indicated an implementation error; we therefore report this comparison as a positive
+control on the domain-definition code rather than as a result.
+
+What is worth reporting is the practice rather than the mathematics. Leverage and
+Mahalanobis distance are routinely presented as separate, independently selectable
+domain definitions, and a study applying both reads as having checked its coverage two
+ways. It has checked it once. Counting them separately inflates the apparent
+concordance among domain methods, since one of the pairwise agreements contributing to
+any such tally is an identity. We accordingly report two alternative definitions here,
+not three.
 
 All three alternatives fail the registered |SMD| < 0.1 matching criterion, so their
 ΔAUC values are reported as confounded. For C and D the failure is **structural**:
@@ -559,14 +668,19 @@ larger than approximately 0.06 AUC. A study powered for the effect sizes reporte
 comparable work — R² 0.641 versus 0.164 for in- versus out-of-domain logBB
 (Tiwari et al. 2026a), AUC gaps of 0.32–0.39 (Prabhakar et al. 2026) — would have
 detected those easily. We detected nothing of that magnitude, which is itself
-informative about effect size in this setting.
+informative about effect size in this setting. It is informative against the
+classification-domain literature as well: the largest benefit from imposing a domain
+on a binary classifier is reported at AUC ROC 0.7 to 0.9 (Klingspohn et al. 2017), and
+all three arms here fall inside that band (§3.3).
 
 What it establishes is a set of constraints on the question:
 
 1. **Half of a naive domain effect is physicochemical confounding** (§3.4).
 2. **BACE1 is unmeasurable with public data** (§3.2).
 3. **The tools cannot be independently validated** (§3.7).
-4. **"Applicability domain" is not a single concept** (§3.5).
+4. **Competing domain definitions select barely overlapping compound sets** (§3.5).
+   That they rest on incompatible definitions is Hanser et al.'s (2016) argument; the
+   measurement of how far apart they fall in practice is new here.
 
 Findings 2, 3 and 4 share a structure: the public data cannot support the validation
 claims routinely made of it. The field's BBB models and the field's only public BBB
@@ -658,6 +772,18 @@ the design, not only the analysis.
   them would mean adding a filter after seeing the result. Notably **PAINS, which
   filter F8 applies, matches none of them**, which is a useful caution against
   treating a PAINS pass as sufficient screening hygiene.
+- **Novelty detection only.** All four domain definitions are novelty-detection
+  measures in the sense of Mathea et al. (2016): each uses the descriptor space alone
+  and none uses the trained model's own output. No confidence-estimation measure was
+  assessed, even though Klingspohn et al. (2017) report that class probability
+  estimates outperform novelty detection for binary classifiers, and no conformal
+  predictor was fitted (Norinder et al. 2014). An audit built on either could reach a
+  different verdict; the registered design cannot speak to that.
+- **A single-parameter domain metric.** The primary definition is nearest-neighbour
+  Tanimoto similarity alone. Sheridan (2012) showed that similarity combined with two
+  further parameters discriminates prediction accuracy substantially better than
+  similarity by itself, so the instrument used here is the weaker form by that result's
+  own account.
 - **Deviation.** RDKit descriptors substituted for Mordred (§2.4).
 
 ---
@@ -670,8 +796,8 @@ surrounding analyses are more consequential. Half of a naively measured domain e
 is physicochemical confounding; BACE1 chemistry cannot be audited with public data at
 all; off-the-shelf BBB tools cannot be evaluated without contamination because they
 are trained on the only available ground truth; and standard applicability-domain
-methods select largely disjoint compound sets while two common ones are the same
-statistic. The routine practice of filtering Alzheimer's screening hits through an
+methods select largely disjoint compound sets, while two of the definitions routinely
+offered as independent alternatives are a single statistic. The routine practice of filtering Alzheimer's screening hits through an
 off-the-shelf BBB model rests on validation that the public data cannot currently
 supply.
 
@@ -708,7 +834,7 @@ A single document containing:
   reported 20 with properties, HBD and BRENK alerts; the superseded ranking; and
   the structural-alert scan.
 - **S2. Registration, amendments and decision log.** Amendments A1 and A2 in full,
-  with a dated index of all 27 decision-log entries.
+  with a dated index of all 30 decision-log entries.
 - **S3. Label-permuted validation.** Eight permutations, the summary statistics and
   the code-enforced gate.
 - **S4. Curation sensitivity.** Ten variants, both targets, with the out-of-domain
@@ -814,3 +940,21 @@ judgement call recorded in the decision log, and is responsible for all decision
 21. Pedregosa F, Varoquaux G, Gramfort A, et al. Scikit-learn: machine learning in Python. *J Mach Learn Res*. 2011;12:2825-2830.
 22. RDKit: open-source cheminformatics. https://www.rdkit.org
 23. OECD. *Guidance Document on the Validation of (Q)SAR Models*. OECD Series on Testing and Assessment No. 69. Paris: OECD Publishing; 2007.
+24. Netzeva TI, Worth AP, Aldenberg T, et al. Current Status of Methods for Defining the Applicability Domain of (Quantitative) Structure-Activity Relationships. *Alternatives to Laboratory Animals*. 2005;33(2):155-173. doi:10.1177/026119290503300209
+25. Jaworska J, Nikolova-Jeliazkova N, Aldenberg T. QSAR Applicability Domain Estimation by Projection of the Training Set in Descriptor Space: A Review. *Alternatives to Laboratory Animals*. 2005;33(5):445-459. doi:10.1177/026119290503300508
+26. Tropsha A. Best Practices for QSAR Model Development, Validation, and Exploitation. *Molecular Informatics*. 2010;29(6-7):476-488. doi:10.1002/minf.201000061
+27. Gadaleta D, Mangiatordi GF, Catto M, et al. Applicability Domain for QSAR Models. *International Journal of Quantitative Structure-Property Relationships*. 2016;1(1):45-63. doi:10.4018/ijqspr.2016010102
+28. Sahigara F, Mansouri K, Ballabio D, et al. Comparison of Different Approaches to Define the Applicability Domain of QSAR Models. *Molecules*. 2012;17(5):4791-4810. doi:10.3390/molecules17054791
+29. Sahigara F, Ballabio D, Todeschini R, et al. Defining a novel k-nearest neighbours approach to assess the applicability domain of a QSAR model for reliable predictions. *Journal of Cheminformatics*. 2013;5(1):27. doi:10.1186/1758-2946-5-27
+30. Aniceto N, Freitas AA, Bender A, et al. A novel applicability domain technique for mapping predictive reliability across the chemical space of a QSAR: reliability-density neighbourhood. *Journal of Cheminformatics*. 2016;8(1):69. doi:10.1186/s13321-016-0182-y
+31. Mathea M, Klingspohn W, Baumann K. Chemoinformatic Classification Methods and their Applicability Domain. *Molecular Informatics*. 2016;35(5):160-180. doi:10.1002/minf.201501019
+32. Klingspohn W, Mathea M, ter Laak A, et al. Efficiency of different measures for defining the applicability domain of classification models. *Journal of Cheminformatics*. 2017;9(1):44. doi:10.1186/s13321-017-0230-2
+33. Rakhimbekova A, Madzhidov TI, Nugmanov RI, et al. Comprehensive Analysis of Applicability Domains of QSPR Models for Chemical Reactions. *International Journal of Molecular Sciences*. 2020;21(15):5542. doi:10.3390/ijms21155542
+34. Sheridan RP, Feuston BP, Maiorov VN, et al. Similarity to Molecules in the Training Set Is a Good Discriminator for Prediction Accuracy in QSAR. *Journal of Chemical Information and Computer Sciences*. 2004;44(6):1912-1928. doi:10.1021/ci049782w
+35. Sheridan RP. Three Useful Dimensions for Domain Applicability in QSAR Models Using Random Forest. *Journal of Chemical Information and Modeling*. 2012;52(3):814-823. doi:10.1021/ci300004n
+36. Toplak M, Močnik R, Polajnar M, et al. Assessment of Machine Learning Reliability Methods for Quantifying the Applicability Domain of QSAR Regression Models. *Journal of Chemical Information and Modeling*. 2014;54(2):431-441. doi:10.1021/ci4006595
+37. Norinder U, Carlsson L, Boyer S, et al. Introducing Conformal Prediction in Predictive Modeling. A Transparent and Flexible Alternative to Applicability Domain Determination. *Journal of Chemical Information and Modeling*. 2014;54(6):1596-1603. doi:10.1021/ci5001168
+38. Hanser T, Barber C, Marchaland JF, et al. Applicability domain: towards a more formal definition. *SAR and QSAR in Environmental Research*. 2016;27(11):865-881. doi:10.1080/1062936X.2016.1250229
+39. Mora JR, Marquez EA, Pérez-Pérez N, et al. Rethinking the applicability domain analysis in QSAR models. *Journal of Computer-Aided Molecular Design*. 2024;38(1):9. doi:10.1007/s10822-024-00550-8
+40. Hoaglin DC, Welsch RE. The Hat Matrix in Regression and ANOVA. *The American Statistician*. 1978;32(1):17-22. doi:10.1080/00031305.1978.10479237
+41. Rousseeuw PJ, van Zomeren BC. Unmasking Multivariate Outliers and Leverage Points. *Journal of the American Statistical Association*. 1990;85(411):633-639. doi:10.1080/01621459.1990.10474920

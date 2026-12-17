@@ -2,13 +2,18 @@
 
 Pre-registered methods audit: applicability domain of BBB predictors in Alzheimer's
 target chemical space. **Single-author paper** (S.K.); the prospective second
-author withdrew on 2026-11-25 having made no contribution. Manuscript is
-**submitted to *Journal of Cheminformatics* on 2026-11-25** and in Technical
-Check. `docs/submission-record.md` holds what was uploaded and the one open
-item: the APC waiver application, due 2026-12-09. `docs/decisions.md` is frozen
-at 27 entries until revision, because the manuscript, the SI and the gate all
-state that count;
-`docs/submission-checklist.md` holds the order of operations.
+author withdrew on 2026-11-25 having made no contribution.
+
+**Status: desk rejected by *Journal of Cheminformatics* on 2026-12-16**, without peer
+review, and **reframed on the same day** to answer the one substantive ground that was
+answerable. No analysis was reopened. The paper is ready to submit and **the venue is
+not yet chosen**: see `docs/submission-checklist.md` for the candidate list and
+`docs/submission-record.md` for the rejection, its grounds, and what was changed in
+response. The APC waiver question is moot.
+
+`docs/decisions.md` reopened with the rejection and stands at **30 entries**; the count
+is parsed from the file and asserted against the manuscript and the SI, so it cannot
+drift.
 
 Start by reading `docs/submission-checklist.md` — it holds current state, what is
 ready, what is waiting, and the order of operations at submission. Do not duplicate
@@ -34,7 +39,7 @@ that content here.
 ## Before any commit or submission
 
 ```
-./env/bin/python -I scripts/check_consistency.py     # 79 assertions, must be 79/79
+./env/bin/python -I scripts/check_consistency.py     # 113 assertions, must be 113/113
 ```
 
 It checks every headline number in the manuscript, SI and cover letter against the
@@ -60,8 +65,9 @@ consistency check fails or a placeholder survives.
 
 ## Conventions
 
-- Decisions get a dated entry appended to `docs/decisions.md`. 27 entries so far; it
-  ships as an additional file.
+- Decisions get a dated entry appended to `docs/decisions.md`. 30 entries so far; it
+  ships as an additional file. Headings must match `## YYYY-MM-DD — title` with an
+  em dash, because the gate counts entries on that pattern.
 - Git identity is local to this repo: Shreyan Kancharla <shkancharla@davidson.edu>.
 - Two working copies exist: `~/Desktop/bbb-domain-alzheimers` (current) and
   `~/Documents/bbb-domain-alzheimers` (was macOS-TCC-blocked). Everything is pushed;

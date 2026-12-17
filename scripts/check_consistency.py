@@ -113,6 +113,25 @@ want("registration DOI", "10.17605/OSF.IO/UQR62",
 want("ORCID (S.K.)", "0009-0009-8654-110X", ["cover letter", "manuscript"])
 want("Jaccard C/D identical", "1.000", ["supplementary", "manuscript"],
      pattern=r"1\.000")
+
+# §3.5 claims the C/D identity is algebraic (h = 1/n + D^2/(n-1)), so the two
+# definitions must select the *same* proximal compounds; anything else is a bug in
+# the domain-definition code, and §3.5 now reports this as a positive control.
+same("C and D select one proximal set",
+     defs["C mahalanobis"]["prox"], defs["D leverage"]["prox"])
+
+# §3.3 and §4.1 read the bounded primary effect against Klingspohn et al. (2017),
+# which puts the largest benefit of a classification applicability domain at
+# AUC ROC 0.7-0.9. That argument holds only while every arm sits in the band.
+arm_aucs = {
+    "proximal": real["proximal"]["auc"],
+    "property-matched control": real["results"]["property"]["control_auc"],
+    "random control": real["results"]["random"]["control_auc"],
+}
+same("all three arms inside the 0.7-0.9 band",
+     all(0.7 <= v <= 0.9 for v in arm_aucs.values()), True)
+for label, v in arm_aucs.items():
+    want(f"{label} AUC", f"{v:.4f}", ["manuscript"])
 want("scaffold Jaccard", "0.010", ["manuscript"], pattern=r"0\.010")
 
 # F7 property window: quoted in §3.9 prose, defined only in the enumeration code

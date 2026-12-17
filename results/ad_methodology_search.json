@@ -1,0 +1,188 @@
+{
+ "searched": "2026-12-16",
+ "purpose": "Methodological literature on the definition, assessment and comparison of applicability domains.",
+ "method": "Europe PMC returned HTTP 503 throughout, so candidate titles were resolved against the Crossref REST API and accepted only on an exact normalised title match; abstracts were then retrieved from NCBI E-utilities by DOI and read. No record is reported from a search-engine snippet. Crossref was preferred independently of the outage because Europe PMC does not index the ACS, Wiley and RSC back catalogue at abstract level, which is where much of this literature appears.",
+ "n_records": 18,
+ "records": [
+  {
+   "authors": "Tropsha A",
+   "title": "Best Practices for QSAR Model Development, Validation, and Exploitation",
+   "journal": "Molecular Informatics",
+   "year": 2010,
+   "volume": "29",
+   "issue": "6-7",
+   "page": "476-488",
+   "doi": "10.1002/minf.201000061"
+  },
+  {
+   "authors": "Netzeva TI, Worth AP, Aldenberg T, et al.",
+   "title": "Current Status of Methods for Defining the Applicability Domain of (Quantitative) Structure-Activity Relationships",
+   "journal": "Alternatives to Laboratory Animals",
+   "year": 2005,
+   "volume": "33",
+   "issue": "2",
+   "page": "155-173",
+   "doi": "10.1177/026119290503300209"
+  },
+  {
+   "authors": "Sahigara F, Mansouri K, Ballabio D, et al.",
+   "title": "Comparison of Different Approaches to Define the Applicability Domain of QSAR Models",
+   "journal": "Molecules",
+   "year": 2012,
+   "volume": "17",
+   "issue": "5",
+   "page": "4791-4810",
+   "doi": "10.3390/molecules17054791"
+  },
+  {
+   "authors": "Jaworska J, Nikolova-Jeliazkova N, Aldenberg T",
+   "title": "QSAR Applicability Domain Estimation by Projection of the Training Set in Descriptor Space: A Review",
+   "journal": "Alternatives to Laboratory Animals",
+   "year": 2005,
+   "volume": "33",
+   "issue": "5",
+   "page": "445-459",
+   "doi": "10.1177/026119290503300508"
+  },
+  {
+   "authors": "Sheridan RP, Feuston BP, Maiorov VN, et al.",
+   "title": "Similarity to Molecules in the Training Set Is a Good Discriminator for Prediction Accuracy in QSAR",
+   "journal": "Journal of Chemical Information and Computer Sciences",
+   "year": 2004,
+   "volume": "44",
+   "issue": "6",
+   "page": "1912-1928",
+   "doi": "10.1021/ci049782w"
+  },
+  {
+   "authors": "Norinder U, Carlsson L, Boyer S, et al.",
+   "title": "Introducing Conformal Prediction in Predictive Modeling. A Transparent and Flexible Alternative to Applicability Domain Determination",
+   "journal": "Journal of Chemical Information and Modeling",
+   "year": 2014,
+   "volume": "54",
+   "issue": "6",
+   "page": "1596-1603",
+   "doi": "10.1021/ci5001168"
+  },
+  {
+   "authors": "Mathea M, Klingspohn W, Baumann K",
+   "title": "Chemoinformatic Classification Methods and their Applicability Domain",
+   "journal": "Molecular Informatics",
+   "year": 2016,
+   "volume": "35",
+   "issue": "5",
+   "page": "160-180",
+   "doi": "10.1002/minf.201501019"
+  },
+  {
+   "authors": "Gadaleta D, Mangiatordi GF, Catto M, et al.",
+   "title": "Applicability Domain for QSAR Models",
+   "journal": "International Journal of Quantitative Structure-Property Relationships",
+   "year": 2016,
+   "volume": "1",
+   "issue": "1",
+   "page": "45-63",
+   "doi": "10.4018/ijqspr.2016010102"
+  },
+  {
+   "authors": "Hanser T, Barber C, Marchaland JF, et al.",
+   "title": "Applicability domain: towards a more formal definition",
+   "journal": "SAR and QSAR in Environmental Research",
+   "year": 2016,
+   "volume": "27",
+   "issue": "11",
+   "page": "865-881",
+   "doi": "10.1080/1062936x.2016.1250229"
+  },
+  {
+   "authors": "Sheridan RP",
+   "title": "Three Useful Dimensions for Domain Applicability in QSAR Models Using Random Forest",
+   "journal": "Journal of Chemical Information and Modeling",
+   "year": 2012,
+   "volume": "52",
+   "issue": "3",
+   "page": "814-823",
+   "doi": "10.1021/ci300004n"
+  },
+  {
+   "authors": "Sahigara F, Ballabio D, Todeschini R, et al.",
+   "title": "Defining a novel k-nearest neighbours approach to assess the applicability domain of a QSAR model for reliable predictions",
+   "journal": "Journal of Cheminformatics",
+   "year": 2013,
+   "volume": "5",
+   "issue": "1",
+   "page": null,
+   "doi": "10.1186/1758-2946-5-27"
+  },
+  {
+   "authors": "Klingspohn W, Mathea M, ter Laak A, et al.",
+   "title": "Efficiency of different measures for defining the applicability domain of classification models",
+   "journal": "Journal of Cheminformatics",
+   "year": 2017,
+   "volume": "9",
+   "issue": "1",
+   "page": null,
+   "doi": "10.1186/s13321-017-0230-2"
+  },
+  {
+   "authors": "Rakhimbekova A, Madzhidov TI, Nugmanov RI, et al.",
+   "title": "Comprehensive Analysis of Applicability Domains of QSPR Models for Chemical Reactions",
+   "journal": "International Journal of Molecular Sciences",
+   "year": 2020,
+   "volume": "21",
+   "issue": "15",
+   "page": "5542",
+   "doi": "10.3390/ijms21155542"
+  },
+  {
+   "authors": "Toplak M, Močnik R, Polajnar M, et al.",
+   "title": "Assessment of Machine Learning Reliability Methods for Quantifying the Applicability Domain of QSAR Regression Models",
+   "journal": "Journal of Chemical Information and Modeling",
+   "year": 2014,
+   "volume": "54",
+   "issue": "2",
+   "page": "431-441",
+   "doi": "10.1021/ci4006595"
+  },
+  {
+   "authors": "Aniceto N, Freitas AA, Bender A, et al.",
+   "title": "A novel applicability domain technique for mapping predictive reliability across the chemical space of a QSAR: reliability-density neighbourhood",
+   "journal": "Journal of Cheminformatics",
+   "year": 2016,
+   "volume": "8",
+   "issue": "1",
+   "page": null,
+   "doi": "10.1186/s13321-016-0182-y"
+  },
+  {
+   "authors": "Mora JR, Marquez EA, Pérez-Pérez N, et al.",
+   "title": "Rethinking the applicability domain analysis in QSAR models",
+   "journal": "Journal of Computer-Aided Molecular Design",
+   "year": 2024,
+   "volume": "38",
+   "issue": "1",
+   "page": null,
+   "doi": "10.1007/s10822-024-00550-8"
+  },
+  {
+   "authors": "Hoaglin DC, Welsch RE",
+   "title": "The Hat Matrix in Regression and ANOVA",
+   "journal": "The American Statistician",
+   "year": 1978,
+   "volume": "32",
+   "issue": "1",
+   "page": "17-22",
+   "doi": "10.1080/00031305.1978.10479237"
+  },
+  {
+   "authors": "Rousseeuw PJ, van Zomeren BC",
+   "title": "Unmasking Multivariate Outliers and Leverage Points",
+   "journal": "Journal of the American Statistical Association",
+   "year": 1990,
+   "volume": "85",
+   "issue": "411",
+   "page": "633-639",
+   "doi": "10.1080/01621459.1990.10474920"
+  }
+ ]
+}

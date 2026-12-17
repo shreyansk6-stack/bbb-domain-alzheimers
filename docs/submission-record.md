@@ -99,9 +99,26 @@ and §3.7. `scripts/confirmatory.py` is unchanged and its recorded SHA-256 still
 matches; `docs/preregistration.md`, `results/confirmatory_real.*` and
 `results/design_proposals.csv` are byte-identical to the submitted state.
 
-**Open item: the venue**, which is the author's decision. The candidate list and the
-reasoning are in `docs/submission-checklist.md`. The cover letter currently targets
-*Journal of Computer-Aided Molecular Design*, a Springer hybrid title, so no APC
-applies on the subscription track; `docs/apc-waiver-request.md` is marked superseded
-and is excluded from the upload set, to be reinstated only for a fully open-access
-venue.
+**The venue was settled on 2026-12-17**: the *Journal of Computer-Aided Molecular
+Design*, Springer Nature, hybrid, as an Original Paper. The four candidates were read
+against their publishers' own guidelines rather than third-party indexes. The decisive
+evidence is that this journal published Mora et al. 2024, a critical
+applicability-domain analysis carrying no experimental validation, which calls for
+exactly the validation performed here: a demonstrated precedent at the venue for this
+genre of paper, which is what the desk rejection put in doubt. The scope clause giving
+priority to papers with experimental validation is a real risk and is recorded as such
+in decision-log entry 31, along with the comparable clause carried by every
+alternative. No APC applies on the subscription track;
+`docs/apc-waiver-request.md` stays superseded and out of the upload set, to be
+reinstated only for a fully open-access venue.
+
+**The package was reformatted to that journal the same day.** The abstract went to 249
+words from 346 and lost the Scientific contribution heading, which was a *Journal of
+Cheminformatics* requirement; keywords went from eight to six; Declarations became
+Statements and Declarations; Additional files 1 to 3 became Online Resources 1 to 3,
+built as ESM_1.pdf, ESM_2.csv and ESM_3.pdf. The consistency gate now asserts the new
+desk-check rules and stands at 115 assertions. No analysis was reopened, and every
+recorded number is unchanged.
+
+**Open item: submission itself**, which is the author's action. The order of operations
+is in `docs/submission-checklist.md`.

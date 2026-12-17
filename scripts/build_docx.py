@@ -14,22 +14,57 @@ finalize_submission.py does: nothing leaves this repo unverified.
 Usage: ./env/bin/python -I scripts/build_docx.py
 """
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 OUT = Path("docs/submission")
 
-# (source, output, {figure path: caption prefix to anchor it to})
+# (source, output, figures to embed). The manuscript is Word because Springer
+# Nature requires an editable manuscript file.
 JOBS = [
     ("docs/manuscript-submission.md", "manuscript.docx",
      ["results/fig1_chemical_space.png",
       "results/fig2_forest.png",
       "results/fig3_domain_definitions.png",
       "results/design_proposals.png"]),
-    ("docs/supplementary.md", "Additional_file_1_supplementary.docx", []),
-    ("docs/decisions.md", "Additional_file_3_decision_log.docx", []),
 ]
+
+# Supplementary files. Springer Nature numbers them ESM_n and asks that text
+# material be PDF rather than Word, and that each file carry the article title,
+# journal name, author names, and the affiliation and e-mail of the corresponding
+# author. (source, output, caption for the submission form)
+PDF_JOBS = [
+    ("docs/supplementary.md", "ESM_1.pdf",
+     "Online Resource 1. Supplementary Information S1 to S6."),
+    ("docs/decisions.md", "ESM_3.pdf",
+     "Online Resource 3. The complete dated decision log, 31 entries."),
+]
+
+# Copied through unchanged: a machine-readable file gets no header block, because
+# one would break the format it is supplied in.
+COPIES = [("results/design_proposals.csv", "ESM_2.csv")]
+
+SI_HEADER = """**Applicability domain of blood\u2013brain barrier predictors in Alzheimer's target
+chemical space: a methods audit and domain-constrained design**
+
+Submitted to the *Journal of Computer-Aided Molecular Design*
+
+Shreyan Kancharla (corresponding author), Davidson College, Davidson, North Carolina,
+USA. shkancharla@davidson.edu
+
+---
+
+"""
+
+# Characters no available system font covers, replaced for the PDF build only. Each
+# one is checked for in the generated PDF text, so a silent glyph drop cannot pass.
+PDF_SAFE = [("\u1d40", "^T")]
+
+# tectonic is XeTeX, so a Unicode-covering system font is required; Latin Modern
+# drops the mathematical operators this project uses without failing loudly.
+PDF_FONT = ["-V", "mainfont=Arial Unicode MS", "-V", "monofont=Menlo"]
 
 # Letters carry notes written for us, not for an editor: the cover letter ends
 # with our reasoning about suggesting no reviewers, which names the authors this
@@ -97,6 +132,33 @@ def main():
         tmp.unlink()
         kb = dst.stat().st_size // 1024
         print(f"wrote {dst}  ({kb} KB)")
+
+    for src, out, caption in PDF_JOBS:
+        text = SI_HEADER + Path(src).read_text()
+        for bad, good in PDF_SAFE:
+            text = text.replace(bad, good)
+        tmp = OUT / (Path(src).stem + ".pandoc.md")
+        tmp.write_text(text)
+        dst = OUT / out
+        r = subprocess.run(
+            ["pandoc", str(tmp), "-f", "gfm+tex_math_dollars", "-t", "pdf",
+             "--pdf-engine=tectonic", "--standalone", *PDF_FONT,
+             "-o", str(dst)], check=True, capture_output=True, text=True)
+        # tectonic drops a character it cannot set and carries on; that would be a
+        # silent corruption of a file an editor reads, so it is fatal here.
+        dropped = sorted({ln for ln in r.stderr.splitlines()
+                          if "could not represent" in ln})
+        if dropped:
+            print("\n".join(dropped))
+            sys.exit(f"{out}: the PDF font cannot set every character; "
+                     "extend PDF_SAFE or change PDF_FONT")
+        tmp.unlink()
+        print(f"wrote {dst}  ({dst.stat().st_size // 1024} KB)  {caption}")
+
+    for src, out in COPIES:
+        dst = OUT / out
+        shutil.copyfile(src, dst)
+        print(f"copied {dst}  ({dst.stat().st_size // 1024} KB)")
 
     for src, out, cut in LETTERS:
         text = clean_letter(Path(src).read_text(), cut)

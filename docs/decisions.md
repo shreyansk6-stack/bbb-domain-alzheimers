@@ -1564,3 +1564,59 @@ search plus Hoaglin & Welsch (1978) and Rousseeuw & van Zomeren (1990) for the l
 identity. Every one is cited in the body, which the gate asserts. The introduction is
 now subsectioned 1.1 to 1.4 so that the contextualisation is visible to an editor rather
 than buried, and the gate stands at 113 assertions, up from 90.
+
+## 2026-12-17 — The venue, chosen on the publishers' own guidelines
+
+**The paper goes to the *Journal of Computer-Aided Molecular Design*** (Springer
+Nature, hybrid), as an Original Paper. The four candidates listed after the rejection
+were read against their publishers' own pages rather than third-party indexes, which
+disagree with each other. What the reading changed, and what it did not:
+
+**It confirmed the first choice, for a reason better than the one originally given.**
+The ranking had rested on the Mora et al. 2024 precedent and on the Read and Publish
+agreement. Both hold. The decisive point is narrower: Mora et al. 2024 is a published
+call, in this journal, for exactly the validation this manuscript performs, and it is
+itself a critical applicability-domain analysis with no experimental validation. That
+is a demonstrated precedent at the target venue for this genre of paper, which is what
+the desk rejection put in doubt.
+
+**It surfaced a scope risk and did not hide it.** The journal's aims and scope state
+that priority goes to papers with experimental validation, and that retrospective
+validation may suffice for studies reporting novel methods or innovative computational
+strategies. This manuscript is neither: it is an audit of existing methods. The risk of
+a second desk rejection on that clause is real. It is accepted because the Mora
+precedent shows the clause is applied as a priority rule and not as a bar, and because
+every alternative carries a comparable clause. *Molecular Informatics* states outright
+that manuscripts describing the mere application of existing computational methods to a
+data set will not be accepted. *Journal of Chemical Information and Modeling* states
+that it will not consider straightforward applications without adequate experimental
+validation. There is no candidate in this field whose stated scope welcomes a
+methodology audit; the choice is between precedents, not between policies.
+
+**The order below the first choice changed.** *Molecular Informatics* rises to second:
+it published Mathea, Klingspohn and Baumann 2016, the taxonomy this paper is now
+organised around, and Baumann edits it. *ADMET & DMPK* rises to third from fourth,
+ahead of *Journal of Chemical Information and Modeling*: it charges no article
+processing fee at all, is indexed and listed in DOAJ, reports a review time of about
+four weeks, and covers permeability prediction directly. It is the floor that is
+certain to be reachable rather than the floor that is merely cheap.
+
+**Subscription track, not open access.** Hybrid means the subscription route carries no
+charge. Open access is worth taking only if the institutional Springer Nature agreement
+covers it at no cost to the author, which is a question for the library and not a
+blocker on submission. `docs/apc-waiver-request.md` stays superseded; it is reinstated
+only for a fully open-access venue.
+
+**What the venue cost in rewriting.** The abstract went from 346 words to 249, inside
+the 150 to 250 rule, and lost the Scientific contribution heading, which was a
+*Journal of Cheminformatics* requirement and not a Springer one. Keywords went from
+eight to six, against a four to six rule. The Declarations block is now Statements and
+Declarations, with Availability of data and materials renamed Data and code
+availability. Additional files 1 to 3 became Online Resources 1 to 3, named ESM_1,
+ESM_2 and ESM_3 as Springer Nature numbers them, with the two text files built as PDF
+rather than Word because the journal asks for PDF. The gate was changed to assert the
+new rules and nothing was left asserting the old ones; it stands at 115 assertions, up
+from 113.
+
+**No analysis was reopened.** `scripts/confirmatory.py` is still hash-gated and closed,
+`docs/preregistration.md` is still frozen, and every recorded number is unchanged.

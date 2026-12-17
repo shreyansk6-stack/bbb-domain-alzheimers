@@ -5,13 +5,15 @@ target chemical space. **Single-author paper** (S.K.); the prospective second
 author withdrew on 2026-11-25 having made no contribution.
 
 **Status: desk rejected by *Journal of Cheminformatics* on 2026-12-16**, without peer
-review, and **reframed on the same day** to answer the one substantive ground that was
-answerable. No analysis was reopened. The paper is ready to submit and **the venue is
-not yet chosen**: see `docs/submission-checklist.md` for the candidate list and
-`docs/submission-record.md` for the rejection, its grounds, and what was changed in
-response. The APC waiver question is moot.
+review, **reframed the same day**, and **retargeted on 2026-12-17 to the *Journal of
+Computer-Aided Molecular Design*** (Springer Nature, hybrid, Original Paper), which is
+where it now goes. No analysis was reopened at either step. The package is formatted to
+that journal's rules and ready to upload; see `docs/submission-checklist.md` for the
+order of operations, `docs/submission-record.md` for the rejection and the response,
+and decision-log entry 31 for why this venue and what the alternatives were. The APC
+question is moot on the subscription track.
 
-`docs/decisions.md` reopened with the rejection and stands at **30 entries**; the count
+`docs/decisions.md` reopened with the rejection and stands at **31 entries**; the count
 is parsed from the file and asserted against the manuscript and the SI, so it cannot
 drift.
 
@@ -39,7 +41,7 @@ that content here.
 ## Before any commit or submission
 
 ```
-./env/bin/python -I scripts/check_consistency.py     # 113 assertions, must be 113/113
+./env/bin/python -I scripts/check_consistency.py     # 115 assertions, must be 115/115
 ```
 
 It checks every headline number in the manuscript, SI and cover letter against the
@@ -65,8 +67,8 @@ consistency check fails or a placeholder survives.
 
 ## Conventions
 
-- Decisions get a dated entry appended to `docs/decisions.md`. 30 entries so far; it
-  ships as an additional file. Headings must match `## YYYY-MM-DD — title` with an
+- Decisions get a dated entry appended to `docs/decisions.md`. 31 entries so far; it
+  ships as Online Resource 3. Headings must match `## YYYY-MM-DD — title` with an
   em dash, because the gate counts entries on that pattern.
 - Git identity is local to this repo: Shreyan Kancharla <shkancharla@davidson.edu>.
 - Two working copies exist: `~/Desktop/bbb-domain-alzheimers` (current) and

@@ -158,33 +158,34 @@ for num, surname in re.findall(r"^(\d+)\. ([A-Z][A-Za-z–-]+)", reflist,
     if not ok:
         failures.append(f"reference {num} ({surname}) is never cited in text")
 
-# ---------------------------------------------- Journal of Cheminformatics rules
-# Abstract: <=350 words, and it must carry a Scientific contribution statement of
-# at most three sentences (jcheminform author guidelines; editorial
-# doi:10.1186/s13321-023-00798-6). Both are desk-check items.
+# ------------------------------- Journal of Computer-Aided Molecular Design rules
+# Abstract: 150 to 250 words, unstructured. Keywords: 4 to 6. Supplementary files
+# are cited as Online Resources, not Additional files. All three are desk-check
+# items at Springer Nature, taken from the journal's submission guidelines read on
+# 2026-12-17. A venue change means changing these three rules and nothing else.
 abstract = text["manuscript"].split("## Abstract", 1)[1].split("**Keywords:**")[0]
 plain = re.sub(r"\*\*|\*|`", "", abstract)
 n_words = len(plain.split())
-ok = n_words <= 350
-checks.append((ok, f"abstract {n_words} words (<=350)", "manuscript"))
+ok = 150 <= n_words <= 250
+checks.append((ok, f"abstract {n_words} words (150-250)", "manuscript"))
 if not ok:
-    failures.append(f"abstract is {n_words} words, over the journal's 350 limit")
+    failures.append(f"abstract is {n_words} words, outside the journal's 150-250 rule")
 
-ok = "**Scientific contribution:**" in abstract
-checks.append((ok, "abstract has a Scientific contribution statement", "manuscript"))
+kw = text["manuscript"].split("**Keywords:**", 1)[1].split("\n\n")[0]
+n_kw = len([k for k in kw.split("\u00b7") if k.strip()])
+ok = 4 <= n_kw <= 6
+checks.append((ok, f"{n_kw} keywords (4-6)", "manuscript"))
 if not ok:
-    failures.append("abstract has no Scientific contribution statement")
-else:
-    stmt = plain.split("Scientific contribution:")[1].strip()
-    n_sent = len([x for x in re.split(r"(?<=[.!?])\s+", stmt) if x.strip()])
-    ok = n_sent <= 3
-    checks.append((ok, f"Scientific contribution {n_sent} sentences (<=3)",
-                   "manuscript"))
+    failures.append(f"{n_kw} keywords, outside the journal's 4-6 rule")
+
+for d in ("manuscript", "supplementary", "cover letter"):
+    ok = "Additional file" not in text[d]
+    checks.append((ok, "no leftover Additional file reference", d))
     if not ok:
-        failures.append(f"Scientific contribution is {n_sent} sentences, max 3")
+        failures.append(f"{d} still says Additional file; Springer wants Online Resource")
 
 for head in ["Ethics approval and consent to participate",
-             "Consent for publication", "Availability of data and materials",
+             "Consent for publication", "Data and code availability",
              "Competing interests", "Funding", "Authors' contributions",
              "Acknowledgements"]:
     ok = f"### {head}" in text["manuscript"]

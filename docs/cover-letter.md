@@ -1,17 +1,18 @@
 # Cover letter — *Journal of Computer-Aided Molecular Design*
 
-> Ready to paste into the submission system. **Venue provisional**: see
-> `docs/submission-checklist.md` for the candidate list and the reasoning. If the
-> venue changes, the title above, the scope paragraph and the funding paragraph are
-> the three places that need editing.
+> Ready to paste into the submission system. **Venue chosen 2026-12-17** after
+> reading the publishers' own guidelines; the evidence and the ranked alternatives are
+> in `docs/submission-checklist.md` and decision-log entry 31. Article type: Original
+> Paper. If the venue changes, the title above, the scope paragraph, the funding
+> paragraph and the closing note on reviewers are the places that need editing.
 
 ---
 
 Dear Editors,
 
-I submit for your consideration **"Applicability domain of blood–brain barrier
-predictors in Alzheimer's target chemical space: a methods audit and
-domain-constrained design."**
+I submit for your consideration, as an Original Paper, **"Applicability domain of
+blood–brain barrier predictors in Alzheimer's target chemical space: a methods audit
+and domain-constrained design."**
 
 A standard Alzheimer's virtual-screening pipeline ranks compounds for predicted
 target activity and then filters the hits through a published blood–brain barrier
@@ -92,6 +93,17 @@ computational molecular design, and follows directly on applicability-domain
 methodology the journal has recently published. It is original and is not under
 consideration elsewhere. It is a single-author paper. I declare no competing
 interests.
+
+Three files accompany the manuscript as supplementary material: Online Resource 1,
+the Supplementary Information S1 to S6; Online Resource 2, the 793 design products as
+a machine-readable CSV; and Online Resource 3, the complete dated decision log. All
+code, the registration with its amendments and every result file are public, and the
+Data and code availability statement gives the repository.
+
+I have not suggested reviewers. The small number of people with close topical
+expertise here are the authors of the work this manuscript either criticises or builds
+on directly, and a suggestion from either group seemed worse than none; I would rather
+leave the choice entirely with the editors.
 
 **Funding.** This research received no specific grant from any funding agency in the
 public, commercial or not-for-profit sectors; no compound reported was synthesised or

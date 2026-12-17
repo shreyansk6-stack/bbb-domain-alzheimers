@@ -189,7 +189,7 @@ These liabilities are **inherited from the parent ChEMBL actives, not created by
 
 ### S1.8 Full structure table
 
-All **793** novel survivors, with SMILES, parent SMILES, parent ChEMBL id, transformation, Bemis–Murcko scaffold, maximum Tanimoto, predicted p(BBB+), Ertl SA, MW, cLogP, TPSA, HBD, BRENK alert and novelty query date, are provided as a machine-readable CSV: **`results/design_proposals.csv`** (Additional file 2).
+All **793** novel survivors, with SMILES, parent SMILES, parent ChEMBL id, transformation, Bemis–Murcko scaffold, maximum Tanimoto, predicted p(BBB+), Ertl SA, MW, cLogP, TPSA, HBD, BRENK alert and novelty query date, are provided as a machine-readable CSV: **`results/design_proposals.csv`** (Online Resource 2).
 
 ---
 
@@ -397,7 +397,7 @@ is unaffected.
 
 ### S2.1 Decision log
 
-30 dated entries record every judgement call made during the study, including those that went against us. The full log is `docs/decisions.md` (Additional file 3); the index follows.
+31 dated entries record every judgement call made during the study, including those that went against us. The full log is `docs/decisions.md` (Online Resource 3); the index follows.
 
 | date | decision |
 | --- | --- |
@@ -431,6 +431,7 @@ is unaffected.
 | 2026-12-16 | Desk rejected by Journal of Cheminformatics; the log reopens |
 | 2026-12-16 | The applicability-domain methodology literature, and what omitting it cost |
 | 2026-12-16 | Reframed, with no analysis reopened |
+| 2026-12-17 | The venue, chosen on the publishers' own guidelines |
 
 ---
 

@@ -98,6 +98,10 @@ not deleted.
 7. `docs/manuscript.md` is the working draft and carries a DRAFT banner. Never
    upload it.
 
+If a computer-use agent is doing the clicking, `docs/submission-agent-prompt.md`
+holds the prompt, the exact field values and the rule for resolving any mismatch
+between the form and this checklist.
+
 ## Notes
 
 - **In-text citations are author–year; the reference list is numbered.** Springer

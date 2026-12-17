@@ -78,3 +78,30 @@ means the framing failed to carry them, not that the results are missing.
 **Not reopening the confirmatory analysis.** `scripts/confirmatory.py` stays
 hash-gated and `docs/preregistration.md` stays frozen. Any added model or target
 space is either a labelled exploratory extension or a separate registration.
+
+### What was done in response, same day
+
+The reframe is recorded in `docs/decisions.md` (entries 28 to 30) and the methodology
+search in `docs/literature-search-ad-methodology.md`. In summary: a new §1.2 placing
+the audit against the applicability-domain methodology literature; §3.5 rewritten,
+because the leverage/Mahalanobis equivalence it presented as a finding is a textbook
+identity and is now reported as a positive control, with the disagreement claim
+credited to Hanser et al. (2016) and the Jaccard quantification retained as the
+contribution; §3.3 and §4.1 reading the bounded primary effect against Klingspohn et
+al. (2017); two further limitations in §4.4; an abstract that leads with the
+confounding decomposition rather than the null; and eighteen references, each verified
+field by field against Crossref.
+
+**Ground 2 was deliberately not met.** No model and no target space was added. Doing so
+would mean breaking the registration or appending an exploratory extension that does
+not answer the question, and the breadth requested is substantially foreclosed by §3.2
+and §3.7. `scripts/confirmatory.py` is unchanged and its recorded SHA-256 still
+matches; `docs/preregistration.md`, `results/confirmatory_real.*` and
+`results/design_proposals.csv` are byte-identical to the submitted state.
+
+**Open item: the venue**, which is the author's decision. The candidate list and the
+reasoning are in `docs/submission-checklist.md`. The cover letter currently targets
+*Journal of Computer-Aided Molecular Design*, a Springer hybrid title, so no APC
+applies on the subscription track; `docs/apc-waiver-request.md` is marked superseded
+and is excluded from the upload set, to be reinstated only for a fully open-access
+venue.

@@ -45,18 +45,22 @@ short form is here.
   at the previous submission but never posted, because that journal desk-rejected
   before the checks that trigger posting. If a form asks, the answer is no.
 
-## Step 1 — the account
+## Step 1 — log in
 
-There is no account yet.
+The account already exists, created by hand on 2026-12-19. Log in at
+https://pub.iapchem.org/ojs/index.php/admet/login with the username and password
+the person gives you. **If the password is not already filled in, ask them to type
+it; never type a password yourself.**
 
-1. Open https://pub.iapchem.org/ojs/index.php/admet/user/register
-2. Register with the name Shreyan Kancharla, affiliation Davidson College, country
-   United States, and e-mail `shkancharla@davidson.edu`.
-3. If it asks for a password, **stop and ask the person to type it**. Never type a
-   password yourself.
-4. Confirm the address from the e-mail the system sends, then log in.
+Two things about this site, so they do not look like failures:
 
-If the site does not load at all, say so and stop; do not try mirrors or caches.
+- **"Sign in with Orcid" is broken.** The journal's ORCID client ID is invalid and
+  the handshake dies at orcid.org with `invalid_request: Invalid parameter:
+  client_id`. Do not use it, and do not try to fix it. The account was made through
+  the plain form instead, so the ORCID is not linked. Nothing in this submission
+  needs it.
+- **The site can be slow to resolve.** If the page does not load, reload once before
+  concluding anything is wrong.
 
 ## Step 2 — the submission, which this journal runs in eight steps
 

@@ -18,12 +18,12 @@ Shreyan Kancharla — ORCID [0009-0009-8654-110X](https://orcid.org/0009-0009-86
 
 **Background and purpose:** Alzheimer's virtual-screening pipelines filter target
 hits through off-the-shelf blood–brain barrier (BBB) permeability predictors.
-Published applicability-domain (AD) coverage for those models is computed on held-
-out splits of their own training distribution, where high coverage is near-
-guaranteed, not on the chemistry the filter is deployed on. We asked whether such a
+Published applicability-domain (AD) coverage for those models is computed on held-out
+splits of their own training distribution, where high coverage is near-guaranteed,
+not on the chemistry the filter is deployed on. We asked whether such a
 filter is applied inside its own domain, and what a naive measurement gets wrong.
-**Experimental approach:** We pre-registered a three-arm audit of whether a B3DB-
-trained BBB classifier degrades on compounds structurally proximal to
+**Experimental approach:** We pre-registered a three-arm audit of whether a B3DB-trained
+BBB classifier degrades on compounds structurally proximal to
 acetylcholinesterase chemistry, against controls matched on size, class balance and
 physicochemical properties. The primary endpoint was ΔROC-AUC against a registered
 support threshold of 0.06. The confirmatory script was SHA-256 gated to run once,

@@ -12,15 +12,14 @@ Shreyan Kancharla — ORCID [0009-0009-8654-110X](https://orcid.org/0009-0009-86
 `134ab60`. Analysis code, decision log, literature search and all results:
 <https://github.com/shreyansk6-stack/bbb-domain-alzheimers>
 
-> **DRAFT — formatted for the *Journal of Computer-Aided Molecular Design*.**
-> Article type Original Paper. The abstract is unstructured and within the journal's
-> 150 to 250 word rule, there are six keywords against its four to six, and the
-> declarations sit under Statements and Declarations before the reference list.
-> Supplementary files are cited as Online Resources, per Springer Nature's numbering.
-> Numbers are final and traceable to `results/`. Every reference DOI was verified
-> against Crossref on 2026-11-21. In-text citations are author–year and the reference
-> list is numbered; Springer Nature accepts format-free initial submission, so
-> conversion to numbered square-bracket citations can wait for revision.
+> **DRAFT — formatted for *Molecular Informatics*.** Article type Full Paper.
+> The abstract is inside the journal's 600 to 1000 character rule, there are
+> five keywords in alphabetical order against its maximum of five, and supplementary
+> material is cited as Supporting Information. Numbers are final and traceable to
+> `results/`. Every reference DOI was verified against Crossref on 2026-11-21.
+> In-text citations are author–year and the reference list is numbered; Wiley lists
+> this journal as free format at initial submission, so conversion to the journal's
+> superscript square-bracket style and CASSI abbreviations waits for revision.
 >
 > **No passages are left for author input.** This is a single-author paper as of
 > 2026-11-25; the contributions statement and declarations reflect that.
@@ -30,32 +29,22 @@ Shreyan Kancharla — ORCID [0009-0009-8654-110X](https://orcid.org/0009-0009-86
 
 ## Abstract
 
-Alzheimer's virtual-screening pipelines rank compounds for activity against a target
-such as BACE1 or acetylcholinesterase (AChE), then filter the hits through an
-off-the-shelf blood–brain barrier (BBB) permeability predictor. Those predictors are
-trained on literature data dominated by approved CNS-active drugs, while target
-inhibitor series are narrow, optimised medicinal chemistry. Published BBB
-models report applicability-domain (AD) coverage of 93.9%, 94.8% or "complete
-structural coverage", but always on held-out splits from their own training
-distribution, where high coverage is near-guaranteed and uninformative. We
-pre-registered a three-arm audit of whether a B3DB-trained BBB classifier degrades on
-compounds structurally proximal to AChE chemistry, against controls matched on size,
-class balance and physicochemical properties. About half the apparent domain effect is
-physicochemical confounding: an unmatched control gives ΔROC-AUC +0.055, interval
-excluding zero, and property matching halves it to +0.028, 95% CI
-[−0.016, +0.075]. Against a minimum detectable effect of 0.061 the primary endpoint
-is inconclusive, bounding degradation below about 0.06 AUC rather than excluding it,
-with all three arms inside the AUC 0.7 to 0.9 band where domain restriction is
-reported to help most. Three results constrain the question: BACE1 cannot be
-audited at all, only 89 labelled compounds falling within Tanimoto 0.35; no
-off-the-shelf BBB tool can be evaluated without contamination, all being trained on
-the only public ground truth; and standard AD definitions select largely disjoint
-compounds, overlapping at Jaccard 0.13–0.14 and as little as 0.010. A
-domain-constrained design exercise produced 793 novel structures and exposed three
-inconsistencies in our registered design.
+Alzheimer's virtual-screening pipelines filter target hits through off-the-shelf
+blood–brain barrier (BBB) permeability predictors. Published applicability-domain
+coverage for those models is computed on held-out splits of their own training
+distribution, where high coverage is near-guaranteed, and not on the target chemistry
+they are deployed on. We pre-registered a three-arm audit against property-matched
+controls. About half of the apparent domain effect is physicochemical confounding: an
+unmatched control gives ΔROC-AUC +0.055, property matching halves it to +0.028,
+95% CI [−0.016, +0.075]. Against a minimum detectable effect of 0.061 the primary
+endpoint is inconclusive, bounding degradation below about 0.06 AUC. Three further
+limits: BACE1 cannot be audited at all, only 89 labelled
+compounds lying within Tanimoto 0.35; no public BBB tool can be evaluated without
+contamination; and standard domain definitions select largely disjoint compounds,
+overlapping at Jaccard 0.13–0.14.
 
-**Keywords:** Alzheimer's disease · Applicability domain · Blood–brain barrier ·
-Model validation · Pre-registration · Virtual screening
+**Keywords:** Applicability domain · Blood–brain barrier · Cheminformatics ·
+Pre-registration · Virtual screening
 
 ---
 
@@ -812,7 +801,7 @@ are the six most synthetically accessible survivors, rows 1–6 of the S1.5 tabl
 
 ## Supplementary Information
 
-**Online Resource 1 — Supplementary Information** (`ESM_1.pdf`, built from
+**Supporting Information** (`Supporting_Information.pdf`, built from
 `docs/supplementary.md`).
 A single document containing:
 
@@ -822,7 +811,7 @@ A single document containing:
   reported 20 with properties, HBD and BRENK alerts; the superseded ranking; and
   the structural-alert scan.
 - **S2. Registration, amendments and decision log.** Amendments A1 and A2 in full,
-  with a dated index of all 31 decision-log entries.
+  with a dated index of all 32 decision-log entries.
 - **S3. Label-permuted validation.** Eight permutations, the summary statistics and
   the code-enforced gate.
 - **S4. Curation sensitivity.** Ten variants, both targets, with the out-of-domain
@@ -831,17 +820,16 @@ A single document containing:
 - **S6. Scaffold-filter sensitivity.** The registered strict F6 against the post hoc
   topology relaxation, stage by stage.
 
-**Online Resource 2 — Design proposals** (`ESM_2.csv`, from
-`results/design_proposals.csv`). All 793
+**Supporting data file — design proposals** (`design_proposals.csv`). All 793
 novel survivors with SMILES, parent SMILES and ChEMBL id, transformation, scaffold,
 maximum Tanimoto, predicted p(BBB+), Ertl SA, MW, cLogP, TPSA, HBD, BRENK alert and
 novelty query date.
 
-**Online Resource 3 — Decision log** (`ESM_3.pdf`, built from
+**Supporting data file — decision log** (`decision_log.pdf`, built from
 `docs/decisions.md`). The complete dated
 record of every judgement call made during the study.
 
-## Statements and Declarations
+## Declarations
 
 ### Ethics approval and consent to participate
 

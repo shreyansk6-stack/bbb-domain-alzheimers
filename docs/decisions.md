@@ -1620,3 +1620,53 @@ from 113.
 
 **No analysis was reopened.** `scripts/confirmatory.py` is still hash-gated and closed,
 `docs/preregistration.md` is still frozen, and every recorded number is unchanged.
+
+## 2026-12-19 — Desk rejected a second time, on scope; the log reopens
+
+**The *Journal of Computer-Aided Molecular Design* returned the manuscript without
+review on 2026-12-19**, two days after submission. Editor F. Javier Luque: the
+question's relevance is appreciated, but the manuscript "does not properly fit the
+scope", and "would be better suited for a journal specialized in cheminformatics of
+molecular informatics". The log reopens because a decision has come back.
+
+**The risk recorded in entry 31 is the risk that fired.** That entry accepted a known
+scope exposure, reasoning that the clause giving priority to papers with experimental
+validation was applied as a priority rule rather than a bar, on the strength of the
+Mora et al. 2024 precedent. The precedent did not carry. The argument was not refuted;
+it was never reached, because the rejection is on fit and not on the paper's claims.
+
+**Two rejections, both on fit, neither on substance.** *Journal of Cheminformatics*
+cited contextualisation and breadth; this one cites scope. No editor has disputed a
+number, a method or a conclusion. The useful reading is that an audit with a bounded
+primary endpoint gives a triaging editor no obvious reason to spend reviewer time, and
+that the fix is to make the reason unmissable in the first two sentences an editor
+reads, not to keep changing what the paper says.
+
+**The next venue is *Molecular Informatics*,** which was already second on the ranked
+list and which this rejection letter names. It published Mathea, Klingspohn and
+Baumann 2016, the taxonomy this paper is organised around, and Baumann edits it. Wiley
+lists it as free format at initial submission, so references do not need restyling now.
+
+**Its scope clause is the thing to pre-empt.** The journal states that manuscripts
+describing the mere application of existing computational methods to a data set will
+not be accepted. That is the sentence most likely to end this submission at triage, so
+the cover letter now answers it in its opening paragraph rather than leaving an editor
+to apply it unaided: this manuscript applies no method to a data set in order to
+produce a model, it measures whether an existing practice is valid where it is
+actually used.
+
+**The referral is quoted in the cover letter.** An editor at a Springer Nature
+cheminformatics title stating in writing that the work belongs in molecular
+informatics is evidence of fit, and withholding it to conceal a rejection would be
+both dishonest and a waste of the one new asset this round produced.
+
+**A stopping rule, set now rather than after the next letter.** If *Molecular
+Informatics* also returns the paper without review, it goes to *ADMET & DMPK*
+immediately and the venue search ends there. *ADMET & DMPK* charges nothing, is
+indexed and DOAJ-listed, reports review in about four weeks, and covers permeability
+prediction directly. Continuing to shop a paper that three editors have declined to
+review, in search of a better masthead, would cost more months than the difference in
+venue is worth.
+
+**No analysis was reopened.** `scripts/confirmatory.py` is still hash-gated and closed,
+`docs/preregistration.md` is still frozen, and every recorded number is unchanged.

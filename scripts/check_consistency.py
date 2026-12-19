@@ -158,31 +158,39 @@ for num, surname in re.findall(r"^(\d+)\. ([A-Z][A-Za-z–-]+)", reflist,
     if not ok:
         failures.append(f"reference {num} ({surname}) is never cited in text")
 
-# ------------------------------- Journal of Computer-Aided Molecular Design rules
-# Abstract: 150 to 250 words, unstructured. Keywords: 4 to 6. Supplementary files
-# are cited as Online Resources, not Additional files. All three are desk-check
-# items at Springer Nature, taken from the journal's submission guidelines read on
-# 2026-12-17. A venue change means changing these three rules and nothing else.
+# ------------------------------------------------ Molecular Informatics rules
+# Abstract: 600 to 1000 characters. Keywords: at most five, alphabetical.
+# Supplementary material is Supporting Information, not an Additional file (BMC)
+# and not an Online Resource (Springer Nature). All three are desk-check items,
+# taken from the journal's author guidelines read on 2026-12-17. A venue change
+# means changing these rules and nothing else.
 abstract = text["manuscript"].split("## Abstract", 1)[1].split("**Keywords:**")[0]
-plain = re.sub(r"\*\*|\*|`", "", abstract)
-n_words = len(plain.split())
-ok = 150 <= n_words <= 250
-checks.append((ok, f"abstract {n_words} words (150-250)", "manuscript"))
+plain = re.sub(r"\s+", " ", re.sub(r"\*\*|\*|`", "", abstract)).strip()
+n_chars = len(plain)
+ok = 600 <= n_chars <= 1000
+checks.append((ok, f"abstract {n_chars} characters (600-1000)", "manuscript"))
 if not ok:
-    failures.append(f"abstract is {n_words} words, outside the journal's 150-250 rule")
+    failures.append(f"abstract is {n_chars} characters, outside the journal's 600-1000 rule")
 
 kw = text["manuscript"].split("**Keywords:**", 1)[1].split("\n\n")[0]
-n_kw = len([k for k in kw.split("\u00b7") if k.strip()])
-ok = 4 <= n_kw <= 6
-checks.append((ok, f"{n_kw} keywords (4-6)", "manuscript"))
+words = [k.strip() for k in kw.split("\u00b7") if k.strip()]
+ok = 1 <= len(words) <= 5
+checks.append((ok, f"{len(words)} keywords (max 5)", "manuscript"))
 if not ok:
-    failures.append(f"{n_kw} keywords, outside the journal's 4-6 rule")
+    failures.append(f"{len(words)} keywords, over the journal's maximum of five")
+
+flat = [re.sub(r"\s+", " ", w).lower() for w in words]
+ok = flat == sorted(flat)
+checks.append((ok, "keywords in alphabetical order", "manuscript"))
+if not ok:
+    failures.append(f"keywords are not in alphabetical order: {words}")
 
 for d in ("manuscript", "supplementary", "cover letter"):
-    ok = "Additional file" not in text[d]
-    checks.append((ok, "no leftover Additional file reference", d))
-    if not ok:
-        failures.append(f"{d} still says Additional file; Springer wants Online Resource")
+    for stale in ("Additional file", "Online Resource"):
+        ok = stale not in text[d]
+        checks.append((ok, f"no leftover {stale} reference", d))
+        if not ok:
+            failures.append(f"{d} still says {stale}; this journal says Supporting Information")
 
 for head in ["Ethics approval and consent to participate",
              "Consent for publication", "Data and code availability",

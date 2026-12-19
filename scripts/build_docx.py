@@ -31,25 +31,27 @@ JOBS = [
       "results/design_proposals.png"]),
 ]
 
-# Supplementary files. Springer Nature numbers them ESM_n and asks that text
-# material be PDF rather than Word, and that each file carry the article title,
-# journal name, author names, and the affiliation and e-mail of the corresponding
-# author. (source, output, caption for the submission form)
+# Supporting Information. Molecular Informatics takes it as a separate Word or PDF
+# file; PDF is used here because it is also what the previous venue asked for and
+# nothing is gained by producing a less durable format. Each file carries the
+# article title and the corresponding author, so a detached file is identifiable.
+# (source, output, caption for the submission form)
 PDF_JOBS = [
-    ("docs/supplementary.md", "ESM_1.pdf",
-     "Online Resource 1. Supplementary Information S1 to S6."),
-    ("docs/decisions.md", "ESM_3.pdf",
-     "Online Resource 3. The complete dated decision log, 31 entries."),
+    ("docs/supplementary.md", "Supporting_Information.pdf",
+     "Supporting Information S1 to S6."),
+    ("docs/decisions.md", "decision_log.pdf",
+     "Supporting data file. The complete dated decision log, 32 entries."),
 ]
 
 # Copied through unchanged: a machine-readable file gets no header block, because
 # one would break the format it is supplied in.
-COPIES = [("results/design_proposals.csv", "ESM_2.csv")]
+COPIES = [("results/design_proposals.csv", "design_proposals.csv"),
+          ("results/toc_graphic.png", "toc_graphic.png")]
 
 SI_HEADER = """**Applicability domain of blood\u2013brain barrier predictors in Alzheimer's target
 chemical space: a methods audit and domain-constrained design**
 
-Submitted to the *Journal of Computer-Aided Molecular Design*
+Submitted to *Molecular Informatics*
 
 Shreyan Kancharla (corresponding author), Davidson College, Davidson, North Carolina,
 USA. shkancharla@davidson.edu

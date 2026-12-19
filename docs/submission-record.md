@@ -1,15 +1,12 @@
 # Submission record
 
-`docs/decisions.md` is **frozen again at 31 entries**, the state in which it was
-uploaded as Online Resource 3 to the *Journal of Computer-Aided Molecular Design* on
-2026-12-17. The manuscript and the SI both state that count and the consistency gate
-asserts it, so post-submission events are recorded here instead. It reopened once, on
-2026-12-16, because the paper had been rejected and was being reframed; it reopens
-again only when a decision comes back, and the count is then updated in all three
-places together.
-
-(Before 2026-12-17 this note read 27 entries, the state uploaded to *Journal of
-Cheminformatics* on 2026-11-25.)
+`docs/decisions.md` is **open, at 32 entries**, because a decision has come back. It
+freezes again at the next submission. It was uploaded at 27 entries to *Journal of
+Cheminformatics* on 2026-11-25 and at 31 to the *Journal of Computer-Aided Molecular
+Design* on 2026-12-17. The manuscript and the SI both state that count and the consistency gate
+asserts it, so post-submission events are recorded here instead. The manuscript and the SI both state the current count and the consistency gate
+asserts it, so while a submission is live, post-submission events are recorded here
+rather than in the log.
 
 ---
 
@@ -193,3 +190,51 @@ choice at submission; on a hybrid title that choice arises after acceptance.
 submission form had no ORCID field, so it currently reaches the article only through
 the manuscript title block. Linking it needs an ORCID sign-in and is the author's
 action, on the account's Linked accounts page. Worth doing before acceptance.
+
+
+---
+
+## 2026-12-19 — Desk rejected by the Journal of Computer-Aided Molecular Design
+
+**Returned without review on 2026-12-19**, two days after submission, on submission ID
+`92840f64-eaf9-4449-8fb5-c1f07f784f3c`. Editor: F. Javier Luque.
+
+**The ground, in the letter's words.** The relevance of the question is appreciated,
+"relative to the proper adequacy of the domain applicability to BBB to chemical
+targeting AChE and BACE1", but the manuscript "does not properly fit the scope of
+Journal of Computer-Aided Molecular Design". Rather, "your study would be better
+suited for a journal specialized in cheminformatics of molecular informatics".
+
+**This is the risk entry 31 recorded, firing.** That entry accepted a known exposure
+to the journal's scope clause on experimental validation, on the strength of the Mora
+et al. 2024 precedent. The precedent did not carry. Nothing in the letter engages a
+number, a method or a conclusion.
+
+**Two rejections, both on fit.** Neither editor has disputed the content. The useful
+reading is that an audit with a bounded primary endpoint gives a triaging editor no
+obvious reason to spend reviewer time, and that the fix is to make the reason
+unmissable in the first lines an editor reads rather than to keep changing what the
+paper says. The cover letter was accordingly cut by about 40% and rebuilt so that the
+answer to the next journal's own scope clause is in the opening paragraph.
+
+**What the submission produced that is worth keeping.** The Research Square preprint
+is live and independent of this rejection. The referral itself is an asset: an editor
+at a Springer Nature cheminformatics title stating in writing that this belongs in
+molecular informatics is evidence of fit, and it is quoted in the next cover letter
+rather than concealed.
+
+**Next venue: *Molecular Informatics*** (Wiley, hybrid, Full Paper), which was second
+on the ranked list and which this letter names. Reformatted the same day: abstract to
+996 characters against its 600 to 1000 rule, five keywords in alphabetical order
+against its maximum of five, Online Resources renamed Supporting Information, and a
+table-of-contents graphic produced within the journal's 5 cm width cap
+(`scripts/make_toc_graphic.py`). Wiley lists the journal as free format at initial
+submission, so the references were not restyled. The gate now asserts the new rules
+and stands at 119 assertions.
+
+**A stopping rule was set, before the next letter rather than after it.** If
+*Molecular Informatics* also declines to review, the paper goes to *ADMET & DMPK*
+immediately and the venue search ends. See decision-log entry 32.
+
+**No analysis was reopened.** Every recorded number is unchanged and
+`scripts/confirmatory.py` still hashes to its recorded value.

@@ -16,22 +16,37 @@ Shreyan Kancharla — ORCID [0009-0009-8654-110X](https://orcid.org/0009-0009-86
 
 ## Abstract
 
-Alzheimer's virtual-screening pipelines filter target hits through off-the-shelf
-blood–brain barrier (BBB) permeability predictors. Published applicability-domain
-coverage for those models is computed on held-out splits of their own training
-distribution, where high coverage is near-guaranteed, and not on the target chemistry
-they are deployed on. We pre-registered a three-arm audit against property-matched
-controls. About half of the apparent domain effect is physicochemical confounding: an
-unmatched control gives ΔROC-AUC +0.055, property matching halves it to +0.028,
-95% CI [−0.016, +0.075]. Against a minimum detectable effect of 0.061 the primary
-endpoint is inconclusive, bounding degradation below about 0.06 AUC. Three further
-limits: BACE1 cannot be audited at all, only 89 labelled
-compounds lying within Tanimoto 0.35; no public BBB tool can be evaluated without
-contamination; and standard domain definitions select largely disjoint compounds,
-overlapping at Jaccard 0.13–0.14.
+**Background and Purpose.** Alzheimer's virtual-screening pipelines filter target
+hits through off-the-shelf blood–brain barrier (BBB) permeability predictors.
+Published applicability-domain (AD) coverage for those models is computed on held-out
+splits of their own training distribution, where high coverage is near-guaranteed,
+not on the chemistry the filter is deployed on. We asked whether such a filter is
+applied inside its own domain, and what a naive measurement gets wrong.
 
-**Keywords:** Applicability domain · Blood–brain barrier · Cheminformatics ·
-Pre-registration · Virtual screening
+**Experimental Approach.** We pre-registered a three-arm audit of whether a
+B3DB-trained BBB classifier degrades on compounds structurally proximal to
+acetylcholinesterase chemistry, against controls matched on size, class balance and
+physicochemical properties. The primary endpoint was ΔROC-AUC against a registered
+support threshold of 0.06. The confirmatory script was SHA-256 gated to run once, with
+label-permutation validation standing in for blinding.
+
+**Key Results.** About half of the apparent domain effect is physicochemical
+confounding: an unmatched control gives +0.055, and property matching halves it to
++0.028, 95% CI [−0.016, +0.075]. Against a minimum detectable effect of 0.061 the
+primary endpoint is inconclusive. BACE1 cannot be audited at all, only 89 labelled
+compounds lying within Tanimoto 0.35. No public BBB tool can be evaluated without
+contamination. Standard AD definitions select largely disjoint compounds, overlapping
+at Jaccard 0.13–0.14.
+
+**Conclusion.** Domain audits run without property-matched controls overstate the
+effect by roughly a factor of two. Degradation here is bounded below about 0.06 AUC
+rather than excluded, and the limits of public data, not the size of the effect, are
+what currently prevent these filters from being validated.
+
+**Keywords:** Cheminformatics; Confounding; Model validation; Pre-registration;
+QSAR; Virtual screening
+
+**Running title:** Applicability domain of BBB predictors
 
 ---
 
@@ -786,9 +801,9 @@ exceeds 0.15.
 compounds, changed atom highlighted (`results/design_proposals.png`). The six pairs
 are the six most synthetically accessible survivors, rows 1–6 of the S1.5 table.
 
-## Supplementary Information
+## Supplementary material
 
-**Supporting Information** (`Supporting_Information.pdf`, built from
+**Supplementary material S1 to S6** (`Supplementary_material.pdf`, built from
 `docs/supplementary.md`).
 A single document containing:
 
@@ -807,16 +822,16 @@ A single document containing:
 - **S6. Scaffold-filter sensitivity.** The registered strict F6 against the post hoc
   topology relaxation, stage by stage.
 
-**Supporting data file — design proposals** (`design_proposals.csv`). All 793
+**Research data — design proposals** (`design_proposals.csv`). All 793
 novel survivors with SMILES, parent SMILES and ChEMBL id, transformation, scaffold,
 maximum Tanimoto, predicted p(BBB+), Ertl SA, MW, cLogP, TPSA, HBD, BRENK alert and
 novelty query date.
 
-**Supporting data file — decision log** (`decision_log.pdf`, built from
+**Research data — decision log** (`decision_log.pdf`, built from
 `docs/decisions.md`). The complete dated
 record of every judgement call made during the study.
 
-## Declarations
+## Statements and Declarations
 
 ### Ethics approval and consent to participate
 

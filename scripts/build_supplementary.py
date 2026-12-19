@@ -233,7 +233,7 @@ w(f"All **{len(rows)}** novel survivors, with SMILES, parent SMILES, parent "
   f"ChEMBL id, transformation, Bemis–Murcko scaffold, maximum Tanimoto, "
   f"predicted p(BBB+), Ertl SA, MW, cLogP, TPSA, HBD, BRENK alert and novelty "
   f"query date, are provided as a machine-readable CSV: "
-  f"**`design_proposals.csv`**, a Supporting Information data file.")
+  f"**`design_proposals.csv`**, supplied as research data.")
 w()
 w("---")
 
@@ -263,7 +263,7 @@ log = read("docs/decisions.md")
 entries = re.findall(r"^## (\d{4}-\d{2}-\d{2}) — (.+)$", log, re.M)
 w(f"{len(entries)} dated entries record every judgement call made during the "
   f"study, including those that went against us. The full log is "
-  f"`docs/decisions.md`, a Supporting Information data file; the index follows.")
+  f"`docs/decisions.md`, supplied as research data; the index follows.")
 w()
 w("| date | decision |")
 w("| --- | --- |")

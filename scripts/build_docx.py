@@ -37,21 +37,21 @@ JOBS = [
 # article title and the corresponding author, so a detached file is identifiable.
 # (source, output, caption for the submission form)
 PDF_JOBS = [
-    ("docs/supplementary.md", "Supporting_Information.pdf",
-     "Supporting Information S1 to S6."),
+    ("docs/supplementary.md", "Supplementary_material.pdf",
+     "Supplementary material S1 to S6."),
     ("docs/decisions.md", "decision_log.pdf",
-     "Supporting data file. The complete dated decision log, 32 entries."),
+     "Research data. The complete dated decision log, 32 entries."),
 ]
 
 # Copied through unchanged: a machine-readable file gets no header block, because
 # one would break the format it is supplied in.
 COPIES = [("results/design_proposals.csv", "design_proposals.csv"),
-          ("results/toc_graphic.png", "toc_graphic.png")]
+          ("results/toc_graphic.png", "graphical_abstract.png")]
 
 SI_HEADER = """**Applicability domain of blood\u2013brain barrier predictors in Alzheimer's target
 chemical space: a methods audit and domain-constrained design**
 
-Submitted to *Molecular Informatics*
+Submitted to *ADMET and DMPK*
 
 Shreyan Kancharla (corresponding author), Davidson College, Davidson, North Carolina,
 USA. shkancharla@davidson.edu
@@ -175,6 +175,14 @@ def main():
                         "--standalone", "-o", str(dst)], check=True)
         tmp.unlink()
         print(f"wrote {dst}  ({dst.stat().st_size // 1024} KB)")
+
+    letter = Path("docs/cover-letter.md").read_text()
+    if "add before upload" in letter:
+        print()
+        print("NOTE: the cover letter still reads 'add before upload' for the three")
+        print("      referee e-mail addresses. This journal requires them in the letter.")
+        print("      Add them in Word before uploading; they are kept out of the repo")
+        print("      because they are third parties' addresses.")
 
     print()
     print(f"Upload the files in {OUT}/. The Markdown stays the source of truth.")

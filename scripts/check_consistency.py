@@ -158,39 +158,62 @@ for num, surname in re.findall(r"^(\d+)\. ([A-Z][A-Za-z–-]+)", reflist,
     if not ok:
         failures.append(f"reference {num} ({surname}) is never cited in text")
 
-# ------------------------------------------------ Molecular Informatics rules
-# Abstract: 600 to 1000 characters. Keywords: at most five, alphabetical.
-# Supplementary material is Supporting Information, not an Additional file (BMC)
-# and not an Online Resource (Springer Nature). All three are desk-check items,
-# taken from the journal's author guidelines read on 2026-12-17. A venue change
-# means changing these rules and nothing else.
+# ----------------------------------------------------- ADMET and DMPK rules
+# This journal charges a 1,500 EUR administrative fee for submissions that do not
+# comply with its author guidelines, so each stated rule is asserted rather than
+# trusted: a structured abstract of at most 250 words under four named
+# sub-headings, at most six semicolon-separated keywords none of which appears in
+# the title, and a running title of at most five words. Read from the journal's
+# guidelines on 2026-12-19. A venue change means changing this block and nothing else.
+title_line = text["manuscript"].split("\n", 1)[0]
 abstract = text["manuscript"].split("## Abstract", 1)[1].split("**Keywords:**")[0]
-plain = re.sub(r"\s+", " ", re.sub(r"\*\*|\*|`", "", abstract)).strip()
-n_chars = len(plain)
-ok = 600 <= n_chars <= 1000
-checks.append((ok, f"abstract {n_chars} characters (600-1000)", "manuscript"))
+plain = re.sub(r"\*\*|\*|`", "", abstract)
+n_words = len(plain.split())
+ok = n_words <= 250
+checks.append((ok, f"abstract {n_words} words (<=250)", "manuscript"))
 if not ok:
-    failures.append(f"abstract is {n_chars} characters, outside the journal's 600-1000 rule")
+    failures.append(f"abstract is {n_words} words, over the journal's 250 limit")
 
-kw = text["manuscript"].split("**Keywords:**", 1)[1].split("\n\n")[0]
-words = [k.strip() for k in kw.split("\u00b7") if k.strip()]
-ok = 1 <= len(words) <= 5
-checks.append((ok, f"{len(words)} keywords (max 5)", "manuscript"))
-if not ok:
-    failures.append(f"{len(words)} keywords, over the journal's maximum of five")
+for head in ("Background and Purpose", "Experimental Approach", "Key Results",
+             "Conclusion"):
+    ok = f"**{head}.**" in abstract
+    checks.append((ok, f"abstract sub-heading: {head}", "manuscript"))
+    if not ok:
+        failures.append(f"structured abstract is missing the {head} sub-heading")
 
-flat = [re.sub(r"\s+", " ", w).lower() for w in words]
-ok = flat == sorted(flat)
-checks.append((ok, "keywords in alphabetical order", "manuscript"))
+kw_block = text["manuscript"].split("**Keywords:**", 1)[1].split("\n\n")[0]
+kws = [k.strip() for k in kw_block.replace("\n", " ").split(";") if k.strip()]
+ok = 1 <= len(kws) <= 6
+checks.append((ok, f"{len(kws)} keywords (max 6)", "manuscript"))
 if not ok:
-    failures.append(f"keywords are not in alphabetical order: {words}")
+    failures.append(f"{len(kws)} keywords, over the journal's six")
+
+title_words = set(re.findall(r"[a-z]+", title_line.lower()))
+clash = sorted({w for k in kws for w in re.findall(r"[a-z]+", k.lower())
+                if w in title_words})
+ok = not clash
+checks.append((ok, "no keyword word reused from the title", "manuscript"))
+if not ok:
+    failures.append(f"keywords reuse words from the title, which this journal forbids: {clash}")
+
+run = text["manuscript"].split("**Running title:**", 1)
+ok = len(run) == 2
+checks.append((ok, "running title present", "manuscript"))
+if not ok:
+    failures.append("no running title, which this journal requires")
+else:
+    rt = run[1].split("\n\n")[0].strip()
+    ok = len(rt.split()) <= 5
+    checks.append((ok, f"running title {len(rt.split())} words (<=5)", "manuscript"))
+    if not ok:
+        failures.append(f"running title is {len(rt.split())} words, over the five allowed")
 
 for d in ("manuscript", "supplementary", "cover letter"):
-    for stale in ("Additional file", "Online Resource"):
+    for stale in ("Additional file", "Online Resource", "Supporting Information"):
         ok = stale not in text[d]
         checks.append((ok, f"no leftover {stale} reference", d))
         if not ok:
-            failures.append(f"{d} still says {stale}; this journal says Supporting Information")
+            failures.append(f"{d} still says {stale}; this journal says Supplementary material")
 
 for head in ["Ethics approval and consent to participate",
              "Consent for publication", "Data and code availability",

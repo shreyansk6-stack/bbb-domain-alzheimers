@@ -23,6 +23,16 @@ OUT = Path("docs/submission")
 
 # (source, output, figures to embed). The manuscript is Word because Springer
 # Nature requires an editable manuscript file.
+# Built by scripts/make_reference_docx.py: A4, 2.0 cm margins, 11 pt Calibri,
+# 1.5 line spacing, the four things this journal's mandatory template specifies.
+REFDOC = "docs/admet_reference.docx"
+
+# This journal requires three suggested referees with e-mail addresses in the cover
+# letter. The addresses are third parties', and this repository is public, so the
+# letter carries placeholders and the real values live in a gitignored file that is
+# read only at build time.
+REFEREES = "docs/referees.local.md"
+
 JOBS = [
     ("docs/manuscript-submission.md", "manuscript.docx",
      ["results/fig1_chemical_space.png",
@@ -40,7 +50,7 @@ PDF_JOBS = [
     ("docs/supplementary.md", "Supplementary_material.pdf",
      "Supplementary material S1 to S6."),
     ("docs/decisions.md", "decision_log.pdf",
-     "Research data. The complete dated decision log, 32 entries."),
+     "Research data. The complete dated decision log, 33 entries."),
 ]
 
 # Copied through unchanged: a machine-readable file gets no header block, because
@@ -74,6 +84,9 @@ PDF_FONT = ["-V", "mainfont=Arial Unicode MS", "-V", "monofont=Menlo"]
 LETTERS = [
     ("docs/cover-letter.md", "cover-letter.docx",
      "## Note on suggested reviewers"),
+    # The journal's submission procedure requires the three referees in a separate
+    # file rather than only in the letter; step 7 has it uploaded as type "Other".
+    ("docs/suggested-referees.md", "Suggested_referees.docx", None),
     # ("docs/apc-waiver-request.md", "APC-waiver-request.docx", None),
     # Superseded 2026-12-16: written for a fully-OA BMC title that desk rejected the
     # paper, and the current target is hybrid, where no charge applies. Left out
@@ -114,6 +127,9 @@ def embed_figures(text, figures):
 
 
 def main():
+    if not Path(REFDOC).exists():
+        sys.exit(f"{REFDOC} is missing; run scripts/make_reference_docx.py first")
+
     r = subprocess.run([sys.executable, "-I", "scripts/check_consistency.py"],
                        capture_output=True, text=True)
     if r.returncode != 0:
@@ -129,6 +145,7 @@ def main():
         dst = OUT / out
         subprocess.run(
             ["pandoc", str(tmp), "-f", "gfm+tex_math_dollars", "-t", "docx",
+             f"--reference-doc={REFDOC}",
              "--resource-path=.", "--standalone", "-o", str(dst)],
             check=True)
         tmp.unlink()
@@ -162,8 +179,17 @@ def main():
         shutil.copyfile(src, dst)
         print(f"copied {dst}  ({dst.stat().st_size // 1024} KB)")
 
+    referees = {}
+    if Path(REFEREES).exists():
+        for ln in Path(REFEREES).read_text().splitlines():
+            if ln.startswith("REFEREE_EMAIL_"):
+                k, _, v = ln.partition("=")
+                referees[k.strip()] = v.strip()
+
     for src, out, cut in LETTERS:
         text = clean_letter(Path(src).read_text(), cut)
+        for k, v in referees.items():
+            text = text.replace(k, v)
         for bad in ["Note on suggested reviewers", "Ready to paste",
                     "dedicated waiver field in the submission system"]:
             if bad in text:
@@ -172,17 +198,32 @@ def main():
         tmp.write_text(text)
         dst = OUT / out
         subprocess.run(["pandoc", str(tmp), "-f", "gfm", "-t", "docx",
+                        f"--reference-doc={REFDOC}",
                         "--standalone", "-o", str(dst)], check=True)
         tmp.unlink()
         print(f"wrote {dst}  ({dst.stat().st_size // 1024} KB)")
 
-    letter = Path("docs/cover-letter.md").read_text()
-    if "add before upload" in letter:
-        print()
-        print("NOTE: the cover letter still reads 'add before upload' for the three")
-        print("      referee e-mail addresses. This journal requires them in the letter.")
-        print("      Add them in Word before uploading; they are kept out of the repo")
-        print("      because they are third parties' addresses.")
+    import zipfile
+    left = []
+    for _, out, _ in LETTERS:
+        built = OUT / out
+        if not built.exists():
+            continue
+        blob = zipfile.ZipFile(built).read("word/document.xml").decode()
+        left += [f"{out}:{k}" for k in
+                 ("REFEREE_EMAIL_1", "REFEREE_EMAIL_2", "REFEREE_EMAIL_3")
+                 if k in blob]
+    if True:
+        if left:
+            print()
+            print(f"NOTE: still unsubstituted: {', '.join(left)}.")
+            print(f"      Put the addresses in {REFEREES}, one per line, as")
+            print("      REFEREE_EMAIL_1 = someone@example.ac.uk, then rebuild. This")
+            print("      journal requires three referees with e-mail addresses, and")
+            print("      the file is gitignored so the repository never carries them.")
+        else:
+            print()
+            print("the built letters carry all three referee e-mail addresses.")
 
     print()
     print(f"Upload the files in {OUT}/. The Markdown stays the source of truth.")

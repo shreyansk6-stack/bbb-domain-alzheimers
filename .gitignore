@@ -16,3 +16,6 @@ docs/manuscript.html
 docs/supplementary.html
 env/
 docs/manuscript-submission.html
+
+# Third parties' e-mail addresses; substituted into the built cover letter
+docs/referees.local.md

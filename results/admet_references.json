@@ -1,0 +1,792 @@
+{
+ "fetched": "2026-12-19",
+ "records": [
+  {
+   "n": 1,
+   "manuscript_line": "Meng F, Xi Y, Huang J, et al. A curated diverse molecular database of blood-brain barrier permeability with chemical descriptors. *Scientific Data*. 2021;8(1). doi:10.1038/s41597-021-01069-5",
+   "doi": "10.1038/s41597-021-01069-5",
+   "authors": [
+    "F. Meng",
+    "Y. Xi",
+    "J. Huang",
+    "P.W. Ayers"
+   ],
+   "title": "A curated diverse molecular database of blood-brain barrier permeability with chemical descriptors",
+   "journal": "Scientific Data",
+   "volume": "8",
+   "page": null,
+   "article_number": "289",
+   "year": 2021,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 2,
+   "manuscript_line": "Zdrazil B, Felix E, Hunter F, et al. The ChEMBL Database in 2023: a drug discovery platform spanning multiple bioactivity data types and time periods. *Nucleic Acids Research*. 2023;52(D1):D1180-D1192. doi:10.1093/nar/gkad1004",
+   "doi": "10.1093/nar/gkad1004",
+   "authors": [
+    "B. Zdrazil",
+    "E. Felix",
+    "F. Hunter",
+    "E.J. Manners",
+    "J. Blackshaw",
+    "S. Corbett",
+    "M. de\u00a0Veij",
+    "H. Ioannidis",
+    "D.M. Lopez",
+    "J.F. Mosquera",
+    "M.P. Magarinos",
+    "N. Bosc",
+    "R. Arcila",
+    "T. Kizil\u00f6ren",
+    "A. Gaulton",
+    "A.P. Bento",
+    "M.F. Adasme",
+    "P. Monecke",
+    "G.A. Landrum",
+    "A.R. Leach"
+   ],
+   "title": "The ChEMBL Database in 2023: a drug discovery platform spanning multiple bioactivity data types and time periods",
+   "journal": "Nucleic Acids Research",
+   "volume": "52",
+   "page": "D1180-D1192",
+   "article_number": null,
+   "year": 2023,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 3,
+   "manuscript_line": "Rogers D, Hahn M. Extended-Connectivity Fingerprints. *Journal of Chemical Information and Modeling*. 2010;50(5):742-754. doi:10.1021/ci100050t",
+   "doi": "10.1021/ci100050t",
+   "authors": [
+    "D. Rogers",
+    "M. Hahn"
+   ],
+   "title": "Extended-Connectivity Fingerprints",
+   "journal": "Journal of Chemical Information and Modeling",
+   "volume": "50",
+   "page": "742-754",
+   "article_number": null,
+   "year": 2010,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 4,
+   "manuscript_line": "Bemis GW, Murcko MA. The Properties of Known Drugs. 1. Molecular Frameworks. *Journal of Medicinal Chemistry*. 1996;39(15):2887-2893. doi:10.1021/jm9602928",
+   "doi": "10.1021/jm9602928",
+   "authors": [
+    "G.W. Bemis",
+    "M.A. Murcko"
+   ],
+   "title": "The Properties of Known Drugs. 1. Molecular Frameworks",
+   "journal": "Journal of Medicinal Chemistry",
+   "volume": "39",
+   "page": "2887-2893",
+   "article_number": null,
+   "year": 1996,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 5,
+   "manuscript_line": "Ertl P, Schuffenhauer A. Estimation of synthetic accessibility score of drug-like molecules based on molecular complexity and fragment contributions. *Journal of Cheminformatics*. 2009;1(1). doi:10.1186/1758-2946-1-8",
+   "doi": "10.1186/1758-2946-1-8",
+   "authors": [
+    "P. Ertl",
+    "A. Schuffenhauer"
+   ],
+   "title": "Estimation of synthetic accessibility score of drug-like molecules based on molecular complexity and fragment contributions",
+   "journal": "Journal of Cheminformatics",
+   "volume": "1",
+   "page": null,
+   "article_number": "8",
+   "year": 2009,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 6,
+   "manuscript_line": "Baell JB, Holloway GA. New Substructure Filters for Removal of Pan Assay Interference Compounds (PAINS) from Screening Libraries and for Their Exclusion in Bioassays. *Journal of Medicinal Chemistry*. 2010;53(7):2719-2740. doi:10.1021/jm901137j",
+   "doi": "10.1021/jm901137j",
+   "authors": [
+    "J.B. Baell",
+    "G.A. Holloway"
+   ],
+   "title": "New Substructure Filters for Removal of Pan Assay Interference Compounds (PAINS) from Screening Libraries and for Their Exclusion in Bioassays",
+   "journal": "Journal of Medicinal Chemistry",
+   "volume": "53",
+   "page": "2719-2740",
+   "article_number": null,
+   "year": 2010,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 7,
+   "manuscript_line": "Brenk R, Schipani A, James D, et al. Lessons Learnt from Assembling Screening Libraries for Drug Discovery for Neglected Diseases. *ChemMedChem*. 2008;3(3):435-444. doi:10.1002/cmdc.200700139",
+   "doi": "10.1002/cmdc.200700139",
+   "authors": [
+    "R. Brenk",
+    "A. Schipani",
+    "D. James",
+    "A. Krasowski",
+    "I.H. Gilbert",
+    "J. Frearson",
+    "P.G. Wyatt"
+   ],
+   "title": "Lessons Learnt from Assembling Screening Libraries for Drug Discovery for Neglected Diseases",
+   "journal": "ChemMedChem",
+   "volume": "3",
+   "page": "435-444",
+   "article_number": null,
+   "year": 2007,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 8,
+   "manuscript_line": "Hanley JA, McNeil BJ. The meaning and use of the area under a receiver operating characteristic (ROC) curve.. *Radiology*. 1982;143(1):29-36. doi:10.1148/radiology.143.1.7063747",
+   "doi": "10.1148/radiology.143.1.7063747",
+   "authors": [
+    "J.A. Hanley",
+    "B.J. McNeil"
+   ],
+   "title": "The meaning and use of the area under a receiver operating characteristic (ROC) curve.",
+   "journal": "Radiology",
+   "volume": "143",
+   "page": "29-36",
+   "article_number": null,
+   "year": 1982,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 9,
+   "manuscript_line": "Tiwari S, M\u0105dra-Gackowska K, Gackowski M, et al. Predicting Blood\u2013Brain Barrier Permeability from Experimental Data: An Interpretable and Externally Validated Machine Learning Framework. *Pharmaceutics*. 2026;18(6):670. doi:10.3390/pharmaceutics18060670",
+   "doi": "10.3390/pharmaceutics18060670",
+   "authors": [
+    "S. Tiwari",
+    "K. M\u0105dra-Gackowska",
+    "M. Gackowski",
+    "N. Park",
+    "\u0141. Szeleszczuk"
+   ],
+   "title": "Predicting Blood\u2013Brain Barrier Permeability from Experimental Data: An Interpretable and Externally Validated Machine Learning Framework",
+   "journal": "Pharmaceutics",
+   "volume": "18",
+   "page": "670",
+   "article_number": null,
+   "year": 2026,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 10,
+   "manuscript_line": "Tiwari S, M\u0105dra-Gackowska K, Gackowski M, et al. Evaluating the Incremental Value of Three-Dimensional Conformer Descriptors for Blood\u2013Brain Barrier Permeability Prediction Using the B3DB Benchmark Dataset. *Pharmaceutics*. 2026;18(8):1018. doi:10.3390/pharmaceutics18081018",
+   "doi": "10.3390/pharmaceutics18081018",
+   "authors": [
+    "S. Tiwari",
+    "K. M\u0105dra-Gackowska",
+    "M. Gackowski",
+    "\u0141. Szeleszczuk"
+   ],
+   "title": "Evaluating the Incremental Value of Three-Dimensional Conformer Descriptors for Blood\u2013Brain Barrier Permeability Prediction Using the B3DB Benchmark Dataset",
+   "journal": "Pharmaceutics",
+   "volume": "18",
+   "page": "1018",
+   "article_number": null,
+   "year": 2026,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 11,
+   "manuscript_line": "Prabhakar S, Jayagopal P, Blessy JJ. Rule-based labels versus experimental endpoints: A systematic assessment of generalisation in QSAR models for ADMET prediction using fruit phytochemicals. *Computational Biology and Chemistry*. 2026;125:109356. doi:10.1016/j.compbiolchem.2026.109356",
+   "doi": "10.1016/j.compbiolchem.2026.109356",
+   "authors": [
+    "S. Prabhakar",
+    "P. Jayagopal",
+    "J.J. Blessy"
+   ],
+   "title": "Rule-based labels versus experimental endpoints: A systematic assessment of generalisation in QSAR models for ADMET prediction using fruit phytochemicals",
+   "journal": "Computational Biology and Chemistry",
+   "volume": "125",
+   "page": "109356",
+   "article_number": "109356",
+   "year": 2026,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 12,
+   "manuscript_line": "Jia H, Sosso GC. Fast, lightweight BBB permeability predictions for molecular design. *Molecular Systems Design & Engineering*. 2026. doi:10.1039/d6me00041j",
+   "doi": "10.1039/d6me00041j",
+   "authors": [
+    "H. Jia",
+    "G.C. Sosso"
+   ],
+   "title": "Fast, lightweight BBB permeability predictions for molecular design",
+   "journal": "Molecular Systems Design & Engineering",
+   "volume": null,
+   "page": null,
+   "article_number": null,
+   "year": 2026,
+   "status": "no pages",
+   "title_contained": true
+  },
+  {
+   "n": 13,
+   "manuscript_line": "Kalliokoski T, Kramer C, Vulpetti A, et al. Comparability of Mixed IC50 Data \u2013 A Statistical Analysis. *PLoS ONE*. 2013;8(4):e61007. doi:10.1371/journal.pone.0061007",
+   "doi": "10.1371/journal.pone.0061007",
+   "authors": [
+    "T. Kalliokoski",
+    "C. Kramer",
+    "A. Vulpetti",
+    "P. Gedeck"
+   ],
+   "title": "Comparability of Mixed IC50 Data \u2013 A Statistical Analysis",
+   "journal": "PLoS ONE",
+   "volume": "8",
+   "page": "e61007",
+   "article_number": null,
+   "year": 2013,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 14,
+   "manuscript_line": "Landrum GA, Riniker S. Combining IC 50 or K i Values from Different Sources Is a Source of Significant Noise. *Journal of Chemical Information and Modeling*. 2024;64(5):1560-1567. doi:10.1021/acs.jcim.4c00049",
+   "doi": "10.1021/acs.jcim.4c00049",
+   "authors": [
+    "G.A. Landrum",
+    "S. Riniker"
+   ],
+   "title": "Combining IC 50 or K i Values from Different Sources Is a Source of Significant Noise",
+   "journal": "Journal of Chemical Information and Modeling",
+   "volume": "64",
+   "page": "1560-1567",
+   "article_number": null,
+   "year": 2024,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 15,
+   "manuscript_line": "Wager TT, Hou X, Verhoest PR, et al. Moving beyond Rules: The Development of a Central Nervous System Multiparameter Optimization (CNS MPO) Approach To Enable Alignment of Druglike Properties. *ACS Chemical Neuroscience*. 2010;1(6):435-449. doi:10.1021/cn100008c",
+   "doi": "10.1021/cn100008c",
+   "authors": [
+    "T.T. Wager",
+    "X. Hou",
+    "P.R. Verhoest",
+    "A. Villalobos"
+   ],
+   "title": "Moving beyond Rules: The Development of a Central Nervous System Multiparameter Optimization (CNS MPO) Approach To Enable Alignment of Druglike Properties",
+   "journal": "ACS Chemical Neuroscience",
+   "volume": "1",
+   "page": "435-449",
+   "article_number": null,
+   "year": 2010,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 16,
+   "manuscript_line": "Pajouhesh H, Lenz GR. Medicinal chemical properties of successful central nervous system drugs. *NeuroRX*. 2005;2(4):541-553. doi:10.1602/neurorx.2.4.541",
+   "doi": "10.1602/neurorx.2.4.541",
+   "authors": [
+    "H. Pajouhesh",
+    "G.R. Lenz"
+   ],
+   "title": "Medicinal chemical properties of successful central nervous system drugs",
+   "journal": "NeuroRX",
+   "volume": "2",
+   "page": "541-553",
+   "article_number": null,
+   "year": 2005,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 17,
+   "manuscript_line": "Ballatore C, Huryn DM, Smith AB. Carboxylic Acid (Bio)Isosteres in Drug Design. *ChemMedChem*. 2013;8(3):385-395. doi:10.1002/cmdc.201200585",
+   "doi": "10.1002/cmdc.201200585",
+   "authors": [
+    "C. Ballatore",
+    "D.M. Huryn",
+    "A.B. Smith"
+   ],
+   "title": "Carboxylic Acid (Bio)Isosteres in Drug Design",
+   "journal": "ChemMedChem",
+   "volume": "8",
+   "page": "385-395",
+   "article_number": null,
+   "year": 2013,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 18,
+   "manuscript_line": "Pennington LD, Moustakas DT. The Necessary Nitrogen Atom: A Versatile High-Impact Design Element for Multiparameter Optimization. *Journal of Medicinal Chemistry*. 2017;60(9):3552-3579. doi:10.1021/acs.jmedchem.6b01807",
+   "doi": "10.1021/acs.jmedchem.6b01807",
+   "authors": [
+    "L.D. Pennington",
+    "D.T. Moustakas"
+   ],
+   "title": "The Necessary Nitrogen Atom: A Versatile High-Impact Design Element for Multiparameter Optimization",
+   "journal": "Journal of Medicinal Chemistry",
+   "volume": "60",
+   "page": "3552-3579",
+   "article_number": null,
+   "year": 2017,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 19,
+   "manuscript_line": "Egan MF, Kost J, Tariot PN, et al. Randomized Trial of Verubecestat for Mild-to-Moderate Alzheimer's Disease. *New England Journal of Medicine*. 2018;378(18):1691-1703. doi:10.1056/NEJMoa1706441",
+   "doi": "10.1056/NEJMoa1706441",
+   "authors": [
+    "M.F. Egan",
+    "J. Kost",
+    "P.N. Tariot",
+    "P.S. Aisen",
+    "J.L. Cummings",
+    "B. Vellas",
+    "C. Sur",
+    "Y. Mukai",
+    "T. Voss",
+    "C. Furtek",
+    "E. Mahoney",
+    "L. Harper Mozley",
+    "R. Vandenberghe",
+    "Y. Mo",
+    "D. Michelson"
+   ],
+   "title": "Randomized Trial of Verubecestat for Mild-to-Moderate Alzheimer's Disease",
+   "journal": "New England Journal of Medicine",
+   "volume": "378",
+   "page": "1691-1703",
+   "article_number": null,
+   "year": 2018,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 20,
+   "manuscript_line": "Egan MF, Kost J, Voss T, et al. Randomized Trial of Verubecestat for Prodromal Alzheimer's Disease. *New England Journal of Medicine*. 2019;380(15):1408-1420. doi:10.1056/NEJMoa1812840",
+   "doi": "10.1056/NEJMoa1812840",
+   "authors": [
+    "M.F. Egan",
+    "J. Kost",
+    "T. Voss",
+    "Y. Mukai",
+    "P.S. Aisen",
+    "J.L. Cummings",
+    "P.N. Tariot",
+    "B. Vellas",
+    "C.H. van Dyck",
+    "M. Boada",
+    "Y. Zhang",
+    "W. Li",
+    "C. Furtek",
+    "E. Mahoney",
+    "L. Harper Mozley",
+    "Y. Mo",
+    "C. Sur",
+    "D. Michelson"
+   ],
+   "title": "Randomized Trial of Verubecestat for Prodromal Alzheimer's Disease",
+   "journal": "New England Journal of Medicine",
+   "volume": "380",
+   "page": "1408-1420",
+   "article_number": null,
+   "year": 2019,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 21,
+   "manuscript_line": "Pedregosa F, Varoquaux G, Gramfort A, et al. Scikit-learn: machine learning in Python. *J Mach Learn Res*. 2011;12:2825-2830.",
+   "doi": null,
+   "status": "no DOI; handled by hand"
+  },
+  {
+   "n": 22,
+   "manuscript_line": "RDKit: open-source cheminformatics. https://www.rdkit.org",
+   "doi": null,
+   "status": "no DOI; handled by hand"
+  },
+  {
+   "n": 23,
+   "manuscript_line": "OECD. *Guidance Document on the Validation of (Q)SAR Models*. OECD Series on Testing and Assessment No. 69. Paris: OECD Publishing; 2007.",
+   "doi": null,
+   "status": "no DOI; handled by hand"
+  },
+  {
+   "n": 24,
+   "manuscript_line": "Netzeva TI, Worth AP, Aldenberg T, et al. Current Status of Methods for Defining the Applicability Domain of (Quantitative) Structure-Activity Relationships. *Alternatives to Laboratory Animals*. 2005;33(2):155-173. doi:10.1177/026119290503300209",
+   "doi": "10.1177/026119290503300209",
+   "authors": [
+    "T.I. Netzeva",
+    "A.P. Worth",
+    "T. Aldenberg",
+    "R. Benigni",
+    "M.T. Cronin",
+    "P. Gramatica",
+    "J.S. Jaworska",
+    "S. Kahn",
+    "G. Klopman",
+    "C.A. Marchant",
+    "G. Myatt",
+    "N. Nikolova-Jeliazkova",
+    "G.Y. Patlewicz",
+    "R. Perkins",
+    "D.W. Roberts",
+    "T.W. Schultz",
+    "D.T. Stanton",
+    "J.J. van de Sandt",
+    "W. Tong",
+    "G. Veith",
+    "C. Yang"
+   ],
+   "title": "Current Status of Methods for Defining the Applicability Domain of (Quantitative) Structure-Activity Relationships",
+   "journal": "Alternatives to Laboratory Animals",
+   "volume": "33",
+   "page": "155-173",
+   "article_number": null,
+   "year": 2005,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 25,
+   "manuscript_line": "Jaworska J, Nikolova-Jeliazkova N, Aldenberg T. QSAR Applicability Domain Estimation by Projection of the Training Set in Descriptor Space: A Review. *Alternatives to Laboratory Animals*. 2005;33(5):445-459. doi:10.1177/026119290503300508",
+   "doi": "10.1177/026119290503300508",
+   "authors": [
+    "J. Jaworska",
+    "N. Nikolova-Jeliazkova",
+    "T. Aldenberg"
+   ],
+   "title": "QSAR Applicability Domain Estimation by Projection of the Training Set in Descriptor Space: A Review",
+   "journal": "Alternatives to Laboratory Animals",
+   "volume": "33",
+   "page": "445-459",
+   "article_number": null,
+   "year": 2005,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 26,
+   "manuscript_line": "Tropsha A. Best Practices for QSAR Model Development, Validation, and Exploitation. *Molecular Informatics*. 2010;29(6-7):476-488. doi:10.1002/minf.201000061",
+   "doi": "10.1002/minf.201000061",
+   "authors": [
+    "A. Tropsha"
+   ],
+   "title": "Best Practices for QSAR Model Development, Validation, and Exploitation",
+   "journal": "Molecular Informatics",
+   "volume": "29",
+   "page": "476-488",
+   "article_number": null,
+   "year": 2010,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 27,
+   "manuscript_line": "Gadaleta D, Mangiatordi GF, Catto M, et al. Applicability Domain for QSAR Models. *International Journal of Quantitative Structure-Property Relationships*. 2016;1(1):45-63. doi:10.4018/ijqspr.2016010102",
+   "doi": "10.4018/ijqspr.2016010102",
+   "authors": [
+    "D. Gadaleta",
+    "G.F. Mangiatordi",
+    "M. Catto",
+    "A. Carotti",
+    "O. Nicolotti"
+   ],
+   "title": "Applicability Domain for QSAR Models",
+   "journal": "International Journal of Quantitative Structure-Property Relationships",
+   "volume": "1",
+   "page": "45-63",
+   "article_number": null,
+   "year": 2016,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 28,
+   "manuscript_line": "Sahigara F, Mansouri K, Ballabio D, et al. Comparison of Different Approaches to Define the Applicability Domain of QSAR Models. *Molecules*. 2012;17(5):4791-4810. doi:10.3390/molecules17054791",
+   "doi": "10.3390/molecules17054791",
+   "authors": [
+    "F. Sahigara",
+    "K. Mansouri",
+    "D. Ballabio",
+    "A. Mauri",
+    "V. Consonni",
+    "R. Todeschini"
+   ],
+   "title": "Comparison of Different Approaches to Define the Applicability Domain of QSAR Models",
+   "journal": "Molecules",
+   "volume": "17",
+   "page": "4791-4810",
+   "article_number": null,
+   "year": 2012,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 29,
+   "manuscript_line": "Sahigara F, Ballabio D, Todeschini R, et al. Defining a novel k-nearest neighbours approach to assess the applicability domain of a QSAR model for reliable predictions. *Journal of Cheminformatics*. 2013;5(1):27. doi:10.1186/1758-2946-5-27",
+   "doi": "10.1186/1758-2946-5-27",
+   "authors": [
+    "F. Sahigara",
+    "D. Ballabio",
+    "R. Todeschini",
+    "V. Consonni"
+   ],
+   "title": "Defining a novel k-nearest neighbours approach to assess the applicability domain of a QSAR model for reliable predictions",
+   "journal": "Journal of Cheminformatics",
+   "volume": "5",
+   "page": null,
+   "article_number": "27",
+   "year": 2013,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 30,
+   "manuscript_line": "Aniceto N, Freitas AA, Bender A, et al. A novel applicability domain technique for mapping predictive reliability across the chemical space of a QSAR: reliability-density neighbourhood. *Journal of Cheminformatics*. 2016;8(1):69. doi:10.1186/s13321-016-0182-y",
+   "doi": "10.1186/s13321-016-0182-y",
+   "authors": [
+    "N. Aniceto",
+    "A.A. Freitas",
+    "A. Bender",
+    "T. Ghafourian"
+   ],
+   "title": "A novel applicability domain technique for mapping predictive reliability across the chemical space of a QSAR: reliability-density neighbourhood",
+   "journal": "Journal of Cheminformatics",
+   "volume": "8",
+   "page": null,
+   "article_number": "69",
+   "year": 2016,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 31,
+   "manuscript_line": "Mathea M, Klingspohn W, Baumann K. Chemoinformatic Classification Methods and their Applicability Domain. *Molecular Informatics*. 2016;35(5):160-180. doi:10.1002/minf.201501019",
+   "doi": "10.1002/minf.201501019",
+   "authors": [
+    "M. Mathea",
+    "W. Klingspohn",
+    "K. Baumann"
+   ],
+   "title": "Chemoinformatic Classification Methods and their Applicability Domain",
+   "journal": "Molecular Informatics",
+   "volume": "35",
+   "page": "160-180",
+   "article_number": null,
+   "year": 2016,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 32,
+   "manuscript_line": "Klingspohn W, Mathea M, ter Laak A, et al. Efficiency of different measures for defining the applicability domain of classification models. *Journal of Cheminformatics*. 2017;9(1):44. doi:10.1186/s13321-017-0230-2",
+   "doi": "10.1186/s13321-017-0230-2",
+   "authors": [
+    "W. Klingspohn",
+    "M. Mathea",
+    "A. ter Laak",
+    "N. Heinrich",
+    "K. Baumann"
+   ],
+   "title": "Efficiency of different measures for defining the applicability domain of classification models",
+   "journal": "Journal of Cheminformatics",
+   "volume": "9",
+   "page": null,
+   "article_number": "44",
+   "year": 2017,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 33,
+   "manuscript_line": "Rakhimbekova A, Madzhidov TI, Nugmanov RI, et al. Comprehensive Analysis of Applicability Domains of QSPR Models for Chemical Reactions. *International Journal of Molecular Sciences*. 2020;21(15):5542. doi:10.3390/ijms21155542",
+   "doi": "10.3390/ijms21155542",
+   "authors": [
+    "A. Rakhimbekova",
+    "T.I. Madzhidov",
+    "R.I. Nugmanov",
+    "T.R. Gimadiev",
+    "I.I. Baskin",
+    "A. Varnek"
+   ],
+   "title": "Comprehensive Analysis of Applicability Domains of QSPR Models for Chemical Reactions",
+   "journal": "International Journal of Molecular Sciences",
+   "volume": "21",
+   "page": "5542",
+   "article_number": null,
+   "year": 2020,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 34,
+   "manuscript_line": "Sheridan RP, Feuston BP, Maiorov VN, et al. Similarity to Molecules in the Training Set Is a Good Discriminator for Prediction Accuracy in QSAR. *Journal of Chemical Information and Computer Sciences*. 2004;44(6):1912-1928. doi:10.1021/ci049782w",
+   "doi": "10.1021/ci049782w",
+   "authors": [
+    "R.P. Sheridan",
+    "B.P. Feuston",
+    "V.N. Maiorov",
+    "S.K. Kearsley"
+   ],
+   "title": "Similarity to Molecules in the Training Set Is a Good Discriminator for Prediction Accuracy in QSAR",
+   "journal": "Journal of Chemical Information and Computer Sciences",
+   "volume": "44",
+   "page": "1912-1928",
+   "article_number": null,
+   "year": 2004,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 35,
+   "manuscript_line": "Sheridan RP. Three Useful Dimensions for Domain Applicability in QSAR Models Using Random Forest. *Journal of Chemical Information and Modeling*. 2012;52(3):814-823. doi:10.1021/ci300004n",
+   "doi": "10.1021/ci300004n",
+   "authors": [
+    "R.P. Sheridan"
+   ],
+   "title": "Three Useful Dimensions for Domain Applicability in QSAR Models Using Random Forest",
+   "journal": "Journal of Chemical Information and Modeling",
+   "volume": "52",
+   "page": "814-823",
+   "article_number": null,
+   "year": 2012,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 36,
+   "manuscript_line": "Toplak M, Mo\u010dnik R, Polajnar M, et al. Assessment of Machine Learning Reliability Methods for Quantifying the Applicability Domain of QSAR Regression Models. *Journal of Chemical Information and Modeling*. 2014;54(2):431-441. doi:10.1021/ci4006595",
+   "doi": "10.1021/ci4006595",
+   "authors": [
+    "M. Toplak",
+    "R. Mo\u010dnik",
+    "M. Polajnar",
+    "Z. Bosni\u0107",
+    "L. Carlsson",
+    "C. Hasselgren",
+    "J. Dem\u0161ar",
+    "S. Boyer",
+    "B. Zupan",
+    "J. St\u00e5lring"
+   ],
+   "title": "Assessment of Machine Learning Reliability Methods for Quantifying the Applicability Domain of QSAR Regression Models",
+   "journal": "Journal of Chemical Information and Modeling",
+   "volume": "54",
+   "page": "431-441",
+   "article_number": null,
+   "year": 2014,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 37,
+   "manuscript_line": "Norinder U, Carlsson L, Boyer S, et al. Introducing Conformal Prediction in Predictive Modeling. A Transparent and Flexible Alternative to Applicability Domain Determination. *Journal of Chemical Information and Modeling*. 2014;54(6):1596-1603. doi:10.1021/ci5001168",
+   "doi": "10.1021/ci5001168",
+   "authors": [
+    "U. Norinder",
+    "L. Carlsson",
+    "S. Boyer",
+    "M. Eklund"
+   ],
+   "title": "Introducing Conformal Prediction in Predictive Modeling. A Transparent and Flexible Alternative to Applicability Domain Determination",
+   "journal": "Journal of Chemical Information and Modeling",
+   "volume": "54",
+   "page": "1596-1603",
+   "article_number": null,
+   "year": 2014,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 38,
+   "manuscript_line": "Hanser T, Barber C, Marchaland JF, et al. Applicability domain: towards a more formal definition. *SAR and QSAR in Environmental Research*. 2016;27(11):865-881. doi:10.1080/1062936X.2016.1250229",
+   "doi": "10.1080/1062936X.2016.1250229",
+   "authors": [
+    "T. Hanser",
+    "C. Barber",
+    "J.F. Marchaland",
+    "S. Werner"
+   ],
+   "title": "Applicability domain: towards a more formal definition",
+   "journal": "SAR and QSAR in Environmental Research",
+   "volume": "27",
+   "page": "865-881",
+   "article_number": null,
+   "year": 2016,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 39,
+   "manuscript_line": "Mora JR, Marquez EA, P\u00e9rez-P\u00e9rez N, et al. Rethinking the applicability domain analysis in QSAR models. *Journal of Computer-Aided Molecular Design*. 2024;38(1):9. doi:10.1007/s10822-024-00550-8",
+   "doi": "10.1007/s10822-024-00550-8",
+   "authors": [
+    "J.R. Mora",
+    "E.A. Marquez",
+    "N. P\u00e9rez-P\u00e9rez",
+    "E. Contreras-Torres",
+    "Y. Perez-Castillo",
+    "G. Ag\u00fcero-Chapin",
+    "F. Martinez-Rios",
+    "Y. Marrero-Ponce",
+    "S.J. Barigye"
+   ],
+   "title": "Rethinking the applicability domain analysis in QSAR models",
+   "journal": "Journal of Computer-Aided Molecular Design",
+   "volume": "38",
+   "page": null,
+   "article_number": "9",
+   "year": 2024,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 40,
+   "manuscript_line": "Hoaglin DC, Welsch RE. The Hat Matrix in Regression and ANOVA. *The American Statistician*. 1978;32(1):17-22. doi:10.1080/00031305.1978.10479237",
+   "doi": "10.1080/00031305.1978.10479237",
+   "authors": [
+    "D.C. Hoaglin",
+    "R.E. Welsch"
+   ],
+   "title": "The Hat Matrix in Regression and ANOVA",
+   "journal": "The American Statistician",
+   "volume": "32",
+   "page": "17-22",
+   "article_number": null,
+   "year": 1978,
+   "status": "ok",
+   "title_contained": true
+  },
+  {
+   "n": 41,
+   "manuscript_line": "Rousseeuw PJ, van Zomeren BC. Unmasking Multivariate Outliers and Leverage Points. *Journal of the American Statistical Association*. 1990;85(411):633-639. doi:10.1080/01621459.1990.10474920",
+   "doi": "10.1080/01621459.1990.10474920",
+   "authors": [
+    "P.J. Rousseeuw",
+    "B.C. van Zomeren"
+   ],
+   "title": "Unmasking Multivariate Outliers and Leverage Points",
+   "journal": "Journal of the American Statistical Association",
+   "volume": "85",
+   "page": "633-639",
+   "article_number": null,
+   "year": 1990,
+   "status": "ok",
+   "title_contained": true
+  }
+ ]
+}

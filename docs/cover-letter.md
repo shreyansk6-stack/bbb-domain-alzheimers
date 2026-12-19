@@ -64,7 +64,7 @@ The study was pre-registered on OSF Registries before analysis
 ([10.17605/OSF.IO/UQR62](https://doi.org/10.17605/OSF.IO/UQR62)), with the confirmatory
 script SHA-256 gated so that it could run exactly once, and label-permutation
 validation standing in for blinding. All code, the registration with its amendments, a
-dated decision log of 32 entries and every result file are public. One section may
+dated decision log of 33 entries and every result file are public. One section may
 interest you beyond the immediate question: pre-registration constrained my analytic
 flexibility as intended, but did not stop me registering a design protocol that was
 internally inconsistent, and execution exposed three defects invisible at registration.
@@ -75,18 +75,9 @@ received. Supplementary material (S1 to S6) and two research data files, the 793
 products and the full decision log, accompany the manuscript, together with a graphical
 abstract.
 
-**Three potential referees**, none of whom has any connection to this work, and two of
-whom are outside the author's country:
-
-1. **Prof. Ulf Norinder**, Department of Computer and Systems Sciences, Stockholm
-   University, Sweden. Works on conformal prediction and applicability-domain
-   estimation for classification models. (e-mail: add before upload)
-2. **Dr Domenico Gadaleta**, Laboratory of Environmental Chemistry and Toxicology,
-   Istituto di Ricerche Farmacologiche Mario Negri IRCCS, Milan, Italy. Published on
-   applicability domain for QSAR models. (e-mail: add before upload)
-3. **Prof. Alexander Tropsha**, Eshelman School of Pharmacy, University of North
-   Carolina at Chapel Hill, USA. Works on QSAR model validation and its best
-   practices. (e-mail: add before upload)
+**Three potential referees**, none of whom has any connection to this work, and
+two of whom are outside the author's country, are supplied in the separate
+Suggested referees file, as the submission guidelines require.
 
 Thank you for your consideration.
 
@@ -117,8 +108,13 @@ argument depends on is as awkward as one whose work it criticises.
 
 **Who was chosen.** Three people who work on applicability domain and model validation
 and who are in neither group. Norinder and Gadaleta satisfy the different-country
-rule. Affiliations above are as of each author's most recent work and **must be
-re-verified**, along with the institutional e-mail address, from the publisher's page
-of that paper before anything is entered. Do not guess an address: a wrong one is
+rule. Each affiliation and e-mail address above was taken on 2026-12-19 from the
+corresponding-author line of a paper that author published in 2024 or later, indexed
+in PubMed or Europe PMC: Norinder, Nature Computational Science 2025 (PMID 40082701);
+Gadaleta, confirmed across three papers 2024 to 2025 (PMID 39726044, 39501321,
+39312162); Tropsha, 2025 (PMID 39819357). The addresses themselves live in
+`docs/referees.local.md`, which is gitignored, and are substituted into the built
+letter at build time, so this public repository never carries a third party's
+e-mail address. Do not guess an address: a wrong one is
 worse than a substitution, and reasonable substitutes with the same profile are listed
 in `docs/literature-search-ad-methodology.md`.

@@ -150,13 +150,36 @@ want("decision-log entries", n_entries, ["manuscript", "supplementary"])
 # desk-reject-grade defect, and ten of them survived to the final read-through
 body, reflist = text["manuscript"].split("## References", 1)
 cited = body + text["supplementary"]
-for num, surname in re.findall(r"^(\d+)\. ([A-Z][A-Za-z–-]+)", reflist,
-                               flags=re.M):
-    ok = re.search(r"\b" + re.escape(surname) + r"\b", cited) is not None
-    checks.append((ok, f"reference {num} ({surname}) is cited in text",
-                   "manuscript"))
+nums = re.findall(r"^\[(\d+)\] ", reflist, flags=re.M)
+cited_nums = set()
+for m in re.finditer(r"\[(\d+(?:,\d+)*)\]", body):
+    cited_nums.update(m.group(1).split(","))
+for num in nums:
+    ok = num in cited_nums
+    checks.append((ok, f"reference [{num}] is cited in text", "manuscript"))
     if not ok:
-        failures.append(f"reference {num} ({surname}) is never cited in text")
+        failures.append(f"reference [{num}] is never cited in text")
+
+ok = [int(n) for n in nums] == list(range(1, len(nums) + 1))
+checks.append((ok, f"{len(nums)} references numbered contiguously from 1",
+               "manuscript"))
+if not ok:
+    failures.append("the reference list is not numbered contiguously from 1")
+
+# the journal numbers references in order of first appearance, so the first
+# bracket in the body must be [1] and no number may appear before its predecessor
+first_use, seq = {}, []
+for m in re.finditer(r"\[(\d+(?:,\d+)*)\]", body):
+    for part in m.group(1).split(","):
+        if part not in first_use:
+            first_use[part] = len(first_use)
+            seq.append(int(part))
+ok = seq == sorted(seq)
+checks.append((ok, "references first appear in numerical order", "manuscript"))
+if not ok:
+    bad = next(b for a, b in zip(seq, seq[1:]) if b < a)
+    failures.append(f"reference [{bad}] first appears out of order; this journal "
+                    "numbers references by order of first appearance")
 
 # ----------------------------------------------------- ADMET and DMPK rules
 # This journal charges a 1,500 EUR administrative fee for submissions that do not
@@ -174,9 +197,9 @@ checks.append((ok, f"abstract {n_words} words (<=250)", "manuscript"))
 if not ok:
     failures.append(f"abstract is {n_words} words, over the journal's 250 limit")
 
-for head in ("Background and Purpose", "Experimental Approach", "Key Results",
+for head in ("Background and purpose", "Experimental approach", "Key results",
              "Conclusion"):
-    ok = f"**{head}.**" in abstract
+    ok = f"**{head}:**" in abstract
     checks.append((ok, f"abstract sub-heading: {head}", "manuscript"))
     if not ok:
         failures.append(f"structured abstract is missing the {head} sub-heading")
@@ -187,6 +210,14 @@ ok = 1 <= len(kws) <= 6
 checks.append((ok, f"{len(kws)} keywords (max 6)", "manuscript"))
 if not ok:
     failures.append(f"{len(kws)} keywords, over the journal's six")
+
+# the journal's template says "One paragraph only", and a published paper in it
+# runs the four sub-headings inline rather than as separate paragraphs
+ok = "\n\n" not in abstract.strip()
+checks.append((ok, "abstract is a single paragraph", "manuscript"))
+if not ok:
+    failures.append("the abstract is split into paragraphs; this journal's template "
+                    "says one paragraph only")
 
 title_words = set(re.findall(r"[a-z]+", title_line.lower()))
 clash = sorted({w for k in kws for w in re.findall(r"[a-z]+", k.lower())

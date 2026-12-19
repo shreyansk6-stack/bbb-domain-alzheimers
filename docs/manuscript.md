@@ -31,32 +31,28 @@ Shreyan Kancharla — ORCID [0009-0009-8654-110X](https://orcid.org/0009-0009-86
 
 ## Abstract
 
-**Background and Purpose.** Alzheimer's virtual-screening pipelines filter target
+**Background and purpose:** Alzheimer's virtual-screening pipelines filter target
 hits through off-the-shelf blood–brain barrier (BBB) permeability predictors.
-Published applicability-domain (AD) coverage for those models is computed on held-out
-splits of their own training distribution, where high coverage is near-guaranteed,
-not on the chemistry the filter is deployed on. We asked whether such a filter is
-applied inside its own domain, and what a naive measurement gets wrong.
-
-**Experimental Approach.** We pre-registered a three-arm audit of whether a
-B3DB-trained BBB classifier degrades on compounds structurally proximal to
+Published applicability-domain (AD) coverage for those models is computed on held-
+out splits of their own training distribution, where high coverage is near-
+guaranteed, not on the chemistry the filter is deployed on. We asked whether such a
+filter is applied inside its own domain, and what a naive measurement gets wrong.
+**Experimental approach:** We pre-registered a three-arm audit of whether a B3DB-
+trained BBB classifier degrades on compounds structurally proximal to
 acetylcholinesterase chemistry, against controls matched on size, class balance and
 physicochemical properties. The primary endpoint was ΔROC-AUC against a registered
-support threshold of 0.06. The confirmatory script was SHA-256 gated to run once, with
-label-permutation validation standing in for blinding.
-
-**Key Results.** About half of the apparent domain effect is physicochemical
-confounding: an unmatched control gives +0.055, and property matching halves it to
-+0.028, 95% CI [−0.016, +0.075]. Against a minimum detectable effect of 0.061 the
-primary endpoint is inconclusive. BACE1 cannot be audited at all, only 89 labelled
-compounds lying within Tanimoto 0.35. No public BBB tool can be evaluated without
-contamination. Standard AD definitions select largely disjoint compounds, overlapping
-at Jaccard 0.13–0.14.
-
-**Conclusion.** Domain audits run without property-matched controls overstate the
-effect by roughly a factor of two. Degradation here is bounded below about 0.06 AUC
-rather than excluded, and the limits of public data, not the size of the effect, are
-what currently prevent these filters from being validated.
+support threshold of 0.06. The confirmatory script was SHA-256 gated to run once,
+with label-permutation validation standing in for blinding. **Key results:** About
+half of the apparent domain effect is physicochemical confounding: an unmatched
+control gives +0.055, and property matching halves it to +0.028, 95% CI [−0.016,
++0.075]. Against a minimum detectable effect of 0.061 the primary endpoint is
+inconclusive. BACE1 cannot be audited at all, only 89 labelled compounds lying
+within Tanimoto 0.35. No public BBB tool can be evaluated without contamination.
+Standard AD definitions select largely disjoint compounds, overlapping at Jaccard
+0.13–0.14. **Conclusion:** Domain audits run without property-matched controls
+overstate the effect by roughly a factor of two. Degradation here is bounded below
+about 0.06 AUC rather than excluded, and the limits of public data, not the size of
+the effect, are what currently prevent these filters from being validated.
 
 **Keywords:** Cheminformatics; Confounding; Model validation; Pre-registration;
 QSAR; Virtual screening
@@ -75,7 +71,7 @@ Compounds are first ranked for predicted activity against a target — most ofte
 BACE1 or acetylcholinesterase — and the surviving hits are then filtered for
 predicted brain penetration using a published blood–brain barrier model. Screens of
 this form now routinely operate at scale; one 2026 study screened approximately 117
-million compounds through such a cascade (Jia & Sosso 2026).
+million compounds through such a cascade [1].
 
 The two targets are not interchangeable, and the difference between them shapes
 what can be established about either. Acetylcholinesterase inhibition is the older,
@@ -83,7 +79,7 @@ symptomatic approach, and it has produced approved drugs: donepezil, rivastigmin
 and galantamine are marketed CNS agents. BACE1 inhibition is the disease-modifying
 approach, aimed at reducing amyloid-β production; it has produced no approved drug,
 and its most advanced candidate failed in Phase 3 trials in both mild-to-moderate
-and prodromal disease (Egan et al. 2018, 2019). That asymmetry propagates directly
+and prodromal disease [2,3]. That asymmetry propagates directly
 into the data available for auditing a BBB model, because compounds with measured
 human brain penetration are disproportionately approved drugs. AChE chemistry is
 therefore represented in BBB reference sets in a way BACE1 chemistry is not, and
@@ -98,8 +94,7 @@ That treatment rests on an assumption that is rarely examined — that the BBB m
 predictions are valid for the compounds it is being applied to. There is structural
 reason to doubt it. BBB training data are literature compilations weighted toward
 approved drugs and known CNS-active agents, assembled because those are the
-compounds for which human or rodent brain-penetration data exist. B3DB (Meng et al.
-2021) — the standard public set, and the one used here — was compiled from 50
+compounds for which human or rodent brain-penetration data exist. B3DB [4] — the standard public set, and the one used here — was compiled from 50
 published sources. Target inhibitor series are something else entirely: the product
 of iterative medicinal-chemistry optimisation around a small number of scaffolds, selected for potency against one
 protein, with no selection pressure toward resembling a marketed drug. There is no
@@ -110,7 +105,7 @@ Quantifying that gap is what the applicability domain exists to do. A model's do
 is the region of chemical space in which its predictions can be trusted, and a
 prediction made outside it is an extrapolation whose error is unbounded by anything
 the model has seen. The concept is well established, with regulatory standing in the
-OECD validation principles for (Q)SAR models (OECD 2007).
+OECD validation principles for (Q)SAR models [5].
 
 ### 1.2 What the applicability-domain literature already establishes
 
@@ -118,17 +113,17 @@ The applicability domain is not an unexamined convenience of the field. It has b
 an active methodological research area for two decades, and the audit reported here
 is positioned against that literature rather than against its absence.
 
-The problem was formalised by ECVAM Workshop 52 (Netzeva et al. 2005) and by
-Jaworska et al. (2005), which surveyed descriptor-space projection methods for
+The problem was formalised by ECVAM Workshop 52 [6] and by
+Jaworska et al. [7], which surveyed descriptor-space projection methods for
 estimating the domain; it acquired regulatory standing as the third OECD validation
-principle (OECD 2007), and is treated as a required component of model development in
-the field's best-practice statements (Tropsha 2010) and practitioner reviews
-(Gadaleta et al. 2016). Methods have continued to proliferate since, including
-kNN-based domain rules (Sahigara et al. 2013) and reliability mapping across
-chemical space (Aniceto et al. 2016).
+principle [5], and is treated as a required component of model development in
+the field's best-practice statements [8] and practitioner reviews
+[9]. Methods have continued to proliferate since, including
+kNN-based domain rules [10] and reliability mapping across
+chemical space [11].
 
 Two distinctions in that literature matter for what follows. The first is
-taxonomic. Mathea et al. (2016) and Klingspohn et al. (2017) separate domain measures
+taxonomic. Mathea et al. [12] and Klingspohn et al. [13] separate domain measures
 into **novelty detection**, which uses only the descriptor space and asks whether a
 compound is unusual relative to the training objects, and **confidence estimation**,
 which uses the trained model's own output to estimate the probability that a given
@@ -137,11 +132,11 @@ prediction is wrong. All four domain definitions assessed in this study
 limitation returned to in §4.4.
 
 The second is that domain definitions have already been compared with one another, and
-found to behave differently. Sahigara et al. (2012) implemented several
+found to behave differently. Sahigara et al. [14] implemented several
 descriptor-based approaches on shared datasets and reported that they differ in how
 many test compounds each excludes, with threshold choice driving much of the
-difference; Rakhimbekova et al. (2020) benchmarked domain definitions systematically
-for reaction-property models. Most directly relevant here, Klingspohn et al. (2017)
+difference; Rakhimbekova et al. [15] benchmarked domain definitions systematically
+for reaction-property models. Most directly relevant here, Klingspohn et al. [13]
 benchmarked domain measures for **binary classification** models across six
 classifiers and ten datasets using AUC ROC as the criterion, and reached two
 conclusions this study must be read against: class probability estimates consistently
@@ -149,23 +144,23 @@ outperformed novelty detection at separating reliable from unreliable prediction
 and the benefit of imposing a domain at all was largest for problems of intermediate
 difficulty, in the range AUC ROC 0.7 to 0.9. A parallel line of work reaches
 compatible conclusions for regression, where machine-learning reliability scores can
-outperform similarity to the training set (Toplak et al. 2014), and where conformal
+outperform similarity to the training set [16], and where conformal
 prediction supplies a domain-like guarantee with an interpretable error rate instead
-of a similarity threshold (Norinder et al. 2014).
+of a similarity threshold [17].
 
 The single-parameter form of domain membership used here has a specific pedigree and
-a known weakness. Sheridan et al. (2004) established that similarity to the nearest
-training compound is a useful discriminator of prediction accuracy; Sheridan (2012)
+a known weakness. Sheridan et al. [18] established that similarity to the nearest
+training compound is a useful discriminator of prediction accuracy; Sheridan [19]
 then showed that similarity used alone is substantially weaker than three parameters
 used jointly. A domain defined on nearest-neighbour similarity, as ours is, is by this
 literature's own account the weak version of the available instrument.
 
 Finally, the fragmentation of the concept is itself an established finding rather than
-an observation of ours. Hanser et al. (2016) argues that the available techniques rest
+an observation of ours. Hanser et al. [20] argues that the available techniques rest
 on materially different definitions of what a domain is, that this "confuses the end
 users", and that it makes comparison of the domain across models "almost impossible",
 and proposes a three-level framework separating confidence at the model, prediction
-and decision levels. More recently, Mora et al. (2024) applied error-analysis
+and decision levels. More recently, Mora et al. [21] applied error-analysis
 workflows to five published QSAR models and found that predictions wrongly tagged as
 reliable concentrate in the subspaces with the highest error rates, concluding that
 "the actual reliability measures of model predictions are often unreliable" and
@@ -187,8 +182,8 @@ In practice, however, AD coverage is almost always computed on the model's own
 held-out test set — and a held-out split is drawn from the training distribution, so
 high coverage follows by construction rather than by evidence. Three 2026 reports
 illustrate the pattern: 93.9% coverage on a 212-compound internal test set and 94.8%
-on an internal B3DB split, both from one group (Tiwari et al. 2026a, 2026b), and
-"complete structural coverage" from another (Prabhakar et al. 2026). Each figure is
+on an internal B3DB split, both from one group [22,23], and
+"complete structural coverage" from another [24]. Each figure is
 correct and none is informative about deployment, because none measures coverage
 against the target-directed chemistry on which the filter is actually used. We note
 that these are three reports from two groups, not three independent
@@ -196,8 +191,7 @@ confirmations.
 
 The question is sharpened by a result that cuts against the intuitive expectation.
 A 2026 QSAR ADMET study reported a 0.32–0.39 AUC generalisation gap while its own
-applicability-domain analysis showed complete structural coverage (Prabhakar et al.
-2026) — domain membership and predictive reliability came apart. If that
+applicability-domain analysis showed complete structural coverage [24] — domain membership and predictive reliability came apart. If that
 generalises, structural domain distance may not predict BBB prediction error at all,
 and we pre-specified a null result as a publishable outcome for that reason.
 
@@ -222,7 +216,7 @@ measured domain effect is physicochemical confounding; that for BACE1 the questi
 cannot be asked at all for want of ground truth; that no off-the-shelf BBB tool can
 be independently evaluated, because the available tools are trained on the only
 available public ground truth; and that the standard applicability-domain methods,
-already known to rest on incompatible definitions (Hanser et al. 2016), select
+already known to rest on incompatible definitions [20], select
 compound sets that barely overlap when measured.
 
 ---
@@ -236,7 +230,7 @@ amendment.
 
 ### 2.1 Data
 
-**BBB labels.** B3DB classification dataset (Meng et al. 2021), fetched 2026-11-14,
+**BBB labels.** B3DB classification dataset [4], fetched 2026-11-14,
 CC0. Structures were deduplicated on the first block of the InChIKey — connectivity
 only, dropping stereochemical and protonation layers — because deduplication on
 canonical SMILES finds no duplicates in B3DB while the 2D Morgan fingerprints used
@@ -245,7 +239,7 @@ here cannot distinguish the stereoisomers it preserves. 7,805 records reduced to
 excluded as unusable ground truth, retained only for structural geometry. **Labelled
 reference set: 3,892 compounds (2,472 BBB+, 1,420 BBB−).**
 
-**Target actives.** ChEMBL_37 (Zdrazil et al. 2023; released 2026-05-01, CC BY-SA
+**Target actives.** ChEMBL_37 ([25]; released 2026-05-01, CC BY-SA
 3.0) queried 2026-11-16 for human BACE1 (CHEMBL4822) and human AChE (CHEMBL220). Inclusion fixed in advance:
 IC50 or Ki, standard relation "=", no data-validity comment, units nM, assay type B,
 **assay confidence score 9**, replicates aggregated by median pChEMBL, threshold
@@ -260,8 +254,7 @@ be no-ops in ChEMBL_37 for these targets; we record this so they are not mistake
 for the filters that mattered.
 
 Potency enters only through set membership; no potency value enters any model or
-endpoint. The known disagreement over pooling IC50 with Ki (Kalliokoski et al. 2013;
-Landrum & Riniker 2024) therefore does not govern this study, and we test rather
+endpoint. The known disagreement over pooling IC50 with Ki [26,27] therefore does not govern this study, and we test rather
 than assert it: across ten curation variants the headline out-of-domain fraction
 spans 81.8–89.4% for BACE1 and 21.7–36.4% for AChE, leaving at least a
 45-percentage-point contrast in every case.
@@ -271,7 +264,7 @@ No data were refetched after registration.
 ### 2.2 Domain definition
 
 Primary: **maximum Tanimoto similarity ≥ 0.35** to the target active set, on Morgan
-fingerprints (radius 2, 2048 bits; Rogers & Hahn 2010). The cutoff was fixed before the resulting class
+fingerprints (radius 2, 2048 bits; [28]). The cutoff was fixed before the resulting class
 counts were known.
 
 For readers not used to reading these values: 0.35 on ECFP4 is a permissive bar. A
@@ -287,7 +280,7 @@ on Morgan fingerprints is a weak claim of chemical similarity and that buying po
 by loosening the definition of "in domain" would undercut the study's own argument.
 
 Pre-specified alternatives, reported whatever they showed: Bemis–Murcko scaffold
-membership (Bemis & Murcko 1996), Mahalanobis distance and leverage over an
+membership [29], Mahalanobis distance and leverage over an
 11-descriptor space (§3.5).
 
 ### 2.3 Design
@@ -335,8 +328,8 @@ Probabilities were calibrated by per-fold Platt scaling with fold models average
 Decision thresholds were chosen by maximising MCC on held-out training-fold
 predictions within each arm's own training partition, never on its evaluation set.
 
-Fingerprints and descriptors were computed with RDKit; all models were fitted with
-scikit-learn (Pedregosa et al. 2011).
+Fingerprints and descriptors were computed with RDKit [30]; all models were fitted with
+scikit-learn [31].
 
 **ROC-AUC is computed on the uncalibrated score.** Platt scaling is monotone in
 expectation but can fit a negative slope when there is no signal, inverting the
@@ -345,7 +338,7 @@ validation and corrected it before any real-label run.
 
 ### 2.5 Endpoints and decision rules
 
-Primary: **ΔROC-AUC = AUC(arm C) − AUC(arm A)** (Hanley & McNeil 1982), positive
+Primary: **ΔROC-AUC = AUC(arm C) − AUC(arm A)** [32], positive
 meaning worse on proximal
 chemistry. Interval estimation pairs a class-stratified bootstrap of the proximal
 AUC (2,000 resamples) with a randomly drawn control AUC, carrying both the proximal
@@ -448,7 +441,7 @@ This must be read as **"no degradation larger than approximately 0.06 AUC"**. It
 not evidence of no degradation.
 
 **Against the classification-domain literature, the bound is informative.**
-Klingspohn et al. (2017) report that the benefit of imposing an applicability domain
+Klingspohn et al. [13] report that the benefit of imposing an applicability domain
 on a binary classifier is largest for problems of intermediate difficulty, in the
 range AUC ROC 0.7 to 0.9. All three arms here sit inside that band (0.8352, 0.8636,
 0.8905), so this is the regime in which domain restriction is expected to matter most,
@@ -516,9 +509,9 @@ converts the verdict into an effect.
 
 **The definitions are not, and the disagreement is now quantified.** That competing
 domain definitions rest on materially different conceptions of what a domain is, and
-that this obstructs comparison across models, is argued by Hanser et al. (2016); that
+that this obstructs comparison across models, is argued by Hanser et al. [20]; that
 different descriptor-based approaches exclude different numbers of test compounds was
-shown by Sahigara et al. (2012). Neither reports how far the selected compound sets
+shown by Sahigara et al. [14]. Neither reports how far the selected compound sets
 themselves diverge. On this deployment-relevant set they barely intersect. Jaccard
 overlap with the primary definition is **0.13–0.14**: scaffold membership recovers
 26.4% of the primary proximal set, descriptor distance 23.2%. Three methods that each claim to identify "compounds
@@ -530,7 +523,7 @@ different chemistry.
 identical sets: 492 of 492, correlation 1.000. This is not a property of our data but
 a standard identity reproducing itself. For a model with an intercept, the leverage of
 an observation and its squared Mahalanobis distance from the covariate centroid are
-related by h = 1/n + D²/(n − 1) (Hoaglin & Welsch 1978; Rousseeuw & van Zomeren 1990),
+related by h = 1/n + D²/(n − 1) [33,34],
 so the two rank compounds identically and any threshold on one is a threshold on the
 other. Exact agreement was the only admissible outcome, and anything else would have
 indicated an implementation error; we therefore report this comparison as a positive
@@ -625,8 +618,7 @@ AChE actives, with no generative model and deliberately no activity prediction �
 predicting activity on novel chemistry without auditing that model's own domain is
 the error this paper documents. 40,534 raw products reduce to 905 after validity,
 scaffold retention, a property window (MW ≤ 450, cLogP 1–4, TPSA ≤ 90, following
-CNS-exposure precedent; Pajouhesh & Lenz 2005; Wager et al. 2010), PAINS (Baell &
-Holloway 2010), Ertl SA ≤ 4.0 (Ertl & Schuffenhauer 2009), in-domain membership
+CNS-exposure precedent; [35,36]), PAINS [37], Ertl SA ≤ 4.0 [38], in-domain membership
 and predicted BBB+, and to **793 with no exact structure match in ChEMBL or PubChem
 as of 2026-11-21**, spanning 177 parents and 95 scaffolds.
 
@@ -659,11 +651,11 @@ It does not establish that BBB predictors fail on target-proximal chemistry. The
 primary endpoint is inconclusive and the honest statement is bounded: no degradation
 larger than approximately 0.06 AUC. A study powered for the effect sizes reported in
 comparable work — R² 0.641 versus 0.164 for in- versus out-of-domain logBB
-(Tiwari et al. 2026a), AUC gaps of 0.32–0.39 (Prabhakar et al. 2026) — would have
+[22], AUC gaps of 0.32–0.39 [24] — would have
 detected those easily. We detected nothing of that magnitude, which is itself
 informative about effect size in this setting. It is informative against the
 classification-domain literature as well: the largest benefit from imposing a domain
-on a binary classifier is reported at AUC ROC 0.7 to 0.9 (Klingspohn et al. 2017), and
+on a binary classifier is reported at AUC ROC 0.7 to 0.9 [13], and
 all three arms here fall inside that band (§3.3).
 
 What it establishes is a set of constraints on the question:
@@ -672,7 +664,7 @@ What it establishes is a set of constraints on the question:
 2. **BACE1 is unmeasurable with public data** (§3.2).
 3. **The tools cannot be independently validated** (§3.7).
 4. **Competing domain definitions select barely overlapping compound sets** (§3.5).
-   That they rest on incompatible definitions is Hanser et al.'s (2016) argument; the
+   That they rest on incompatible definitions is Hanser et al.'s [20] argument; the
    measurement of how far apart they fall in practice is new here.
 
 Findings 2, 3 and 4 share a structure: the public data cannot support the validation
@@ -724,7 +716,7 @@ design itself, each discoverable only by execution:
    understates the cost in quality terms**: 62 of the 86 are the aromatic N-walk,
    which the chemistry review judged the single most valuable entry in the catalogue
    (lowers logP by roughly one unit, adds an acceptor, commonly reduces hERG
-   liability; Pennington & Moustakas 2017). The filter blocked the catalogue's best transformation entirely.
+   liability; [39]). The filter blocked the catalogue's best transformation entirely.
 
 Similarly, H2 conflated cutoff strictness with training-set size and could not have
 answered its own question (§3.6).
@@ -754,26 +746,26 @@ the design, not only the analysis.
   the curation criteria were assessed from the literature rather than by a
   practising medicinal chemist (`docs/catalogue-review.md`). The assessment rejected
   one transformation — a carboxylic-acid-to-tetrazole isostere, correct in general
-  (Ballatore et al. 2013) but retaining the anionic charge that obstructs passive
+  [40] but retaining the anionic charge that obstructs passive
   diffusion — reclassified another as a model diagnostic, and identified the
   absence of any hydrogen-bond-donor-reducing edit as the catalogue's largest gap —
   but it is reasoning from precedent, not bench judgement.
 - **Structural alerts inherited from parents.** 200 of the 793 survivors, and 7 of
-  the reported 20, carry a BRENK structural alert (Brenk et al. 2008) — long aliphatic chains, Michael
+  the reported 20, carry a BRENK structural alert [41] — long aliphatic chains, Michael
   acceptors, nitro groups, aldehydes. These come from the parent ChEMBL actives, not
   from the edits. They are flagged in the output rather than removed, since removing
   them would mean adding a filter after seeing the result. Notably **PAINS, which
   filter F8 applies, matches none of them**, which is a useful caution against
   treating a PAINS pass as sufficient screening hygiene.
 - **Novelty detection only.** All four domain definitions are novelty-detection
-  measures in the sense of Mathea et al. (2016): each uses the descriptor space alone
+  measures in the sense of Mathea et al. [12]: each uses the descriptor space alone
   and none uses the trained model's own output. No confidence-estimation measure was
-  assessed, even though Klingspohn et al. (2017) report that class probability
+  assessed, even though Klingspohn et al. [13] report that class probability
   estimates outperform novelty detection for binary classifiers, and no conformal
-  predictor was fitted (Norinder et al. 2014). An audit built on either could reach a
+  predictor was fitted [17]. An audit built on either could reach a
   different verdict; the registered design cannot speak to that.
 - **A single-parameter domain metric.** The primary definition is nearest-neighbour
-  Tanimoto similarity alone. Sheridan (2012) showed that similarity combined with two
+  Tanimoto similarity alone. Sheridan [19] showed that similarity combined with two
   further parameters discriminates prediction accuracy substantially better than
   similarity by itself, so the instrument used here is the weaker form by that result's
   own account.
@@ -828,7 +820,7 @@ A single document containing:
   reported 20 with properties, HBD and BRENK alerts; the superseded ranking; and
   the structural-alert scan.
 - **S2. Registration, amendments and decision log.** Amendments A1 and A2 in full,
-  with a dated index of all 32 decision-log entries.
+  with a dated index of all 33 decision-log entries.
 - **S3. Label-permuted validation.** Eight permutations, the summary statistics and
   the code-enforced gate.
 - **S4. Curation sensitivity.** Ten variants, both targets, with the out-of-domain
@@ -912,44 +904,44 @@ judgement call recorded in the decision log, and is responsible for all decision
 
 ## References
 
-1. Meng F, Xi Y, Huang J, et al. A curated diverse molecular database of blood-brain barrier permeability with chemical descriptors. *Scientific Data*. 2021;8(1). doi:10.1038/s41597-021-01069-5
-2. Zdrazil B, Felix E, Hunter F, et al. The ChEMBL Database in 2023: a drug discovery platform spanning multiple bioactivity data types and time periods. *Nucleic Acids Research*. 2023;52(D1):D1180-D1192. doi:10.1093/nar/gkad1004
-3. Rogers D, Hahn M. Extended-Connectivity Fingerprints. *Journal of Chemical Information and Modeling*. 2010;50(5):742-754. doi:10.1021/ci100050t
-4. Bemis GW, Murcko MA. The Properties of Known Drugs. 1. Molecular Frameworks. *Journal of Medicinal Chemistry*. 1996;39(15):2887-2893. doi:10.1021/jm9602928
-5. Ertl P, Schuffenhauer A. Estimation of synthetic accessibility score of drug-like molecules based on molecular complexity and fragment contributions. *Journal of Cheminformatics*. 2009;1(1). doi:10.1186/1758-2946-1-8
-6. Baell JB, Holloway GA. New Substructure Filters for Removal of Pan Assay Interference Compounds (PAINS) from Screening Libraries and for Their Exclusion in Bioassays. *Journal of Medicinal Chemistry*. 2010;53(7):2719-2740. doi:10.1021/jm901137j
-7. Brenk R, Schipani A, James D, et al. Lessons Learnt from Assembling Screening Libraries for Drug Discovery for Neglected Diseases. *ChemMedChem*. 2008;3(3):435-444. doi:10.1002/cmdc.200700139
-8. Hanley JA, McNeil BJ. The meaning and use of the area under a receiver operating characteristic (ROC) curve.. *Radiology*. 1982;143(1):29-36. doi:10.1148/radiology.143.1.7063747
-9. Tiwari S, Mądra-Gackowska K, Gackowski M, et al. Predicting Blood–Brain Barrier Permeability from Experimental Data: An Interpretable and Externally Validated Machine Learning Framework. *Pharmaceutics*. 2026;18(6):670. doi:10.3390/pharmaceutics18060670
-10. Tiwari S, Mądra-Gackowska K, Gackowski M, et al. Evaluating the Incremental Value of Three-Dimensional Conformer Descriptors for Blood–Brain Barrier Permeability Prediction Using the B3DB Benchmark Dataset. *Pharmaceutics*. 2026;18(8):1018. doi:10.3390/pharmaceutics18081018
-11. Prabhakar S, Jayagopal P, Blessy JJ. Rule-based labels versus experimental endpoints: A systematic assessment of generalisation in QSAR models for ADMET prediction using fruit phytochemicals. *Computational Biology and Chemistry*. 2026;125:109356. doi:10.1016/j.compbiolchem.2026.109356
-12. Jia H, Sosso GC. Fast, lightweight BBB permeability predictions for molecular design. *Molecular Systems Design & Engineering*. 2026. doi:10.1039/d6me00041j
-13. Kalliokoski T, Kramer C, Vulpetti A, et al. Comparability of Mixed IC50 Data – A Statistical Analysis. *PLoS ONE*. 2013;8(4):e61007. doi:10.1371/journal.pone.0061007
-14. Landrum GA, Riniker S. Combining IC 50 or K i Values from Different Sources Is a Source of Significant Noise. *Journal of Chemical Information and Modeling*. 2024;64(5):1560-1567. doi:10.1021/acs.jcim.4c00049
-15. Wager TT, Hou X, Verhoest PR, et al. Moving beyond Rules: The Development of a Central Nervous System Multiparameter Optimization (CNS MPO) Approach To Enable Alignment of Druglike Properties. *ACS Chemical Neuroscience*. 2010;1(6):435-449. doi:10.1021/cn100008c
-16. Pajouhesh H, Lenz GR. Medicinal chemical properties of successful central nervous system drugs. *NeuroRX*. 2005;2(4):541-553. doi:10.1602/neurorx.2.4.541
-17. Ballatore C, Huryn DM, Smith AB. Carboxylic Acid (Bio)Isosteres in Drug Design. *ChemMedChem*. 2013;8(3):385-395. doi:10.1002/cmdc.201200585
-18. Pennington LD, Moustakas DT. The Necessary Nitrogen Atom: A Versatile High-Impact Design Element for Multiparameter Optimization. *Journal of Medicinal Chemistry*. 2017;60(9):3552-3579. doi:10.1021/acs.jmedchem.6b01807
-19. Egan MF, Kost J, Tariot PN, et al. Randomized Trial of Verubecestat for Mild-to-Moderate Alzheimer's Disease. *New England Journal of Medicine*. 2018;378(18):1691-1703. doi:10.1056/NEJMoa1706441
-20. Egan MF, Kost J, Voss T, et al. Randomized Trial of Verubecestat for Prodromal Alzheimer's Disease. *New England Journal of Medicine*. 2019;380(15):1408-1420. doi:10.1056/NEJMoa1812840
-21. Pedregosa F, Varoquaux G, Gramfort A, et al. Scikit-learn: machine learning in Python. *J Mach Learn Res*. 2011;12:2825-2830.
-22. RDKit: open-source cheminformatics. https://www.rdkit.org
-23. OECD. *Guidance Document on the Validation of (Q)SAR Models*. OECD Series on Testing and Assessment No. 69. Paris: OECD Publishing; 2007.
-24. Netzeva TI, Worth AP, Aldenberg T, et al. Current Status of Methods for Defining the Applicability Domain of (Quantitative) Structure-Activity Relationships. *Alternatives to Laboratory Animals*. 2005;33(2):155-173. doi:10.1177/026119290503300209
-25. Jaworska J, Nikolova-Jeliazkova N, Aldenberg T. QSAR Applicability Domain Estimation by Projection of the Training Set in Descriptor Space: A Review. *Alternatives to Laboratory Animals*. 2005;33(5):445-459. doi:10.1177/026119290503300508
-26. Tropsha A. Best Practices for QSAR Model Development, Validation, and Exploitation. *Molecular Informatics*. 2010;29(6-7):476-488. doi:10.1002/minf.201000061
-27. Gadaleta D, Mangiatordi GF, Catto M, et al. Applicability Domain for QSAR Models. *International Journal of Quantitative Structure-Property Relationships*. 2016;1(1):45-63. doi:10.4018/ijqspr.2016010102
-28. Sahigara F, Mansouri K, Ballabio D, et al. Comparison of Different Approaches to Define the Applicability Domain of QSAR Models. *Molecules*. 2012;17(5):4791-4810. doi:10.3390/molecules17054791
-29. Sahigara F, Ballabio D, Todeschini R, et al. Defining a novel k-nearest neighbours approach to assess the applicability domain of a QSAR model for reliable predictions. *Journal of Cheminformatics*. 2013;5(1):27. doi:10.1186/1758-2946-5-27
-30. Aniceto N, Freitas AA, Bender A, et al. A novel applicability domain technique for mapping predictive reliability across the chemical space of a QSAR: reliability-density neighbourhood. *Journal of Cheminformatics*. 2016;8(1):69. doi:10.1186/s13321-016-0182-y
-31. Mathea M, Klingspohn W, Baumann K. Chemoinformatic Classification Methods and their Applicability Domain. *Molecular Informatics*. 2016;35(5):160-180. doi:10.1002/minf.201501019
-32. Klingspohn W, Mathea M, ter Laak A, et al. Efficiency of different measures for defining the applicability domain of classification models. *Journal of Cheminformatics*. 2017;9(1):44. doi:10.1186/s13321-017-0230-2
-33. Rakhimbekova A, Madzhidov TI, Nugmanov RI, et al. Comprehensive Analysis of Applicability Domains of QSPR Models for Chemical Reactions. *International Journal of Molecular Sciences*. 2020;21(15):5542. doi:10.3390/ijms21155542
-34. Sheridan RP, Feuston BP, Maiorov VN, et al. Similarity to Molecules in the Training Set Is a Good Discriminator for Prediction Accuracy in QSAR. *Journal of Chemical Information and Computer Sciences*. 2004;44(6):1912-1928. doi:10.1021/ci049782w
-35. Sheridan RP. Three Useful Dimensions for Domain Applicability in QSAR Models Using Random Forest. *Journal of Chemical Information and Modeling*. 2012;52(3):814-823. doi:10.1021/ci300004n
-36. Toplak M, Močnik R, Polajnar M, et al. Assessment of Machine Learning Reliability Methods for Quantifying the Applicability Domain of QSAR Regression Models. *Journal of Chemical Information and Modeling*. 2014;54(2):431-441. doi:10.1021/ci4006595
-37. Norinder U, Carlsson L, Boyer S, et al. Introducing Conformal Prediction in Predictive Modeling. A Transparent and Flexible Alternative to Applicability Domain Determination. *Journal of Chemical Information and Modeling*. 2014;54(6):1596-1603. doi:10.1021/ci5001168
-38. Hanser T, Barber C, Marchaland JF, et al. Applicability domain: towards a more formal definition. *SAR and QSAR in Environmental Research*. 2016;27(11):865-881. doi:10.1080/1062936X.2016.1250229
-39. Mora JR, Marquez EA, Pérez-Pérez N, et al. Rethinking the applicability domain analysis in QSAR models. *Journal of Computer-Aided Molecular Design*. 2024;38(1):9. doi:10.1007/s10822-024-00550-8
-40. Hoaglin DC, Welsch RE. The Hat Matrix in Regression and ANOVA. *The American Statistician*. 1978;32(1):17-22. doi:10.1080/00031305.1978.10479237
-41. Rousseeuw PJ, van Zomeren BC. Unmasking Multivariate Outliers and Leverage Points. *Journal of the American Statistical Association*. 1990;85(411):633-639. doi:10.1080/01621459.1990.10474920
+[1] H. Jia, G.C. Sosso. Fast, lightweight BBB permeability predictions for molecular design. Molecular Systems Design & Engineering (2026). https://doi.org/10.1039/d6me00041j
+[2] M.F. Egan, J. Kost, P.N. Tariot, P.S. Aisen, J.L. Cummings, B. Vellas, C. Sur, Y. Mukai, T. Voss, C. Furtek, E. Mahoney, L. Harper Mozley, R. Vandenberghe, Y. Mo, D. Michelson. Randomized Trial of Verubecestat for Mild-to-Moderate Alzheimer's Disease. New England Journal of Medicine 378 (2018) 1691-1703. https://doi.org/10.1056/NEJMoa1706441
+[3] M.F. Egan, J. Kost, T. Voss, Y. Mukai, P.S. Aisen, J.L. Cummings, P.N. Tariot, B. Vellas, C.H. van Dyck, M. Boada, Y. Zhang, W. Li, C. Furtek, E. Mahoney, L. Harper Mozley, Y. Mo, C. Sur, D. Michelson. Randomized Trial of Verubecestat for Prodromal Alzheimer's Disease. New England Journal of Medicine 380 (2019) 1408-1420. https://doi.org/10.1056/NEJMoa1812840
+[4] F. Meng, Y. Xi, J. Huang, P.W. Ayers. A curated diverse molecular database of blood-brain barrier permeability with chemical descriptors. Scientific Data 8 (2021) 289. https://doi.org/10.1038/s41597-021-01069-5
+[5] OECD. Guidance Document on the Validation of (Quantitative) Structure-Activity Relationship [(Q)SAR] Models. OECD Series on Testing and Assessment No. 69, OECD Publishing, Paris, France, 2007. https://doi.org/10.1787/9789264085442-en
+[6] T.I. Netzeva, A.P. Worth, T. Aldenberg, R. Benigni, M.T. Cronin, P. Gramatica, J.S. Jaworska, S. Kahn, G. Klopman, C.A. Marchant, G. Myatt, N. Nikolova-Jeliazkova, G.Y. Patlewicz, R. Perkins, D.W. Roberts, T.W. Schultz, D.T. Stanton, J.J. van de Sandt, W. Tong, G. Veith, C. Yang. Current Status of Methods for Defining the Applicability Domain of (Quantitative) Structure-Activity Relationships. Alternatives to Laboratory Animals 33 (2005) 155-173. https://doi.org/10.1177/026119290503300209
+[7] J. Jaworska, N. Nikolova-Jeliazkova, T. Aldenberg. QSAR Applicability Domain Estimation by Projection of the Training Set in Descriptor Space: A Review. Alternatives to Laboratory Animals 33 (2005) 445-459. https://doi.org/10.1177/026119290503300508
+[8] A. Tropsha. Best Practices for QSAR Model Development, Validation, and Exploitation. Molecular Informatics 29 (2010) 476-488. https://doi.org/10.1002/minf.201000061
+[9] D. Gadaleta, G.F. Mangiatordi, M. Catto, A. Carotti, O. Nicolotti. Applicability Domain for QSAR Models. International Journal of Quantitative Structure-Property Relationships 1 (2016) 45-63. https://doi.org/10.4018/ijqspr.2016010102
+[10] F. Sahigara, D. Ballabio, R. Todeschini, V. Consonni. Defining a novel k-nearest neighbours approach to assess the applicability domain of a QSAR model for reliable predictions. Journal of Cheminformatics 5 (2013) 27. https://doi.org/10.1186/1758-2946-5-27
+[11] N. Aniceto, A.A. Freitas, A. Bender, T. Ghafourian. A novel applicability domain technique for mapping predictive reliability across the chemical space of a QSAR: reliability-density neighbourhood. Journal of Cheminformatics 8 (2016) 69. https://doi.org/10.1186/s13321-016-0182-y
+[12] M. Mathea, W. Klingspohn, K. Baumann. Chemoinformatic Classification Methods and their Applicability Domain. Molecular Informatics 35 (2016) 160-180. https://doi.org/10.1002/minf.201501019
+[13] W. Klingspohn, M. Mathea, A. ter Laak, N. Heinrich, K. Baumann. Efficiency of different measures for defining the applicability domain of classification models. Journal of Cheminformatics 9 (2017) 44. https://doi.org/10.1186/s13321-017-0230-2
+[14] F. Sahigara, K. Mansouri, D. Ballabio, A. Mauri, V. Consonni, R. Todeschini. Comparison of Different Approaches to Define the Applicability Domain of QSAR Models. Molecules 17 (2012) 4791-4810. https://doi.org/10.3390/molecules17054791
+[15] A. Rakhimbekova, T.I. Madzhidov, R.I. Nugmanov, T.R. Gimadiev, I.I. Baskin, A. Varnek. Comprehensive Analysis of Applicability Domains of QSPR Models for Chemical Reactions. International Journal of Molecular Sciences 21 (2020) 5542. https://doi.org/10.3390/ijms21155542
+[16] M. Toplak, R. Močnik, M. Polajnar, Z. Bosnić, L. Carlsson, C. Hasselgren, J. Demšar, S. Boyer, B. Zupan, J. Stålring. Assessment of Machine Learning Reliability Methods for Quantifying the Applicability Domain of QSAR Regression Models. Journal of Chemical Information and Modeling 54 (2014) 431-441. https://doi.org/10.1021/ci4006595
+[17] U. Norinder, L. Carlsson, S. Boyer, M. Eklund. Introducing Conformal Prediction in Predictive Modeling. A Transparent and Flexible Alternative to Applicability Domain Determination. Journal of Chemical Information and Modeling 54 (2014) 1596-1603. https://doi.org/10.1021/ci5001168
+[18] R.P. Sheridan, B.P. Feuston, V.N. Maiorov, S.K. Kearsley. Similarity to Molecules in the Training Set Is a Good Discriminator for Prediction Accuracy in QSAR. Journal of Chemical Information and Computer Sciences 44 (2004) 1912-1928. https://doi.org/10.1021/ci049782w
+[19] R.P. Sheridan. Three Useful Dimensions for Domain Applicability in QSAR Models Using Random Forest. Journal of Chemical Information and Modeling 52 (2012) 814-823. https://doi.org/10.1021/ci300004n
+[20] T. Hanser, C. Barber, J.F. Marchaland, S. Werner. Applicability domain: towards a more formal definition. SAR and QSAR in Environmental Research 27 (2016) 865-881. https://doi.org/10.1080/1062936X.2016.1250229
+[21] J.R. Mora, E.A. Marquez, N. Pérez-Pérez, E. Contreras-Torres, Y. Perez-Castillo, G. Agüero-Chapin, F. Martinez-Rios, Y. Marrero-Ponce, S.J. Barigye. Rethinking the applicability domain analysis in QSAR models. Journal of Computer-Aided Molecular Design 38 (2024) 9. https://doi.org/10.1007/s10822-024-00550-8
+[22] S. Tiwari, K. Mądra-Gackowska, M. Gackowski, N. Park, Ł. Szeleszczuk. Predicting Blood–Brain Barrier Permeability from Experimental Data: An Interpretable and Externally Validated Machine Learning Framework. Pharmaceutics 18 (2026) 670. https://doi.org/10.3390/pharmaceutics18060670
+[23] S. Tiwari, K. Mądra-Gackowska, M. Gackowski, Ł. Szeleszczuk. Evaluating the Incremental Value of Three-Dimensional Conformer Descriptors for Blood–Brain Barrier Permeability Prediction Using the B3DB Benchmark Dataset. Pharmaceutics 18 (2026) 1018. https://doi.org/10.3390/pharmaceutics18081018
+[24] S. Prabhakar, P. Jayagopal, J.J. Blessy. Rule-based labels versus experimental endpoints: A systematic assessment of generalisation in QSAR models for ADMET prediction using fruit phytochemicals. Computational Biology and Chemistry 125 (2026) 109356. https://doi.org/10.1016/j.compbiolchem.2026.109356
+[25] B. Zdrazil, E. Felix, F. Hunter, E.J. Manners, J. Blackshaw, S. Corbett, M. de Veij, H. Ioannidis, D.M. Lopez, J.F. Mosquera, M.P. Magarinos, N. Bosc, R. Arcila, T. Kizilören, A. Gaulton, A.P. Bento, M.F. Adasme, P. Monecke, G.A. Landrum, A.R. Leach. The ChEMBL Database in 2023: a drug discovery platform spanning multiple bioactivity data types and time periods. Nucleic Acids Research 52 (2023) D1180-D1192. https://doi.org/10.1093/nar/gkad1004
+[26] T. Kalliokoski, C. Kramer, A. Vulpetti, P. Gedeck. Comparability of Mixed IC50 Data – A Statistical Analysis. PLoS ONE 8 (2013) e61007. https://doi.org/10.1371/journal.pone.0061007
+[27] G.A. Landrum, S. Riniker. Combining IC 50 or K i Values from Different Sources Is a Source of Significant Noise. Journal of Chemical Information and Modeling 64 (2024) 1560-1567. https://doi.org/10.1021/acs.jcim.4c00049
+[28] D. Rogers, M. Hahn. Extended-Connectivity Fingerprints. Journal of Chemical Information and Modeling 50 (2010) 742-754. https://doi.org/10.1021/ci100050t
+[29] G.W. Bemis, M.A. Murcko. The Properties of Known Drugs. 1. Molecular Frameworks. Journal of Medicinal Chemistry 39 (1996) 2887-2893. https://doi.org/10.1021/jm9602928
+[30] RDKit: open-source cheminformatics. https://www.rdkit.org
+[31] F. Pedregosa, G. Varoquaux, A. Gramfort, V. Michel, B. Thirion, O. Grisel, M. Blondel, P. Prettenhofer, R. Weiss, V. Dubourg, J. Vanderplas, A. Passos, D. Cournapeau, M. Brucher, M. Perrot, E. Duchesnay. Scikit-learn: machine learning in Python. Journal of Machine Learning Research 12 (2011) 2825-2830.
+[32] J.A. Hanley, B.J. McNeil. The meaning and use of the area under a receiver operating characteristic (ROC) curve. Radiology 143 (1982) 29-36. https://doi.org/10.1148/radiology.143.1.7063747
+[33] D.C. Hoaglin, R.E. Welsch. The Hat Matrix in Regression and ANOVA. The American Statistician 32 (1978) 17-22. https://doi.org/10.1080/00031305.1978.10479237
+[34] P.J. Rousseeuw, B.C. van Zomeren. Unmasking Multivariate Outliers and Leverage Points. Journal of the American Statistical Association 85 (1990) 633-639. https://doi.org/10.1080/01621459.1990.10474920
+[35] H. Pajouhesh, G.R. Lenz. Medicinal chemical properties of successful central nervous system drugs. NeuroRX 2 (2005) 541-553. https://doi.org/10.1602/neurorx.2.4.541
+[36] T.T. Wager, X. Hou, P.R. Verhoest, A. Villalobos. Moving beyond Rules: The Development of a Central Nervous System Multiparameter Optimization (CNS MPO) Approach To Enable Alignment of Druglike Properties. ACS Chemical Neuroscience 1 (2010) 435-449. https://doi.org/10.1021/cn100008c
+[37] J.B. Baell, G.A. Holloway. New Substructure Filters for Removal of Pan Assay Interference Compounds (PAINS) from Screening Libraries and for Their Exclusion in Bioassays. Journal of Medicinal Chemistry 53 (2010) 2719-2740. https://doi.org/10.1021/jm901137j
+[38] P. Ertl, A. Schuffenhauer. Estimation of synthetic accessibility score of drug-like molecules based on molecular complexity and fragment contributions. Journal of Cheminformatics 1 (2009) 8. https://doi.org/10.1186/1758-2946-1-8
+[39] L.D. Pennington, D.T. Moustakas. The Necessary Nitrogen Atom: A Versatile High-Impact Design Element for Multiparameter Optimization. Journal of Medicinal Chemistry 60 (2017) 3552-3579. https://doi.org/10.1021/acs.jmedchem.6b01807
+[40] C. Ballatore, D.M. Huryn, A.B. Smith. Carboxylic Acid (Bio)Isosteres in Drug Design. ChemMedChem 8 (2013) 385-395. https://doi.org/10.1002/cmdc.201200585
+[41] R. Brenk, A. Schipani, D. James, A. Krasowski, I.H. Gilbert, J. Frearson, P.G. Wyatt. Lessons Learnt from Assembling Screening Libraries for Drug Discovery for Neglected Diseases. ChemMedChem 3 (2007) 435-444. https://doi.org/10.1002/cmdc.200700139

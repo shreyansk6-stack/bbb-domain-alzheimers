@@ -397,7 +397,7 @@ is unaffected.
 
 ### S2.1 Decision log
 
-32 dated entries record every judgement call made during the study, including those that went against us. The full log is `docs/decisions.md`, supplied as research data; the index follows.
+33 dated entries record every judgement call made during the study, including those that went against us. The full log is `docs/decisions.md`, supplied as research data; the index follows.
 
 | date | decision |
 | --- | --- |
@@ -433,6 +433,7 @@ is unaffected.
 | 2026-12-16 | Reframed, with no analysis reopened |
 | 2026-12-17 | The venue, chosen on the publishers' own guidelines |
 | 2026-12-19 | Desk rejected a second time, on scope; the log reopens |
+| 2026-12-19 | Reformatting for the last venue, and what the template revealed |
 
 ---
 

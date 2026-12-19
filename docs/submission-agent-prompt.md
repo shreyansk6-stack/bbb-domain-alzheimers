@@ -1,199 +1,141 @@
-# Submission agent prompt
+# Prompt for the computer-use agent — ADMET and DMPK
 
-> For driving a computer-use agent through the submission. Rewritten 2026-12-19 for
-> *Molecular Informatics*, after the *Journal of Computer-Aided Molecular Design* desk
-> rejected the paper on scope. **Sign in to Editorial Manager first**: the agent
-> cannot log in for you, and must never be given a password.
->
-> The prompt stops the agent before the final submit button and before anything
-> involving money. Delete rule 4 only if you want it to go all the way unsupervised.
->
-> If the venue changes, this file changes with `docs/cover-letter.md` and
-> `docs/submission-checklist.md`. See decision-log entry 32 for why this venue and for
-> the stopping rule.
+Paste everything between the rules into Claude on the desktop, with screen control
+enabled. It was rewritten on 2026-12-19 for *ADMET and DMPK* and its OJS system;
+earlier versions targeted Snapp and Editorial Manager and do not apply.
 
 ---
 
-## The prompt
+You are going to submit a manuscript to the journal *ADMET and DMPK* through its
+online submission system. Everything you need is already built and sitting on disk.
+Work carefully and stop rather than guess.
 
-```
-I need you to submit a manuscript for me using computer use. Work on screen, in the
-browser. I am already logged in.
+## The files
 
-VENUE
-Molecular Informatics (Wiley). The submission system is Editorial Manager at
-https://www.editorialmanager.com/minf, which is the address in the journal's author
-guidelines. If it does not resolve, reach the submission link from the journal's page
-on Wiley Online Library rather than guessing a URL.
+They are in `/Users/shreyankancharla/Documents/bbb-domain-alzheimers/docs/submission/`:
 
-ARTICLE TYPE
-Full Paper. Not a Communication, Review, Minireview, Methods Corner or Application
-Note.
+| # | File | What it is |
+|---|---|---|
+| 1 | `manuscript.docx` | the manuscript, figures embedded |
+| 2 | `cover-letter.docx` | cover letter to the editor |
+| 3 | `Suggested_referees.docx` | three referees with e-mail addresses |
+| 4 | `graphical_abstract.png` | the graphical abstract |
+| 5 | `Supplementary_material.pdf` | supplementary material S1 to S6 |
+| 6 | `design_proposals.csv` | research data, the 793 designs |
+| 7 | `decision_log.pdf` | research data, the full decision log |
 
-FILES, all in /Users/shreyankancharla/Documents/bbb-domain-alzheimers/docs/submission/
-  1. manuscript.docx              -> Main Document. This journal wants one Word file
-     with tables and graphics embedded in the text. Do NOT upload the figures
-     separately at this stage and do not choose the file designation "Image" for it.
-  2. Supporting_Information.pdf   -> Supporting Information
-     caption: Supporting Information S1 to S6.
-  3. design_proposals.csv         -> Supporting Information
-     caption: Supporting data file. All 793 design products, machine-readable.
-  4. decision_log.pdf             -> Supporting Information
-     caption: Supporting data file. Decision log, 32 dated entries.
-  5. toc_graphic.png              -> Table of Contents graphic / TOC image. Colour,
-     4.96 cm wide, inside the journal's 5 cm cap.
-  6. cover-letter.docx            -> Cover letter. If the system wants it pasted as
-     text instead, open the file and paste its full contents.
+## Facts about the paper
 
-TITLE (copy exactly, including the en dash in "blood-brain")
-Applicability domain of blood–brain barrier predictors in Alzheimer's target
-chemical space: a methods audit and domain-constrained design
+Read these from `docs/manuscript-submission.md` if you need them in full; the
+short form is here.
 
-AUTHOR
-Sole author, add no co-author.
-  Shreyan Kancharla
-  Davidson College, Davidson, North Carolina, USA
-  shkancharla@davidson.edu
-  ORCID: 0009-0009-8654-110X
-  Corresponding author: yes
+- **Title:** Applicability domain of blood-brain barrier predictors in Alzheimer's
+  target chemical space: a methods audit and domain-constrained design
+- **Running title:** Applicability domain of BBB predictors
+- **Article type:** Original scientific paper
+- **Author, sole:** Shreyan Kancharla, Davidson College, Davidson, North Carolina,
+  USA. Corresponding author. E-mail `shkancharla@davidson.edu`.
+- **Abstract:** copy the whole abstract from the manuscript, one paragraph, keeping
+  the four inline sub-headings. Do not retype it; copy and paste.
+- **Keywords:** Cheminformatics; Confounding; Model validation; Pre-registration;
+  QSAR; Virtual screening
+- **Funding:** none.
+- **Conflict of interest:** none.
+- **Preprint:** none is live. A Research Square "In Review" preprint was opted into
+  at the previous submission but never posted, because that journal desk-rejected
+  before the checks that trigger posting. If a form asks, the answer is no.
 
-ABSTRACT
-Open manuscript.docx and copy the abstract verbatim. Do not rewrite, shorten or
-re-wrap it. It is 996 characters, inside the journal's 600 to 1000 rule.
+## Step 1 — the account
 
-KEYWORDS, five, in this order, which is alphabetical and is what the journal asks for
-  Applicability domain
-  Blood–brain barrier
-  Cheminformatics
-  Pre-registration
-  Virtual screening
-If the system offers a keyword catalogue, pick the catalogue's own wording for at
-least two of these, preferring Cheminformatics and Virtual screening, and keep the
-list alphabetical.
+There is no account yet.
 
-DECLARATIONS to type into the submission interface, even though they are also in the
-file.
+1. Open https://pub.iapchem.org/ojs/index.php/admet/user/register
+2. Register with the name Shreyan Kancharla, affiliation Davidson College, country
+   United States, and e-mail `shkancharla@davidson.edu`.
+3. If it asks for a password, **stop and ask the person to type it**. Never type a
+   password yourself.
+4. Confirm the address from the e-mail the system sends, then log in.
 
-Competing interests:
-The author declares no competing interests.
+If the site does not load at all, say so and stop; do not try mirrors or caches.
 
-Funding:
-This research received no specific grant from any funding agency in the public,
-commercial or not-for-profit sectors. No compound reported here was synthesised or
-assayed; all costs were computational.
+## Step 2 — the submission, which this journal runs in eight steps
 
-Author contributions:
-S.K. is the sole author. S.K. conceived the study, wrote the pre-registration,
-implemented the analysis, produced the figures, drafted the manuscript, and read and
-approved the final version, and accepts accountability for all aspects of the work.
+Its own published procedure, which the form follows:
 
-The assessment of the transformation catalogue, the curation criteria and the property
-window was made by the author from the published literature rather than by a
-practising medicinal chemist, and is documented in full in the project repository
-(docs/catalogue-review.md). It is reported as a limitation in Section 4.4.
+1. Log in.
+2. Start a new submission.
+3. Tick the compliance statements. They are true: the manuscript conforms to the
+   guidelines, it is original, it is not under consideration elsewhere, and it is
+   not preprinted. **Read each one anyway before ticking it.** If any statement says
+   something that is not true of this paper, stop and ask.
+4. Upload the **main manuscript as a single file**: `manuscript.docx`.
+5. Enter the metadata: authors, title, abstract, keywords.
+6. Upload the rest as supplementary files, in the order listed in the table above.
+7. On the supplementary metadata page, set each file's type. For the cover letter
+   and the referees file the journal says to select **"Other"** and then name the
+   file in the field that follows. Use these names: "Cover letter", "Suggested
+   referees", "Graphical abstract", "Supplementary material", "Research data".
+8. Confirm the submission.
 
-Ethics approval:
-Not applicable. This study analysed only publicly available chemical and bioactivity
-data. No human participants, human data, or animals were involved.
+## Hard rules
 
-Data availability:
-All code, the full pre-registration with amendments, the dated decision log, the
-systematic literature search record and every result file are at
-https://github.com/shreyansk6-stack/bbb-domain-alzheimers, registered against commit
-134ab60.
+- **Never accept a charge.** This journal has no APC, but it can levy a 1,500 EUR
+  administrative fee for a non-compliant submission and 250 EUR for copyediting. If
+  any screen asks for payment, a card, or agreement to a fee, **stop and ask the
+  person**. Do not click through it.
+- **Never type a password or any payment detail.**
+- **Never invent a value.** If a required field has no answer in these notes or in
+  the manuscript, stop and ask.
+- **Stop before the final submit** and show the person the review page. Do not press
+  the last button until they say to.
+- **Never resolve a disagreement by changing the paper.** See the next section.
 
-The data/ directory is not redistributed: ChEMBL is CC BY-SA 3.0 and share-alike would
-propagate to the repository. docs/data-manifest.sha256 pins the exact registered
-snapshot. B3DB is CC0 and available from the authors' repository.
+## If the form and these notes disagree
 
-Registration: OSF Registries, 2026-11-19, https://doi.org/10.17605/OSF.IO/UQR62.
-Foreknowledge declared as "authors have observed the data, but have not performed the
-proposed analyses". Amendments A1 (2026-11-19) and A2 (2026-11-21) are in
-docs/preregistration.md; A2 is post hoc and labelled wherever reported.
+This has a settled order of precedence. Follow it rather than improvising.
 
-PRIOR POSTING
-If asked whether the work has been posted or published before: it is posted as a
-preprint on Research Square under CC BY, deposited through Springer Nature's In Review
-service at a previous submission. It is NOT published and NOT under consideration
-anywhere. The cover letter already states this. Answer honestly and do not omit it.
+1. **What the journal requires** comes from the publisher's own current pages and
+   the form in front of you. These override everything below. The form is live; these
+   notes were written on 2026-12-19 and the site may have changed since.
+2. **What to do** comes from
+   `docs/submission-checklist.md`. It holds the upload order, the file types, and the
+   open judgement calls.
+3. **Facts about the paper** come from `docs/manuscript-submission.md`. That file is
+   the manuscript as submitted. Where these notes and that file differ about a number,
+   a title or a statement, **the manuscript wins**.
 
-SUGGESTED REVIEWERS
-None. Leave the field empty. If it is mandatory, stop and ask me rather than
-inventing names.
+And the rule that matters most: **the paper is not edited to fit the form.** If the
+form demands something the manuscript does not contain, or contradicts it, stop and
+report it. Do not retype the abstract to fit a character limit, do not drop a keyword
+to fit a count, do not reword a declaration. Those are decisions for the author, and
+each of them is machine-asserted in the repository, so a quiet change here would
+break a check there.
 
-HARD RULES
-1. This is a hybrid journal and the subscription route is free. Do NOT accept any
-   article publication charge, licence fee or open access agreement, whatever discount
-   or waiver is offered. Wiley usually asks after acceptance; if it asks now and will
-   not let you proceed without a paid option, stop and ask me.
-2. Do not type a password, payment detail or card number. If a login or payment screen
-   appears, stop and ask me.
-3. Do not invent any value. If a required field is not covered above, stop and ask.
-4. STOP before clicking the final submit or approve button. This system builds a PDF
-   proof and requires the author to view and approve it: show me that proof, tell me
-   every field you entered and every file you uploaded, and wait for me to say go.
+Two known places this may bite:
 
-AS YOU WORK
-Tell me which screen you are on and what you are entering. If anything is ambiguous,
-ask instead of guessing.
+- **The abstract field may have a character limit** rather than a word limit. The
+  abstract is 247 words. If it will not fit, stop and ask; do not trim it.
+- **The upload may refuse `.docx`.** The guidelines say "a single Word .doc or .rtf
+  file", which predates `.docx`. If the form rejects the extension, stop and say so.
+  Do not convert the file: converting would strip the Calibri, A4 and 1.5 spacing the
+  journal's template requires, trading one compliance failure for a worse one.
 
-IF THE FORM DOES NOT MATCH THESE INSTRUCTIONS
+## When it is done
 
-Check in this order, and tell me what you found:
-
-1. Facts about the paper (title, abstract, keywords, declarations, author details):
-   /Users/shreyankancharla/Documents/bbb-domain-alzheimers/docs/manuscript-submission.md
-   This file wins over anything I wrote above. It is the verified source the .docx was
-   built from.
-
-2. What to do and why (upload order, captions, publishing track, reviewers):
-   /Users/shreyankancharla/Documents/bbb-domain-alzheimers/docs/submission-checklist.md
-   Background and reasoning: docs/decisions.md (entry dated 2026-12-19) and
-   docs/submission-record.md
-
-3. The journal's own requirements: the current author guidelines on Wiley Online
-   Library. Those read for this package date from 2022 and may have changed. They
-   override both my instructions and the repository.
-
-NEVER resolve a discrepancy by rewriting the paper. Do not shorten the abstract, drop
-a declaration, change the title, or reword anything to fit a field. If the content
-would have to change, stop and ask me.
-
-Likely snags, and what to do:
-
-- Abstract field wants a word count rather than characters, or wants a structured
-  abstract. Ours is unstructured and 996 characters, which is what this journal asks
-  for. If it will not fit, stop and ask.
-- Keyword catalogue will not accept one of the five. Substitute the catalogue's
-  nearest wording, keep the list alphabetical and at five or fewer, and tell me what
-  you changed.
-- It asks for a "short text justifying why the manuscript should appear in Molecular
-  Informatics". That is the cover letter. Paste the cover letter, or its first three
-  paragraphs if the field is short.
-- It asks for a graphical abstract as well as a TOC graphic. Use toc_graphic.png for
-  both and tell me.
-- Supporting Information must be a single file. Upload Supporting_Information.pdf as
-  the Supporting Information and the other two as additional or data files under
-  whatever label exists. Do not merge the CSV into a PDF: it has to stay
-  machine-readable.
-- Funding asks for a dropdown or grant number. There is no funding and no grant
-  number. Choose the option meaning no funding was received. Do not leave it blank and
-  do not enter a placeholder.
-- A field asks for something not covered anywhere: stop and ask. Do not guess.
-```
+Report back with: the submission ID, the tracking URL, the exact list of files as the
+system shows them with their assigned types, every declaration as entered, and
+anything the form asked that these notes did not cover. That report goes into
+`docs/submission-record.md`.
 
 ---
 
-## Precedence, in one line
+## Note on what this prompt deliberately does not do
 
-Facts about the paper come from `docs/manuscript-submission.md`; what to do comes from
-`docs/submission-checklist.md`; what the journal requires comes from the publisher's
-own current pages, which override both. The agent never resolves a discrepancy by
-changing the paper.
+It does not give the agent the author's ORCID, because it is not linked to any
+publisher account and the journal does not require it. It does not give it any
+password. It does not let it accept a charge, and it does not let it press the final
+submit button on its own.
 
-## After submission
-
-Record it in `docs/submission-record.md`: date, manuscript number, the files actually
-uploaded, and anything the form forced that differs from the above. Then freeze
-`docs/decisions.md` at the count the manuscript and SI state, and keep post-submission
-events in the submission record until a decision comes back.
+The referees' e-mail addresses are inside `Suggested_referees.docx` already, so the
+agent never has to type them and they never appear in this prompt, which is committed
+to a public repository.

@@ -1670,3 +1670,61 @@ venue is worth.
 
 **No analysis was reopened.** `scripts/confirmatory.py` is still hash-gated and closed,
 `docs/preregistration.md` is still frozen, and every recorded number is unchanged.
+
+## 2026-12-19 — Reformatting for the last venue, and what the template revealed
+
+Entry 32 set the stopping rule and named *ADMET and DMPK*. This entry records
+carrying it out, and three things found along the way that the guidelines page alone
+would not have shown.
+
+**The guidelines page is not the whole specification.** The journal's mandatory Word
+template, read as text, expects a structured abstract of **one paragraph** with the
+four parts as inline labels. The guidelines page implies four separate headings,
+which is how the abstract had been written. A paper the journal published in
+November 2026 settles it in favour of the template: one paragraph, labels inline, in
+the form *Background and purpose:*. The abstract was rewritten accordingly and the
+gate now asserts the single paragraph as well as the four labels.
+
+**Referees go in a separate file, not the cover letter.** The submission procedure
+requires three potential referees "supplied in separate file", uploaded at step 6
+with the type set to "Other" at step 7. The three had been written into the cover
+letter. They were moved to `docs/suggested-referees.md`, which builds to
+`Suggested_referees.docx`, and the letter now points at it. Their affiliations and
+e-mail addresses were taken from the corresponding-author line of a paper each
+published in 2024 or later. The addresses live in a gitignored file and are
+substituted into the built letters at build time, because this repository is public
+and the addresses are third parties'.
+
+**The template could not be used directly, so its specification was rebuilt.** The
+template ships as a legacy `.doc`. macOS `textutil` converts it only by discarding
+every style definition and resetting the page to US Letter in Times, and no
+LibreOffice is installed here. `scripts/make_reference_docx.py` therefore builds a
+pandoc reference document carrying the four things the journal states in words, A4,
+2.0 cm margins, 11 pt Calibri and 1.5 line spacing, and asserts all four in the file
+it has written. The built manuscript was checked and carries all four. This matches
+the template's specification rather than being the template, which is a real
+difference and is recorded as such in `docs/submission-checklist.md`.
+
+**The references were restyled, and the renumbering is a consequence.** The journal
+wants `[n] A.B. Surname, C.D. Surname. Title. Full Journal Title Vol (Year)
+first-last. https://doi.org/...` with every author named, so the list was rebuilt
+from Crossref rather than edited: `scripts/fetch_refs.py` fetched all 38 DOIs,
+checking in each case that the Crossref title appears in the line the manuscript
+already carried, which is what would catch a wrong DOI. Two things needed a
+judgement. One reference has no page range in Crossref because it is an advance
+article, and is emitted without one. Another is dated 2027 by Crossref, its future
+issue year; citing a year later than the submission date would be wrong on its face,
+so the earliest date Crossref records is used, giving 2026.
+
+Converting the 52 in-text citations from author-year to brackets forced the list to
+be renumbered in order of first appearance, which is the order the journal specifies.
+Every citation is listed explicitly in `scripts/restyle_references.py` with the
+number of times it must occur, and a count that does not match aborts the run, so a
+citation cannot be silently missed or doubled. The gate now also asserts that the
+numbering is contiguous and that references first appear in numerical order.
+
+One judgement call stays open and is flagged rather than resolved: the guidelines ask
+for "a single Word .doc or .rtf file" and we upload `.docx`. The guidelines page
+predates that format and the modern form accepts it. If the form refuses it, the
+instruction is to stop rather than convert, because converting would strip the
+formatting the template requires.

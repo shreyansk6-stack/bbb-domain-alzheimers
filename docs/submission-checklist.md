@@ -1,124 +1,127 @@
-# Submission checklist
+# Submission checklist — ADMET and DMPK
 
-> **Ready for *Molecular Informatics*** (Wiley, hybrid, **Full Paper**), reformatted
-> 2026-12-19. Not yet submitted. Submit at <https://www.editorialmanager.com/minf>,
-> verified against the journal's author guidelines; if that address has moved, reach
-> it from the journal's Wiley page rather than from memory.
->
-> **Desk rejected twice, both on fit, never on substance**: *Journal of
-> Cheminformatics* 2026-12-16 (contextualisation and breadth), *Journal of
-> Computer-Aided Molecular Design* 2026-12-19 (scope, two days after submission). The
-> second letter named molecular informatics as the right home. See
-> `docs/submission-record.md` for both and decision-log entry 32 for the reasoning.
->
-> **Stopping rule:** if this venue also declines to review, the paper goes to
-> *ADMET & DMPK* immediately and the search ends there.
+**State as of 2026-12-19: ready to submit. Not yet submitted.**
 
-Run `./env/bin/python -I scripts/check_consistency.py` before submitting. It verifies
-every headline number in the manuscript, SI and cover letter against the recorded
-result files, fails on leftover placeholders, and asserts this journal's desk-check
-rules: abstract 600 to 1000 characters, at most five keywords in alphabetical order,
-and no surviving reference to an Additional file or an Online Resource.
+Third venue. Desk rejected twice before, both times on fit and never on substance:
+*Journal of Cheminformatics* on 2026-12-16 (contextualisation and breadth) and the
+*Journal of Computer-Aided Molecular Design* on 2026-12-19 (scope). The second
+editor's letter named cheminformatics or molecular informatics as the right home.
+**Decision-log entry 32 sets the stopping rule: this is the last venue. The search
+ends here.**
 
----
+## The journal
 
-## The upload set
+| | |
+|---|---|
+| Title | *ADMET and DMPK* (IAPC Publishing) |
+| Article type | Original scientific paper |
+| Model | Diamond open access. **No APC.** CC BY. DOAJ-listed, APC flag false |
+| Submission system | OJS, https://pub.iapchem.org/ojs/index.php/admet/ |
+| Review | roughly four weeks to first decision |
+| CiteScore | 7.5, 91st percentile |
 
-Built by `./env/bin/python -I scripts/build_docx.py` into `docs/submission/`. Nothing
-there is hand-edited; the Markdown is the source.
+## Why the formatting rules are asserted rather than trusted
 
-| | File | Is | From |
-| --- | --- | --- | --- |
-| OK | `manuscript.docx` | Main Document: manuscript with tables and graphics embedded in the text, as this journal requires | `docs/manuscript-submission.md` |
-| OK | `Supporting_Information.pdf` | Supporting Information S1 to S6 | `docs/supplementary.md` |
-| OK | `design_proposals.csv` | Supporting data file, all 793 structures | `results/design_proposals.csv` |
-| OK | `decision_log.pdf` | Supporting data file, decision log, 32 entries | `docs/decisions.md` |
-| OK | `toc_graphic.png` | Table of Contents graphic, 4.96 cm wide against the 5 cm cap | `scripts/make_toc_graphic.py` |
-| OK | `cover-letter.docx` | cover letter, internal notes stripped | `docs/cover-letter.md` |
+The journal states that an **administrative fee of 1,500 EUR plus VAT may be applied
+to a submission that does not comply with its author guidelines**, and a further
+**250 EUR for copyediting** where the English is judged poor. That is the reason
+every stated rule below is a machine assertion in `scripts/check_consistency.py`
+rather than something checked by eye. A venue change means changing that one block
+and nothing else.
 
-Figures are embedded in the Main Document, which is what this journal asks for at
-initial submission. Separate 300 dpi files, if requested at revision:
-`results/fig1_chemical_space.png`, `results/fig2_forest.png`,
-`results/fig3_domain_definitions.png`, `results/design_proposals.png`.
+Current state: **131/131 assertions pass.**
 
-## Ready
+## What the journal requires, and where each is satisfied
 
-| | Item | Where |
-| --- | --- | --- |
-| OK | Abstract, 996 characters, inside the 600 to 1000 rule | manuscript |
-| OK | Five keywords, alphabetical, at the journal's maximum | manuscript |
-| OK | Table of Contents graphic, colour, inside the 5 cm cap | `results/toc_graphic.png` |
-| OK | Declarations before the reference list, competing interests included | manuscript |
-| OK | References, all DOIs Crossref-verified; every one cited in text, gated | manuscript |
-| OK | Corresponding author and ORCID `0009-0009-8654-110X`, verified | manuscript, cover letter |
-| OK | Preprint disclosed in the cover letter | cover letter |
-| OK | Pre-registration public | [10.17605/OSF.IO/UQR62](https://doi.org/10.17605/OSF.IO/UQR62) |
-| OK | Suggested reviewers: deliberately none, stated in the letter | cover letter |
+| Requirement | Where | Asserted |
+|---|---|---|
+| Structured abstract, one paragraph, max 250 words | `docs/manuscript.md` §Abstract, 247 words | yes |
+| The four sub-headings, inline, as *Background and purpose:*, *Experimental approach:*, *Key results:*, *Conclusion:* | same | yes |
+| Max 6 keywords, semicolon-separated, **none using a word from the title** | `**Keywords:**` line, six | yes |
+| Running title, max 5 words | `**Running title:**` line | yes |
+| References as `[n] A.B. Surname, C.D. Surname. Title. Full Journal Title Vol (Year) first-last. https://doi.org/...` | `## References`, 41 entries | yes |
+| References numbered by order of first appearance | enforced by `scripts/restyle_references.py`, re-checked by the gate | yes |
+| In-text citations bracketed, before the punctuation | 52 converted from author-year | yes |
+| Word template: A4, 2.0 cm margins, 11 pt Calibri, 1.5 line spacing | `docs/admet_reference.docx`, used as pandoc's reference document | yes, in `make_reference_docx.py` |
+| Graphical abstract, separate file, max 5 cm wide | `results/toc_graphic.png`, 4.96 cm | yes, in `make_toc_graphic.py` |
+| Cover letter explaining the outcome and its importance | `docs/cover-letter.md` | partly |
+| **At least three referees in a separate file**, at least two from another country | `docs/suggested-referees.md`; Sweden, Italy, USA | no, read and satisfied by hand |
+| Explicit conflict-of-interest paragraph | §Statements and Declarations | yes |
 
-**Not restyled, deliberately.** Wiley lists this journal as free format at initial
-submission, so in-text citations stay author and year and the reference list stays
-numbered. Conversion to the journal's superscript square-bracket style with CASSI
-journal abbreviations waits for revision.
+## The template
 
-**The paper is single-author as of 2026-11-25.** The prospective second author made no
-contribution and asked not to be included, and was removed from the OSF contributor
-list. The §4.4 limitation on medicinal-chemistry review stands and is the only honest
-reading: the catalogue assessment is literature-grounded reasoning by the author, not
-bench judgement.
+Using the journal's Word template is mandatory. The original is kept at
+`docs/ADMET_template.doc`.
 
-## Venue: the ranked list as it now stands
+It ships as a legacy `.doc`, and macOS `textutil` converts that only by discarding
+every style definition and resetting the page to US Letter in Times, so the converted
+file is useless as pandoc's reference document. No LibreOffice is installed on this
+machine. `scripts/make_reference_docx.py` therefore builds the reference document
+from pandoc's own default, patched to the four things the journal states in words,
+and verifies all four in the written file afterwards. The built `manuscript.docx`
+was checked and carries A4, 2.0 cm margins, Calibri, 11 pt and 1.5 line spacing.
 
-Read against the publishers' own pages, not third-party indexes. Struck entries are
-closed.
+This matches the template's specification rather than being the template file itself.
+Reading the template's own text confirmed the section order it expects, which is how
+the single-paragraph abstract and the inline sub-headings were caught: the guidelines
+page alone implies four separate headings, and a paper published in the journal in
+November 2026 confirms the inline form.
 
-| | Venue | Model | Status |
-| --- | --- | --- | --- |
-| 1 | ***Molecular Informatics*** | Wiley, hybrid | **Current target.** Published Mathea, Klingspohn and Baumann 2016, the taxonomy this paper is organised around; Baumann edits it. Named by the JCAMD letter. **Its clause to pre-empt:** manuscripts describing the mere application of existing computational methods to a data set will not be accepted. The cover letter answers this in its opening paragraph. |
-| 2 | *ADMET & DMPK* | fully OA, **no charge at all** | The floor, and the stopping point. Indexed, DOAJ-listed, CC BY, review reported at about four weeks, permeability prediction is its subject. |
-| ~~x~~ | ~~*Journal of Cheminformatics*~~ | BMC | Desk rejected 2026-12-16. |
-| ~~x~~ | ~~*Journal of Computer-Aided Molecular Design*~~ | Springer Nature | Desk rejected 2026-12-19. |
-| ~~x~~ | ~~*Journal of Chemical Information and Modeling*~~ | ACS | Dropped. It states it will not consider straightforward applications without adequate experimental validation, which is the clause that has now ended two submissions, and ACS preprint policy is journal-dependent while a Research Square preprint is live. |
+## Files to upload, in order
 
-If the venue changes, three things need editing and nothing else: the title line and
-opening two paragraphs of `docs/cover-letter.md`, the desk-check rules in
-`scripts/check_consistency.py`, and the draft banner in `docs/manuscript.md`.
-Reinstate `docs/apc-waiver-request.md` only for a fully open-access venue; it is
-superseded, not deleted.
+All built into `docs/submission/` by `scripts/build_docx.py`.
 
-## Do at submission, in this order
+| # | File | What it is | OJS file type |
+|---|---|---|---|
+| 1 | `manuscript.docx` | the manuscript, figures embedded | main manuscript |
+| 2 | `cover-letter.docx` | cover letter to the editor | Other → "Cover letter" |
+| 3 | `Suggested_referees.docx` | the three referees with addresses | Other → "Suggested referees" |
+| 4 | `graphical_abstract.png` | 4.96 × 4.13 cm at 600 dpi | Other → "Graphical abstract" |
+| 5 | `Supplementary_material.pdf` | S1 to S6, 18 pages | Other → "Supplementary material" |
+| 6 | `design_proposals.csv` | the 793 domain-constrained designs | Other → "Research data" |
+| 7 | `decision_log.pdf` | all 33 dated decisions | Other → "Research data" |
 
-1. Run **`./env/bin/python -I scripts/build_docx.py`**. It runs the consistency check
-   first and writes nothing if that fails, and refuses to write a PDF in which any
-   character was dropped.
-2. Upload `manuscript.docx` as the **Main Document**. Do not upload graphics
-   separately at this stage: they belong inside the Word file.
-3. Upload the three Supporting Information files and the Table of Contents graphic.
-4. Article type: **Full Paper**.
-5. Enter the ORCID `0009-0009-8654-110X`. Single author, add no co-author.
-6. Paste or attach the cover letter. It carries the short justification of why the
-   manuscript should appear in this journal, which the guidelines ask for.
-7. **Disclose the Research Square preprint** if the form asks about prior posting. It
-   is already stated in the cover letter.
-8. **Hybrid: take the subscription route.** Do not accept any article publication
-   charge. Wiley usually asks after acceptance, not at submission.
-9. `docs/manuscript.md` is the working draft and carries a DRAFT banner. Never upload
-   it.
+**One open judgement call.** The guidelines say the manuscript should be uploaded as
+"a single Word .doc or .rtf file". We upload `.docx`, which is the current Word
+format and what the modern OJS form accepts; the guidelines page predates it. The
+risk is not zero given the non-compliance fee. If the form rejects `.docx` by
+extension, stop and say so rather than converting: `textutil` would strip the
+formatting the template requires, which would trade one compliance failure for a
+worse one.
 
-If a computer-use agent is doing the clicking, `docs/submission-agent-prompt.md` holds
-the prompt, the exact field values and the rule for resolving any mismatch between the
-form and this checklist.
+## Order of operations at submission
 
-## Notes
+1. Register or log in at https://pub.iapchem.org/ojs/index.php/admet/ (see below).
+2. `./env/bin/python -I scripts/check_consistency.py` — must be 131/131.
+3. `./env/bin/python -I scripts/make_reference_docx.py`
+4. `./env/bin/python -I scripts/finalize_submission.py`
+5. `./env/bin/python -I scripts/build_docx.py` — must end "the built letters carry
+   all three referee e-mail addresses".
+6. Submit, following `docs/submission-agent-prompt.md`.
+7. Record the result in `docs/submission-record.md`, then the log freezes again.
 
-- **In-text citations are author–year; the reference list is numbered.** Springer
-  Nature accepts format-free initial submission, so this can be reconciled at
-  revision rather than now.
-- **§3.9 is a summary**; the full design component is in SI S1. If a reviewer asks
-  for it in the main text, the material is written and can be moved back.
-- **The §4.4 limitation on medicinal-chemistry review is permanent.** No chemist
-  reviewed the catalogue; `docs/catalogue-review.md` is literature-grounded
-  reasoning by the author. Do not soften it.
-- Two working copies exist: `~/Documents/bbb-domain-alzheimers` (original, was
-  TCC-blocked) and `~/Desktop/bbb-domain-alzheimers` (clone, current). Everything
-  is pushed to GitHub; `git pull` in the original once file access is restored,
-  then delete whichever copy you do not want.
+## Signing in
+
+There is no account yet; the first step is registration, not sign-in.
+
+1. Go to https://pub.iapchem.org/ojs/index.php/admet/user/register
+2. Register with the Davidson address, `shkancharla@davidson.edu`, and tick
+   "Yes, I would like to be contacted with requests to review submissions to this
+   journal" only if that is wanted; it is not required to submit.
+3. Confirm the address from the e-mail OJS sends, then log in at
+   https://pub.iapchem.org/ojs/index.php/admet/login
+4. "Make a Submission" is then on the journal's front page and under Submissions.
+
+If `pub.iapchem.org` fails to resolve, that is a known DNS problem with this host
+from this machine, not an outage: it resolves to 178.218.165.135 and `curl --resolve`
+reaches it. A browser normally resolves it without trouble.
+
+## What is deliberately not in the upload set
+
+- `docs/manuscript.md` — the working draft, carries the DRAFT banner. Never uploaded.
+- `docs/apc-waiver-request.md` — superseded. This venue charges no APC, so there is
+  nothing to waive. Reinstate only for a fully open-access venue that charges.
+- `docs/referees.local.md` — gitignored. Holds the three referees' e-mail addresses,
+  which are substituted into the built letters at build time so that this public
+  repository never carries a third party's address.
+- The ORCID is still not linked to any publisher account. It is not required here.

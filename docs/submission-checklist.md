@@ -1,6 +1,6 @@
 # Submission checklist — ADMET and DMPK
 
-**State as of 2026-12-19: ready to submit. Not yet submitted.**
+**State as of 2026-12-19: submitted, ID 3913. See `docs/submission-record.md`.**
 
 Third venue. Desk rejected twice before, both times on fit and never on substance:
 *Journal of Cheminformatics* on 2026-12-16 (contextualisation and breadth) and the

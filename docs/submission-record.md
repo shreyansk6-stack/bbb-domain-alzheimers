@@ -1,13 +1,11 @@
 # Submission record
 
-`docs/decisions.md` is **open, at 32 entries**, because a decision has come back. It
-freezes again at the next submission. It was uploaded at 27 entries to *Journal of
-Cheminformatics* on 2026-11-25 and at 31 to the *Journal of Computer-Aided Molecular
-Design* on 2026-12-17. The manuscript and the SI both state that count and the consistency gate
-asserts it, so post-submission events are recorded here instead. The manuscript and the SI both state the current count and the consistency gate
-asserts it, so while a submission is live, post-submission events are recorded here
-rather than in the log.
-
+`docs/decisions.md` is **frozen at 33 entries**. It was uploaded at 27 entries to
+*Journal of Cheminformatics* on 2026-11-25, at 31 to the *Journal of Computer-Aided
+Molecular Design* on 2026-12-17, and at 33 to *ADMET and DMPK* on 2026-12-19. The
+manuscript and the SI both state the current count and the consistency gate asserts
+it, so while a submission is live, post-submission events are recorded here rather
+than in the log.
 ---
 
 ## 2026-11-25 — Submitted to *Journal of Cheminformatics*
@@ -238,3 +236,51 @@ immediately and the venue search ends. See decision-log entry 32.
 
 **No analysis was reopened.** Every recorded number is unchanged and
 `scripts/confirmatory.py` still hashes to its recorded value.
+
+---
+
+## 2026-12-19 — Submitted to *ADMET and DMPK*
+
+OJS 3.4 at pub.iapchem.org. **Submission ID 3913.** Tracking:
+https://pub.iapchem.org/ojs/index.php/admet/authorDashboard/submission/3913. The form
+reported "Submission complete" and OJS e-mailed a confirmation. This is the last venue
+under the stopping rule in decision-log entry 32.
+
+Entered through the Playwright browser from Claude Code. The author logged in by hand
+and approved the three judgement calls below and the final submit.
+
+**Files, with the types the form assigned**
+
+| file | OJS type |
+| --- | --- |
+| `manuscript.docx` | Article Text |
+| `cover-letter.docx` | Cover letter |
+| `Suggested_referees.docx` | Other files |
+| `graphical_abstract.png` | Graphical abstract |
+| `Supplementary_material.pdf` | Supplementary Material |
+| `design_proposals.csv` | Other files |
+| `decision_log.pdf` | Other files |
+
+The form accepted `.docx`, so the open question in the checklist about `.doc`/`.rtf`
+did not arise. The notes expected an "Other" type with a free-text name. On this form
+"Other" only opens the full type list, and the list has dedicated Cover letter and
+Graphical abstract types, so those were used. Files carry their own filenames.
+
+**Form answers.** Section: Modelling and simulation (the notes named none; the author
+chose it). Title, abstract (one paragraph, four bold inline sub-headings), six keywords
+and all 41 references copied from `docs/manuscript-submission.md`. Sole author and
+primary contact, Davidson College, United States; the account shows ORCID
+0009-0009-8654-110X. Supporting agencies, funders and comments for the editor left
+blank (no funding). The submission checklist was ticked as one box covering five
+statements: authorised submitter, not published or under consideration elsewhere,
+original, cover letter with at least three referees as a separate file, and awareness
+that the administration fee may apply to a non-compliant submission. The journal's APC
+page confirms there is no charge for a compliant submission. Privacy consent and the
+CC BY 4.0 copyright statement were agreed. No payment screen appeared.
+
+**Fixed during submission.** The abstract in the built manuscript read "held- out",
+"near- guaranteed" and "B3DB- trained": the source wrapped those words at the hyphen,
+and the build joined the lines with a space. The lines were joined (commit `5ed96e2`),
+the gate re-run at 131/131 and the files rebuilt before upload. The same wrap appears
+three times in `docs/decisions.md` (around lines 295, 972 and 1085) and so in
+`decision_log.pdf`. It was left alone because the log is frozen research data.

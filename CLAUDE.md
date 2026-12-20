@@ -4,30 +4,38 @@ Pre-registered methods audit: applicability domain of BBB predictors in Alzheime
 target chemical space. **Single-author paper** (S.K.); the prospective second
 author withdrew on 2026-11-25 having made no contribution.
 
-**Status: desk rejected twice, both times on fit, never on substance. Reformatted
-for *ADMET and DMPK* (IAPC Publishing, diamond open access, no APC, Original
-scientific paper) on 2026-12-19 and ready to submit; not yet submitted.**
+**Status: desk rejected three times, never on substance. No venue is queued and the
+stopping rule set on 2026-12-19 has run out. A new decision is needed; see
+`docs/benchmark-project-plan.md` for the proposed follow-on project.**
 
 - *Journal of Cheminformatics*, 2026-12-16: contextualisation and breadth. Reframed
   the same day.
 - *Journal of Computer-Aided Molecular Design*, 2026-12-19: scope. Two days after
   submission. The editor's letter named cheminformatics or molecular informatics as
-  the right home, which is why the next venue is the one it is.
+  the right home.
+- *ADMET and DMPK*, 2026-12-20: "importance and novelty that fall below the
+  requirements". One day after submission, OJS submission ID 3913. The first letter to
+  judge the work rather than its fit, and still nothing disputing a number, a method
+  or a conclusion.
 
 No analysis was reopened at any step: `scripts/confirmatory.py` still hashes to its
 recorded value and every recorded number is unchanged. **No preprint is live.** The
 Research Square "In Review" preprint opted into at the second submission never posted,
 because In Review posts only after a journal clears its initial checks and that journal
 desk-rejected in two days; this was verified against Crossref. See
-`docs/submission-record.md` for both rejections and the full submission entries,
+`docs/submission-record.md` for all three rejections and the full submission entries,
 decision-log entry 32 for the venue reasoning and the stopping rule, and entry 33 for
 the reformatting and what the journal's Word template revealed.
 
-**The stopping rule, set 2026-12-19:** *ADMET and DMPK* is the last venue. The search
-ends here. *Molecular Informatics* was prepared and then dropped before submitting:
-its Editorial Manager site reads "Site under development. Do not use for live
-manuscript submission", Wiley's own journal page states free-format submission is not
-accepted, and the acceptance rate is 8%.
+**The venue list is exhausted.** *ADMET and DMPK* was the last venue under the stopping
+rule and it declined. *Molecular Informatics* was prepared and then dropped before
+submitting, and stays unavailable: its Editorial Manager site reads "Site under
+development. Do not use for live manuscript submission", re-checked 2026-12-20, Wiley's
+own journal page states free-format submission is not accepted, and the acceptance rate
+is 8%. **Do not propose it as an unused venue.** Options under discussion with SK are a
+ChemRxiv preprint, a reframe around the confounding and AD-disagreement results for a
+soundness-reviewed venue such as PLOS ONE, or shelving the paper in favour of the
+benchmark project.
 
 **Freeze discipline.** While a submission is live, nothing in the uploaded set
 changes: `docs/decisions.md` freezes at the count the manuscript and SI state, and

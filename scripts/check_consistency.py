@@ -43,6 +43,13 @@ def want(label, value, docs, pattern=None):
     elif isinstance(value, int) and value >= 1000:
         d = str(value)
         pat = re.escape(d[:-3]) + ",?" + re.escape(d[-3:])
+    elif isinstance(value, (int, float)):
+        # Bare substring matching gave false passes: "34" matched inside
+        # "345.3", so a drifted decision-log count passed the gate. A number
+        # must not be flanked by more digits, or by a separator that makes it
+        # part of a longer number. Trailing prose punctuation still matches.
+        pat = (r"(?<!\d)(?<![\d][.,])" + re.escape(str(value))
+               + r"(?!\d)(?![.,]\d)")
     else:
         pat = re.escape(str(value))
     for d in docs:
@@ -144,7 +151,8 @@ want("F7 property window", f"MW ≤ {mw}, cLogP {lo}–{hi}, TPSA ≤ {tpsa}",
 # decision-log entry count: quoted in prose, and it had drifted (24 -> 27)
 n_entries = len(re.findall(r"^## (\d{4}-\d{2}-\d{2}) \u2014 ",
                            open("docs/decisions.md").read(), re.M))
-want("decision-log entries", n_entries, ["manuscript", "supplementary"])
+want("decision-log entries", n_entries, ["supplementary"],
+     pattern=rf"{n_entries} dated entries")
 
 # every listed reference must be cited in the body: an uncited reference is a
 # desk-reject-grade defect, and ten of them survived to the final read-through

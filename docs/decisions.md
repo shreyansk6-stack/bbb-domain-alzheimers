@@ -1728,3 +1728,50 @@ for "a single Word .doc or .rtf file" and we upload `.docx`. The guidelines page
 predates that format and the modern form accepts it. If the form refuses it, the
 instruction is to stop rather than convert, because converting would strip the
 formatting the template requires.
+
+## 2026-12-20 — The audit and the benchmark become one paper; no standalone preprint
+
+*ADMET and DMPK* desk rejected on 2026-12-20, one day after submission, on "importance
+and novelty". Three desk rejections now, no peer review, and the first letter to judge
+the work rather than its fit. The venue list set in entry 32 is exhausted and
+*Molecular Informatics* stays unsubmittable, its Editorial Manager site still reading
+"Site under development" when re-checked today.
+
+**The diagnosis, accepted.** Every rejection came from a journal that triages on
+novelty, and the paper leads with an inconclusive primary endpoint. That will keep
+losing triage however the cover letter is written. The two findings that are not
+inconclusive, the roughly twofold inflation from unmatched controls (§3.4) and the
+Jaccard 0.13 to 0.14 disagreement between standard domain definitions (§3.5), are
+currently framed as support for the null rather than as results.
+
+**The decision: merge rather than resubmit.** §3.7 establishes that no public BBB tool
+can be evaluated without contamination and that no clean public ground truth exists.
+The audit documents that gap and stops. The follow-on project builds what is missing, a
+contamination-controlled evaluation set keyed on measurement provenance and date, and
+the two together are one argument rather than two papers: the practice is unvalidated,
+the literature measuring it is confounded, the check is impossible with public data, and
+here is the resource that makes it possible. `docs/benchmark-project-plan.md` holds the
+design.
+
+**The registered endpoint stays primary.** Restructuring so the actionable findings lead
+is a change of order, not of status. The pre-registered ΔROC-AUC endpoint, its
+confidence interval and the minimum detectable effect are reported in Results as the
+primary endpoint, and the inconclusive verdict is stated plainly. Demoting it to
+supplementary would trade the credibility the hash gate was built for against an
+editorial advantage, which is not a trade this project makes.
+`scripts/confirmatory.py` stays hash-gated and closed and no recorded number changes.
+
+**No standalone preprint.** Posting the audit alone would post a paper about to be
+superseded. The merged manuscript is to be preprinted on ChemRxiv once drafted and
+before submission, which is the point at which a preprint buys a timestamp on the whole
+argument. The accepted cost until then is that nothing is public and a competing
+contamination analysis would land first.
+
+**Venue consequence, recorded because it is a real loss.** *Scientific Data* was the
+best target for a standalone benchmark, its data descriptors being judged on rigour and
+reuse rather than importance, and its format cannot carry a hypothesis-testing study
+with a registered endpoint. Merging gives that up. The merged paper targets *Journal of
+Cheminformatics*, whose stated ground for rejecting the audit was contextualisation and
+breadth and which publishes database and resource papers, with *Digital Discovery* as
+the alternative. The earlier rejection is disclosed in the cover letter along with what
+changed.

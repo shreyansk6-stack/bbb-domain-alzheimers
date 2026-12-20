@@ -215,8 +215,11 @@ unmissable in the first lines an editor reads rather than to keep changing what 
 paper says. The cover letter was accordingly cut by about 40% and rebuilt so that the
 answer to the next journal's own scope clause is in the opening paragraph.
 
-**What the submission produced that is worth keeping.** The Research Square preprint
-is live and independent of this rejection. The referral itself is an asset: an editor
+**What the submission produced that is worth keeping.** *(Corrected 2026-12-20: this
+entry originally said the Research Square preprint was live. It never posted. In Review
+posts only once a journal clears its initial checks, and JCAMD desk rejected in two
+days, so no preprint exists and none of the reasoning below may rely on one.)* The
+referral itself is an asset: an editor
 at a Springer Nature cheminformatics title stating in writing that this belongs in
 molecular informatics is evidence of fit, and it is quoted in the next cover letter
 rather than concealed.
@@ -284,3 +287,29 @@ and the build joined the lines with a space. The lines were joined (commit `5ed9
 the gate re-run at 131/131 and the files rebuilt before upload. The same wrap appears
 three times in `docs/decisions.md` (around lines 295, 972 and 1085) and so in
 `decision_log.pdf`. It was left alone because the log is frozen research data.
+
+---
+
+## 2026-12-20 — Desk rejected by *ADMET and DMPK*
+
+Returned without review on 2026-12-20, one day after submission, on submission ID 3913.
+Editor: Zoran Mandić.
+
+**The ground, in the letter's words.** After "a preliminary assessment" the paper "was
+not selected for further review and publication due to the ratings of importance and
+novelty that fall below the requirements for publication in ADMET and DMPK".
+
+**Three desk rejections, no peer review, and the ground has moved.** The first two were
+fit and scope. This one is the first to judge the work itself, and it names importance
+and novelty rather than anything the paper gets wrong. No editor has yet disputed a
+number, a method or a conclusion.
+
+**The venue list set in entry 32 is now exhausted.** *Molecular Informatics*, the one
+title a rejecting editor named, remains unsubmittable: editorialmanager.com/minf still
+carried "Site under development. Do not use for live manuscript submission" when checked
+on 2026-12-20, and Wiley's page for the title says it does not accept preprints and is
+not free-format. The stopping rule in entry 32 has therefore run out, and a new decision
+is needed rather than a fourth attempt at the same framing.
+
+**No analysis was reopened.** `scripts/confirmatory.py` still hashes to its recorded
+value and every number is unchanged.
